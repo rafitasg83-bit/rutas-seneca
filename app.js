@@ -804,7 +804,7 @@
 
   document.getElementById('exportJsonBtn').addEventListener('click', () => {
     const data = {
-      app: 'Rutas Séneca',
+      app: 'Séneca Clic',
       version: 3,
       exportedAt: new Date().toISOString(),
       customRoutes: state.customRoutes,
@@ -815,7 +815,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `rutas-seneca-copia-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `seneca-clic-copia-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     showToast('Copia .json descargada');

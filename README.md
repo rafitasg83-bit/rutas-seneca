@@ -1,4 +1,4 @@
-# Rutas Séneca · Profesorado de Andalucía
+# Séneca Clic · Profesorado de Andalucía
 
 Buscador rápido, editable e instalable (PWA) con estética minimalista estilo Apple para encontrar al instante cualquier ruta de la plataforma **Séneca**, **iSéneca**, **PASEN** y el **Portal Docente** en Andalucía.
 

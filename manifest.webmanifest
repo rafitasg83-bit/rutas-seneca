@@ -1,6 +1,6 @@
 {
-  "name": "Rutas Séneca · Profesorado Andalucía",
-  "short_name": "Rutas Séneca",
+  "name": "Séneca Clic · Profesorado Andalucía",
+  "short_name": "Séneca Clic",
   "description": "Buscador rápido y editable de rutas de la plataforma Séneca para el profesorado de Andalucía.",
   "start_url": "./",
   "scope": "./",
