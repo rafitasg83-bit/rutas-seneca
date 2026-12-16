@@ -1,8 +1,11 @@
-const CACHE_NAME = 'seneca-clic-v8';
+const CACHE_NAME = 'seneca-clic-v9';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './aulya-license.css',
+  './aulya-license-config.js',
+  './aulya-license.js',
   './routes-data.js',
   './app.js',
   './manifest.webmanifest',

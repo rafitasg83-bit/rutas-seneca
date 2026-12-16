@@ -4,6 +4,26 @@
 // =========================================================================
 (function () {
   const BASE_ROUTES = Array.isArray(window.SENECA_BASE_ROUTES) ? window.SENECA_BASE_ROUTES : [];
+  const DEMO_ROUTE_IDS = new Set([
+    'boletines-punto-recogida',
+    'poner-notas',
+    'faltas-asistencia',
+    'permisos-licencias',
+    'cuaderno-config',
+    'conductas-contrarias',
+    'enviar-mensaje',
+    'bandeja-firmas',
+    'moodle-centros'
+  ]);
+
+  function isAppUnlocked() {
+    return Boolean(window.AulyaLicense && window.AulyaLicense.isUnlocked());
+  }
+
+  function isRouteLocked(route) {
+    if (!route) return false;
+    return !isAppUnlocked() && !DEMO_ROUTE_IDS.has(route.id);
+  }
 
   const CATEGORY_META = [
     {
@@ -395,6 +415,32 @@
       container.appendChild(p);
     }
 
+    if (isRouteLocked(route)) {
+      const lockBox = document.createElement('div');
+      lockBox.className = 'aulya-lock-card';
+      lockBox.innerHTML = `
+        <div class="aulya-lock-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h3>Ruta disponible con licencia Aulya</h3>
+        <p>Estás viendo el <strong>Modo Demo</strong> de Séneca Clic (9 rutas abiertas). Inicia sesión con tu cuenta <strong>@g.educaand.es</strong> o introduce el código de tu centro para desbloquear las 113 rutas completas y la edición personalizada.</p>
+        <div class="aulya-lock-actions">
+          <button type="button" data-unlock-btn class="aulya-demo-btn-primary" style="height:36px;padding:0 16px;font-size:13px;">Acceder con @g.educaand.es / Código</button>
+          <a href="https://aulya.es/#contacto" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration:none;height:36px;display:inline-flex;align-items:center;">Solicitar licencia →</a>
+        </div>
+      `;
+      lockBox.querySelector('[data-unlock-btn]').addEventListener('click', () => {
+        if (window.AulyaLicense) {
+          window.AulyaLicense.openAuthModal(`Inicia sesión o activa tu código de centro para consultar la ruta «${route.title}» y las 113 rutas completas.`);
+        }
+      });
+      container.appendChild(lockBox);
+      return;
+    }
+
     if (hasPhases) {
       const wrap = document.createElement('div');
       wrap.innerHTML = `
@@ -774,6 +820,7 @@
       const isFav = state.favorites.includes(route.id);
       const isSelected = isDesktop() && route.id === state.selectedRouteId;
       const hasPhases = Array.isArray(route.phases) && route.phases.length > 0;
+      const locked = isRouteLocked(route);
 
       const row = document.createElement('div');
       row.className = `route-row${isSelected ? ' selected' : ''}`;
@@ -786,11 +833,12 @@
           <div class="route-row-top">
             <span class="route-row-title">${highlightText(route.title, state.query)}</span>
           </div>
-          <div class="route-row-path">${formatInlinePathHTML(route.path, state.query)}</div>
+          <div class="route-row-path">${locked ? '<span style="opacity:0.78;">🔒 Disponible con licencia de centro Aulya</span>' : formatInlinePathHTML(route.path, state.query)}</div>
           <div class="route-row-meta">
             <span class="mini-pill">${escapeHTML(route.profile)}</span>
             <span class="${platformMiniClass(route.platform)}">${escapeHTML(route.platform)}</span>
-            ${hasPhases ? `<span class="mini-pill mini-pill-accent">${route.phases.length} pasos</span>` : ''}
+            ${locked ? '<span class="mini-pill mini-pill-lock">🔒 Licencia</span>' : ''}
+            ${!locked && hasPhases ? `<span class="mini-pill mini-pill-accent">${route.phases.length} pasos</span>` : ''}
             ${route.custom ? '<span class="mini-pill mini-pill-accent">Tuya</span>' : ''}
             ${route.edited ? '<span class="mini-pill mini-pill-warning">Editada</span>' : ''}
           </div>
@@ -815,7 +863,7 @@
         const act = e.target.closest('[data-action]');
         if (act) {
           e.stopPropagation();
-          if (act.dataset.action === 'copy') copyText(formatRouteCopyText(route));
+          if (act.dataset.action === 'copy') { if (locked) { window.AulyaLicense && window.AulyaLicense.openAuthModal('Inicia sesión con tu cuenta @g.educaand.es o código de centro para copiar esta ruta.'); } else { copyText(formatRouteCopyText(route)); } }
           if (act.dataset.action === 'fav') toggleFavorite(route.id);
           return;
         }
@@ -945,6 +993,12 @@
   }
 
   function openEditorModal(routeId = null) {
+    if (!isAppUnlocked()) {
+      if (window.AulyaLicense) {
+        window.AulyaLicense.openAuthModal('Crear o editar rutas personalizadas está disponible con la licencia activa de tu centro.');
+      }
+      return;
+    }
     closeMobileDetailSheet();
     state.editingRouteId = routeId;
     edPhasesList.innerHTML = '';
@@ -1347,6 +1401,7 @@
 
   syncThemeIcons();
   populateCategorySelect();
+  if (window.AulyaLicense) window.AulyaLicense.onChange(() => render());
   renderQuickChips();
   render();
 })();
