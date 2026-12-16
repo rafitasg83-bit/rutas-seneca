@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rutas Séneca · Guía rápida para el profesorado de Andalucía</title>
+  <meta name="description" content="Buscador inteligente, editable e instalable con todas las rutas de Séneca, iSéneca y PASEN para el profesorado de Andalucía." />
+  <meta name="theme-color" content="#0071e3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Rutas Séneca" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('rutas_seneca_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Frosted Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="brandReset" type="button" class="brand-btn" aria-label="Volver al inicio de Rutas Séneca">
+        <span class="brand-icon">
+          <img src="./icons/icon-192.png" alt="" width="32" height="32" />
+        </span>
+        <span>
+          <span class="brand-title">Rutas Séneca</span>
+          <span class="brand-sub">Andalucía · Profesorado y Dirección</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button id="toggleFavoritesBtn" type="button" class="pill-btn" aria-pressed="false" title="Ver rutas guardadas">
+          <svg id="favHeaderIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span class="hide-mobile">Guardadas</span>
+          <span id="favCountBadge">0</span>
+        </button>
+
+        <button id="openManageBtn" type="button" class="icon-pill" title="Gestionar catálogo, copia de seguridad e instalación" aria-label="Gestionar catálogo y copias de seguridad">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
+        <button id="themeToggleBtn" type="button" class="icon-pill" title="Cambiar aspecto claro/oscuro" aria-label="Cambiar modo claro u oscuro">
+          <svg id="themeIconSun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="openAddModalBtn" type="button" class="pill-btn pill-btn-primary">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Nueva ruta</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Hero & Spotlight Search -->
+    <section class="hero">
+      <h1>¿Qué necesitas hacer en Séneca?</h1>
+      <p>Escribe la acción con tus palabras, sigue la ruta exacta o añade y edita tus propias rutas.</p>
+
+      <div class="search-shell">
+        <svg class="search-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          class="search-input"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Ej. punto de recogida, boletines, autorización, ACS, CDD, permiso..."
+          aria-label="Buscar ruta en Séneca"
+        />
+        <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Borrar búsqueda">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <kbd id="kbdHint" class="kbd-hint">⌘K</kbd>
+      </div>
+
+      <div id="quickSuggestions" class="quick-chips">
+        <span class="quick-chips-label">Más buscadas:</span>
+      </div>
+    </section>
+
+    <!-- Category Pills & Filters -->
+    <section class="filters-section">
+      <div class="category-row">
+        <div id="categoryBar" class="category-bar" role="tablist" aria-label="Categorías"></div>
+        <button id="mobileFilterToggle" type="button" class="mobile-filter-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+            <line x1="10" y1="18" x2="14" y2="18"></line>
+          </svg>
+          <span>Filtros</span>
+        </button>
+      </div>
+
+      <div id="secondaryControls" class="secondary-bar">
+        <p id="resultsMeta" class="results-meta"></p>
+        <div class="select-group">
+          <label for="profileSelect" class="select-label">Perfil:</label>
+          <select id="profileSelect" class="apple-select">
+            <option value="all">Todos los perfiles</option>
+            <option value="Profesorado">Profesorado</option>
+            <option value="Tutoría">Tutoría</option>
+            <option value="Orientación / PT-AL">Orientación / PT-AL</option>
+            <option value="Coordinación">Coordinación</option>
+            <option value="Dirección / Secretaría">Dirección / Secretaría</option>
+          </select>
+
+          <select id="platformSelect" class="apple-select" aria-label="Filtrar por plataforma">
+            <option value="all">Todas las plataformas</option>
+            <option value="iSéneca">Disponible en iSéneca</option>
+            <option value="Solo Web">Solo Séneca Web</option>
+            <option value="Portal Docente">Portal Docente / Externo</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Grid -->
+    <section id="resultsContainer" class="results-grid" aria-live="polite"></section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <h2>No hemos encontrado esa ruta</h2>
+      <p id="emptyStateMsg">Prueba con otras palabras o añade esta nueva ruta para tenerla siempre a mano.</p>
+      <div class="empty-actions">
+        <button id="resetFiltersBtn" type="button" class="btn btn-secondary">Ver todas</button>
+        <button id="emptyAddRouteBtn" type="button" class="btn btn-primary">+ Añadir ruta</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal Sheet -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div>
+          <div id="detailBadges" class="card-kicker-row"></div>
+          <h2 id="detailTitle" class="sheet-title"></h2>
+        </div>
+        <button id="closeDetailBtn" type="button" class="sheet-close" aria-label="Cerrar detalle">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet-body">
+        <p id="detailDesc" style="margin:0;color:var(--ink-muted);line-height:1.55;"></p>
+
+        <!-- Single Path Box -->
+        <div id="singlePathBox" class="path-box">
+          <div class="path-box-head">
+            <span class="card-category">Ruta completa en el menú</span>
+            <button id="detailCopyBtn" type="button" class="ghost-btn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copiar ruta</span>
+            </button>
+          </div>
+          <div id="detailBreadcrumbs" class="breadcrumbs"></div>
+        </div>
+
+        <!-- Multi-Phase Container -->
+        <div id="multiPhaseContainer" class="hidden">
+          <div class="path-box-head">
+            <h3 class="section-label" style="margin:0;">Proceso completo por fases</h3>
+            <button id="copyAllPhasesBtn" type="button" class="ghost-btn">Copiar todo</button>
+          </div>
+          <div id="multiPhaseList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+
+        <!-- Interactive Checklist -->
+        <div id="checklistSection">
+          <div class="path-box-head">
+            <h3 class="section-label" style="margin:0;">Paso a paso interactivo</h3>
+            <span class="card-category">Pulsa para marcar</span>
+          </div>
+          <ol id="detailChecklist" class="checklist"></ol>
+        </div>
+
+        <!-- Tip Box -->
+        <div id="detailTipBox" class="tip-box">
+          <span class="tip-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </span>
+          <div>
+            <strong>Consejo docente</strong>
+            <p id="detailTipText"></p>
+          </div>
+        </div>
+
+        <!-- Related -->
+        <div id="detailRelatedSection" class="hidden">
+          <h3 class="section-label">Rutas relacionadas</h3>
+          <div id="detailRelatedList" class="related-list"></div>
+        </div>
+
+        <!-- Sheet Footer -->
+        <div class="sheet-footer">
+          <div class="btn-group">
+            <button id="detailFavBtn" type="button" class="btn btn-secondary"></button>
+            <button id="detailEditBtn" type="button" class="btn btn-secondary">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+              <span>Editar</span>
+            </button>
+          </div>
+          <div class="btn-group">
+            <button id="detailRestoreBtn" type="button" class="btn btn-secondary hidden">Restaurar original</button>
+            <button id="detailDeleteBtn" type="button" class="btn btn-danger hidden">Eliminar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create / Edit Route Modal Sheet -->
+  <div id="editorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div>
+          <span id="editorSubtitle" class="card-category">Catálogo editable</span>
+          <h2 id="editorModalTitle" class="sheet-title">Nueva ruta</h2>
+        </div>
+        <button id="closeEditorBtn" type="button" class="sheet-close" aria-label="Cerrar editor">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="routeEditorForm" class="sheet-body">
+        <div class="field">
+          <label for="edTitle">¿Qué quieres hacer?</label>
+          <input id="edTitle" type="text" class="input" required placeholder="Ej. Subir boletines al Punto de Recogida" />
+        </div>
+
+        <div class="form-grid form-grid-3">
+          <div class="field">
+            <label for="edCategory">Categoría</label>
+            <select id="edCategory" class="select-full">
+              <option value="Evaluación y Punto de Recogida">Evaluación y Punto de Recogida</option>
+              <option value="Cuaderno de Clase">Cuaderno de Clase</option>
+              <option value="Asistencia y Alumnado">Asistencia y Alumnado</option>
+              <option value="Convivencia y Orientación">Convivencia y Orientación</option>
+              <option value="Comunicaciones y PASEN">Comunicaciones y PASEN</option>
+              <option value="Personal y Formación">Personal y Formación</option>
+              <option value="Documentos y Firmas">Documentos y Firmas</option>
+              <option value="FP y Empresa">FP y Empresa</option>
+              <option value="Centro y Secretaría">Centro y Secretaría</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edProfile">Perfil</label>
+            <select id="edProfile" class="select-full">
+              <option value="Profesorado">Profesorado</option>
+              <option value="Tutoría">Tutoría</option>
+              <option value="Orientación / PT-AL">Orientación / PT-AL</option>
+              <option value="Coordinación">Coordinación</option>
+              <option value="Dirección / Secretaría">Dirección / Secretaría</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edPlatform">Plataforma</label>
+            <select id="edPlatform" class="select-full">
+              <option value="Solo Web">Solo Web</option>
+              <option value="Séneca Web · iSéneca">Séneca Web · iSéneca</option>
+              <option value="Portal Docente">Portal Docente</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Mode Segmented Control -->
+        <div class="field">
+          <label>Estructura de la ruta</label>
+          <div class="segmented" role="tablist">
+            <button id="modeSingleBtn" type="button" class="seg-btn active" role="tab" aria-selected="true">Ruta directa</button>
+            <button id="modePhasesBtn" type="button" class="seg-btn" role="tab" aria-selected="false">Proceso en pasos</button>
+          </div>
+        </div>
+
+        <!-- Single Path Field -->
+        <div id="edSingleWrap" class="field">
+          <label for="edPath">Ruta en Séneca <span class="field-hint">(separa cada nivel con &gt;)</span></label>
+          <input id="edPath" type="text" class="input" placeholder="Alumnado > Evaluación > Punto de recogida" />
+        </div>
+
+        <!-- Multi-phase Editor -->
+        <div id="edPhasesWrap" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div id="edPhasesList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <button id="addPhaseRowBtn" type="button" class="btn btn-secondary" style="align-self:flex-start;">
+            + Añadir fase
+          </button>
+        </div>
+
+        <div class="field">
+          <label for="edDesc">Descripción breve <span class="field-hint">(opcional)</span></label>
+          <textarea id="edDesc" class="textarea" rows="2" placeholder="Para qué sirve esta pantalla o trámite..."></textarea>
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="edKeywords">Palabras clave / sinónimos <span class="field-hint">(comas)</span></label>
+            <input id="edKeywords" type="text" class="input" placeholder="boletines, notas, candado, visar" />
+          </div>
+          <div class="field">
+            <label for="edTip">Consejo docente <span class="field-hint">(opcional)</span></label>
+            <input id="edTip" type="text" class="input" placeholder="Ej. Pulsar Aceptar arriba a la derecha" />
+          </div>
+        </div>
+
+        <div class="sheet-footer">
+          <button id="cancelEditorBtn" type="button" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manage Catalog, Backup & PWA Install Sheet -->
+  <div id="manageModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="manageTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div>
+          <span class="card-category">Gestión y copias de seguridad</span>
+          <h2 id="manageTitle" class="sheet-title">Tu catálogo de Rutas Séneca</h2>
+        </div>
+        <button id="closeManageBtn" type="button" class="sheet-close" aria-label="Cerrar gestión">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet-body">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span id="statTotal" class="stat-num">0</span>
+            <span class="stat-lbl">Rutas totales</span>
+          </div>
+          <div class="stat-card">
+            <span id="statCustom" class="stat-num">0</span>
+            <span class="stat-lbl">Añadidas por ti</span>
+          </div>
+          <div class="stat-card">
+            <span id="statEdited" class="stat-num">0</span>
+            <span class="stat-lbl">Editadas</span>
+          </div>
+        </div>
+
+        <div class="action-list">
+          <button id="installPwaBtn" type="button" class="action-row hidden">
+            <div>
+              <strong>Instalar como aplicación</strong>
+              <span>Añade Rutas Séneca a tu pantalla de inicio con acceso sin conexión</span>
+            </div>
+            <span class="badge-accent">Instalar</span>
+          </button>
+
+          <button id="exportJsonBtn" type="button" class="action-row">
+            <div>
+              <strong>Exportar copia de seguridad (.json)</strong>
+              <span>Descarga tus rutas añadidas, ediciones y favoritos para guardar o compartir</span>
+            </div>
+            <span class="tag">Exportar</span>
+          </button>
+
+          <button id="importJsonBtn" type="button" class="action-row">
+            <div>
+              <strong>Importar rutas (.json)</strong>
+              <span>Combina rutas nuevas o de compañeros sin borrar las que ya tienes</span>
+            </div>
+            <span class="tag">Importar</span>
+          </button>
+          <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+
+          <button id="copyBaseCodeBtn" type="button" class="action-row">
+            <div>
+              <strong>Copiar catálogo completo (routes-data.js)</strong>
+              <span>Ideal si quieres actualizar el archivo fuente de la web con todas tus rutas</span>
+            </div>
+            <span class="tag">Copiar JS</span>
+          </button>
+        </div>
+
+        <div id="iosInstallHint" class="tip-box">
+          <span class="tip-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </span>
+          <div>
+            <strong>Usar como app en iPhone, iPad o Android</strong>
+            <p>En Safari (iPhone/iPad) pulsa <strong>Compartir → Añadir a pantalla de inicio</strong>. En Chrome (Android/PC) pulsa el icono de <strong>Instalar app</strong>. Funciona incluso sin conexión a internet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <div class="toast-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span id="toastText">Ruta copiada</span>
+    </div>
+  </div>
+
+  <script src="./routes-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
