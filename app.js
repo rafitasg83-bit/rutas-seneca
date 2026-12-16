@@ -1,5 +1,6 @@
 // =========================================================================
 // Séneca Clic · Spotlight + Home Hub + macOS Master-Detail Split View
+// © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 (function () {
   const BASE_ROUTES = Array.isArray(window.SENECA_BASE_ROUTES) ? window.SENECA_BASE_ROUTES : [];
@@ -1272,6 +1273,19 @@
   document.getElementById('cancelEditorBtn').addEventListener('click', closeEditorModal);
   editorModal.addEventListener('click', (e) => { if (e.target === editorModal) closeEditorModal(); });
 
+  const legalModal = document.getElementById('legalModal');
+  function openLegalModal() {
+    legalModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLegalModal() {
+    legalModal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('openLegalBtn').addEventListener('click', openLegalModal);
+  document.getElementById('closeLegalBtn').addEventListener('click', closeLegalModal);
+  legalModal.addEventListener('click', (e) => { if (e.target === legalModal) closeLegalModal(); });
+
   document.getElementById('closeDetailBtn').addEventListener('click', closeMobileDetailSheet);
   detailModal.addEventListener('click', (e) => { if (e.target === detailModal) closeMobileDetailSheet(); });
 
@@ -1282,6 +1296,7 @@
       closeMobileDetailSheet();
       closeEditorModal();
       closeManageModal();
+      closeLegalModal();
       searchInput.focus();
       searchInput.select();
       return;
@@ -1291,6 +1306,7 @@
       if (!editorModal.classList.contains('hidden')) closeEditorModal();
       else if (!detailModal.classList.contains('hidden')) closeMobileDetailSheet();
       else if (!manageModal.classList.contains('hidden')) closeManageModal();
+      else if (!legalModal.classList.contains('hidden')) closeLegalModal();
       else if (state.view === 'workspace') goHome();
       return;
     }
@@ -1300,6 +1316,7 @@
       isDesktop() &&
       editorModal.classList.contains('hidden') &&
       manageModal.classList.contains('hidden') &&
+      legalModal.classList.contains('hidden') &&
       (e.key === 'ArrowDown' || e.key === 'ArrowUp')
     ) {
       const list = getFilteredRoutes();

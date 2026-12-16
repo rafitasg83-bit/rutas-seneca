@@ -18,3 +18,10 @@ Buscador rápido, editable e instalable (PWA) con estética minimalista estilo A
 1. Añade o edita las rutas directamente desde la app.
 2. Pulsa el icono de **Ajustes (⚙)** arriba a la derecha → **Copiar catálogo completo (`routes-data.js`)**.
 3. Pega el contenido en [`routes-data.js`](./routes-data.js) en este repositorio y guarda los cambios.
+
+## Autoría y licencia
+
+**© 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.**
+
+Todo el código fuente, diseño, iconos y recopilación de rutas son propiedad exclusiva de **Rafael Sánchez Guzmán** (ver [`LICENSE`](./LICENSE)). Prohibida su reproducción, distribución o modificación sin autorización expresa por escrito.
+

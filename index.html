@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Séneca Clic · Rutas rápidas para el profesorado de Andalucía</title>
   <meta name="description" content="Séneca Clic: buscador inteligente, editable e instalable con todas las rutas de Séneca, iSéneca y PASEN para el profesorado de Andalucía." />
+  <meta name="author" content="Rafael Sánchez Guzmán" />
+  <meta name="copyright" content="© 2026 Rafael Sánchez Guzmán. Todos los derechos reservados." />
   <meta name="theme-color" content="#0071e3" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -175,6 +177,12 @@
         <aside id="inspectorPane" class="inspector-pane" aria-label="Detalle de la ruta"></aside>
       </div>
     </section>
+
+    <footer class="app-footer">
+      <span>© 2026 <strong>Rafael Sánchez Guzmán</strong> · Todos los derechos reservados</span>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <button id="openLegalBtn" type="button" class="footer-link">Aviso legal y autoría</button>
+    </footer>
   </main>
 
   <!-- Mobile Detail Sheet (only opened on narrow screens or from Home pinned tiles) -->
@@ -374,6 +382,39 @@
             <p>En iPhone/iPad (Safari) pulsa <strong>Compartir → Añadir a pantalla de inicio</strong>. En Android/PC (Chrome) pulsa <strong>Instalar app</strong>.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal & Authorship Sheet -->
+  <div id="legalModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div>
+          <span style="font-size:12px;color:var(--ink-muted);">Propiedad intelectual</span>
+          <h2 id="legalTitle" class="sheet-title">Aviso legal y autoría</h2>
+        </div>
+        <button id="closeLegalBtn" type="button" class="sheet-close" aria-label="Cerrar aviso legal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-body" style="font-size:13.5px;color:var(--ink-muted);line-height:1.6;">
+        <div class="path-box" style="color:var(--ink);">
+          <strong style="display:block;font-size:14px;margin-bottom:3px;">Séneca Clic</strong>
+          <span style="font-size:13px;color:var(--ink-muted);">© 2026 <strong style="color:var(--ink);">Rafael Sánchez Guzmán</strong>. Todos los derechos reservados.</span>
+        </div>
+        <p style="margin:0;">
+          La presente aplicación, incluyendo su diseño, estructura, código fuente, iconos, organización de contenidos y recopilación de rutas, es creación y titularidad exclusiva de <strong style="color:var(--ink);">Rafael Sánchez Guzmán</strong>, protegida conforme al Real Decreto Legislativo 1/1996, de 12 de abril (Ley de Propiedad Intelectual) y normativa internacional aplicable.
+        </p>
+        <p style="margin:0;">
+          Queda expresamente prohibida su reproducción, distribución, comunicación pública, transformación o explotación total o parcial sin la autorización previa y por escrito del titular de los derechos.
+        </p>
+        <p style="margin:0;">
+          <strong style="color:var(--ink);">Aviso de independencia:</strong> Séneca Clic es una herramienta independiente de consulta docente y no está vinculada ni avalada oficialmente por la Junta de Andalucía ni por la Consejería de Desarrollo Educativo y Formación Profesional.
+        </p>
       </div>
     </div>
   </div>

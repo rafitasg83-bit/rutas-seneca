@@ -1,6 +1,6 @@
 // =========================================================================
-// Catálogo base de Rutas Séneca Andalucía (113 rutas verificadas)
-// Puedes editar este archivo directamente o usar el editor integrado en la app.
+// Catálogo base de Séneca Clic (113 rutas verificadas)
+// © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 
 window.SENECA_BASE_ROUTES = [

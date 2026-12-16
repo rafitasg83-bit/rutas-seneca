@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Séneca Clic · Apple HIG Compact Workspace (Zero Endless Scroll)
-   Inspired by macOS Spotlight, System Settings & iOS Inset Grouped Lists
+   Séneca Clic · Apple HIG Compact Workspace
+   © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
    ========================================================================== */
 
 :root {
@@ -1210,6 +1210,38 @@ mark.hl {
   font-size: 12.5px;
   font-weight: 550;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* Compact Apple-style Copyright Footer */
+.app-footer {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+  text-align: center;
+}
+
+.app-footer strong {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.footer-link {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.14s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent);
 }
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
