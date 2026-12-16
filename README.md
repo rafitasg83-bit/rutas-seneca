@@ -1,6 +1,8 @@
-# Séneca Clic · Profesorado de Andalucía
+# Séneca Clic · Ecosistema Aulya
 
-Buscador rápido, editable e instalable (PWA) con estética minimalista estilo Apple para encontrar al instante cualquier ruta de la plataforma **Séneca**, **iSéneca**, **PASEN** y el **Portal Docente** en Andalucía.
+Buscador rápido, editable e instalable (PWA) del **Ecosistema Aulya** para encontrar al instante cualquier ruta de la plataforma **Séneca**, **iSéneca**, **PASEN** y el **Portal Docente** en Andalucía.
+
+**URL oficial:** https://seneca.aulya.es
 
 ## Características
 
