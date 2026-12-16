@@ -1,20 +1,55 @@
 // =========================================================================
-// Rutas Séneca · Aplicación editable estilo Apple (PWA Offline-First)
+// Séneca Clic · Spotlight + Home Hub + macOS Master-Detail Split View
 // =========================================================================
 (function () {
   const BASE_ROUTES = Array.isArray(window.SENECA_BASE_ROUTES) ? window.SENECA_BASE_ROUTES : [];
 
-  const CATEGORIES = [
-    'Todas',
-    'Evaluación y Punto de Recogida',
-    'Cuaderno de Clase',
-    'Asistencia y Alumnado',
-    'Convivencia y Orientación',
-    'Comunicaciones y PASEN',
-    'Personal y Formación',
-    'Documentos y Firmas',
-    'FP y Empresa',
-    'Centro y Secretaría'
+  const CATEGORY_META = [
+    {
+      name: 'Evaluación y Punto de Recogida',
+      short: 'Notas, boletines, actas y LOMLOE',
+      icon: '<path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>'
+    },
+    {
+      name: 'Cuaderno de Clase',
+      short: 'Actividades, criterios y actitud',
+      icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>'
+    },
+    {
+      name: 'Asistencia y Alumnado',
+      short: 'Faltas, grupos y autorizaciones',
+      icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>'
+    },
+    {
+      name: 'Convivencia y Orientación',
+      short: 'Partes, NEAE, PT/AL y tutorías',
+      icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>'
+    },
+    {
+      name: 'Comunicaciones y PASEN',
+      short: 'Mensajes, contactos e iANDe',
+      icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>'
+    },
+    {
+      name: 'Personal y Formación',
+      short: 'Permisos, horarios, CEP y CDD',
+      icon: '<rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>'
+    },
+    {
+      name: 'Documentos y Firmas',
+      short: 'Bandeja de firmas y listados PDF',
+      icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>'
+    },
+    {
+      name: 'FP y Empresa',
+      short: 'FCT, FP Dual y resultados RA',
+      icon: '<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>'
+    },
+    {
+      name: 'Centro y Secretaría',
+      short: 'Planes, Moodle, SSCC y economía',
+      icon: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>'
+    }
   ];
 
   const QUICK_CHIPS = [
@@ -22,12 +57,8 @@
     { label: 'Final de curso', query: 'final de curso' },
     { label: 'Subir boletines', query: 'boletines' },
     { label: 'Pasar lista', query: 'faltas' },
-    { label: 'Autorización excursión', query: 'autorizacion' },
     { label: 'Pedir permiso', query: 'permiso' },
-    { label: 'ACS / PT / AL', query: 'pt' },
-    { label: 'Planes y TDE', query: 'tde' },
-    { label: 'Nivel CDD', query: 'cdd' },
-    { label: 'Nóminas / IRPF', query: 'nomina' }
+    { label: 'PT / AL / ACS', query: 'pt' }
   ];
 
   const STORAGE_FAVS = 'rutas_seneca_favs_v3';
@@ -38,6 +69,7 @@
   let deferredInstallPrompt = null;
 
   const state = {
+    view: 'home', // 'home' | 'workspace'
     query: '',
     category: 'Todas',
     profile: 'all',
@@ -46,10 +78,14 @@
     favorites: loadJSON(STORAGE_FAVS, ['boletines-punto-recogida', 'faltas-asistencia', 'poner-notas', 'permisos-licencias']),
     customRoutes: loadJSON(STORAGE_CUSTOM, []),
     overrides: loadJSON(STORAGE_OVERRIDES, {}),
-    activeRouteId: null,
+    selectedRouteId: null,
     editingRouteId: null,
     editorMode: 'single'
   };
+
+  function isDesktop() {
+    return window.matchMedia('(min-width: 900px)').matches;
+  }
 
   function loadJSON(key, fallback) {
     try {
@@ -112,11 +148,8 @@
       if (descN.includes(token)) tokenScore += 4;
       if (catN.includes(token)) tokenScore += 3;
       if (tokenScore === 0) {
-        if (token.length >= 4 && fullHaystack.includes(token.slice(0, -1))) {
-          tokenScore += 2;
-        } else {
-          return 0;
-        }
+        if (token.length >= 4 && fullHaystack.includes(token.slice(0, -1))) tokenScore += 2;
+        else return 0;
       }
       score += tokenScore;
     }
@@ -135,7 +168,9 @@
     if (!tokens.length) return safe;
 
     const chars = Array.from(String(text || ''));
-    const normStr = chars.map((c) => normalize(c)).join('');
+    const normStr = chars
+      .map((c) => c.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') || ' ')
+      .join('');
     const marks = new Array(chars.length).fill(false);
 
     for (const tok of tokens) {
@@ -157,24 +192,31 @@
     return out;
   }
 
-  // DOM References
+  // DOM Elements
   const searchInput = document.getElementById('searchInput');
   const clearSearchBtn = document.getElementById('clearSearchBtn');
   const kbdHint = document.getElementById('kbdHint');
   const quickSuggestions = document.getElementById('quickSuggestions');
-  const categoryBar = document.getElementById('categoryBar');
+  const totalCatalogCount = document.getElementById('totalCatalogCount');
+  const homeHub = document.getElementById('homeHub');
+  const pinnedSection = document.getElementById('pinnedSection');
+  const pinnedGrid = document.getElementById('pinnedGrid');
+  const categoryDirectory = document.getElementById('categoryDirectory');
+  const workspaceView = document.getElementById('workspaceView');
+  const workspaceTitle = document.getElementById('workspaceTitle');
+  const workspaceCount = document.getElementById('workspaceCount');
+  const categorySelect = document.getElementById('categorySelect');
   const profileSelect = document.getElementById('profileSelect');
   const platformSelect = document.getElementById('platformSelect');
-  const secondaryControls = document.getElementById('secondaryControls');
-  const mobileFilterToggle = document.getElementById('mobileFilterToggle');
-  const resultsMeta = document.getElementById('resultsMeta');
-  const resultsContainer = document.getElementById('resultsContainer');
-  const emptyState = document.getElementById('emptyState');
-  const emptyStateMsg = document.getElementById('emptyStateMsg');
+  const listPane = document.getElementById('listPane');
+  const inspectorPane = document.getElementById('inspectorPane');
   const toggleFavoritesBtn = document.getElementById('toggleFavoritesBtn');
   const favHeaderIcon = document.getElementById('favHeaderIcon');
   const favCountBadge = document.getElementById('favCountBadge');
   const detailModal = document.getElementById('detailModal');
+  const mobileDetailTitle = document.getElementById('mobileDetailTitle');
+  const mobileDetailCat = document.getElementById('mobileDetailCat');
+  const mobileDetailBody = document.getElementById('mobileDetailBody');
   const editorModal = document.getElementById('editorModal');
   const manageModal = document.getElementById('manageModal');
   const toast = document.getElementById('toast');
@@ -185,7 +227,7 @@
     toastText.textContent = msg;
     toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2100);
   }
 
   async function copyText(text, label = 'Ruta copiada al portapapeles') {
@@ -248,54 +290,10 @@
       showToast('Eliminada de guardadas');
     }
     saveJSON(STORAGE_FAVS, state.favorites);
-    renderAll();
-    if (state.activeRouteId === id) updateDetailFavButton(id);
-  }
-
-  // Renderers
-  function renderQuickChips() {
-    quickSuggestions.querySelectorAll('button').forEach((b) => b.remove());
-    QUICK_CHIPS.forEach((chip) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'quick-chip';
-      btn.textContent = chip.label;
-      btn.addEventListener('click', () => {
-        state.query = chip.query;
-        state.onlyFavorites = false;
-        state.category = 'Todas';
-        searchInput.value = chip.query;
-        searchInput.focus();
-        renderAll();
-      });
-      quickSuggestions.appendChild(btn);
-    });
-  }
-
-  function renderCategories() {
-    categoryBar.innerHTML = '';
-    CATEGORIES.forEach((cat) => {
-      const isActive = state.category === cat && !state.onlyFavorites;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.role = 'tab';
-      btn.setAttribute('aria-selected', String(isActive));
-      btn.className = `cat-pill${isActive ? ' active' : ''}`;
-      btn.textContent = cat;
-      btn.addEventListener('click', () => {
-        state.category = cat;
-        state.onlyFavorites = false;
-        renderAll();
-      });
-      categoryBar.appendChild(btn);
-    });
-  }
-
-  function renderHeaderFavorites() {
-    favCountBadge.textContent = String(state.favorites.length);
-    toggleFavoritesBtn.setAttribute('aria-pressed', String(state.onlyFavorites));
-    toggleFavoritesBtn.classList.toggle('active', state.onlyFavorites);
-    favHeaderIcon.setAttribute('fill', state.onlyFavorites ? 'currentColor' : 'none');
+    render();
+    if (!detailModal.classList.contains('hidden') && state.selectedRouteId === id) {
+      openMobileDetailSheet(id);
+    }
   }
 
   function getFilteredRoutes() {
@@ -321,16 +319,23 @@
       .map((x) => x.route);
   }
 
-  function buildBreadcrumbsHTML(steps, q = '') {
+  function buildBreadcrumbsHTML(steps) {
     return (steps || [])
       .map((step, i, arr) => {
         const isLast = i === arr.length - 1;
         const sep = !isLast
           ? '<svg class="crumb-sep" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>'
           : '';
-        return `<span class="crumb${isLast ? ' crumb-final' : ''}">${highlightText(step, q)}</span>${sep}`;
+        return `<span class="crumb${isLast ? ' crumb-final' : ''}">${escapeHTML(step)}</span>${sep}`;
       })
       .join('');
+  }
+
+  function formatInlinePathHTML(steps, q = '') {
+    if (!steps || !steps.length) return '';
+    return steps
+      .map((s, i) => (i === steps.length - 1 ? `<strong>${highlightText(s, q)}</strong>` : highlightText(s, q)))
+      .join(' › ');
   }
 
   function platformTagClass(platform) {
@@ -339,162 +344,72 @@
     return 'tag';
   }
 
-  function renderResults() {
-    const list = getFilteredRoutes();
-    const hasQuery = state.query.trim().length > 0;
+  function platformMiniClass(platform) {
+    if ((platform || '').includes('Portal Docente')) return 'mini-pill mini-pill-warning';
+    if ((platform || '').includes('iSéneca')) return 'mini-pill mini-pill-success';
+    return 'mini-pill';
+  }
 
-    clearSearchBtn.classList.toggle('hidden', !hasQuery);
-    kbdHint.classList.toggle('hidden', hasQuery);
+  // =========================================================================
+  // Shared Detail Renderer (works in BOTH Desktop Inspector & Mobile Sheet!)
+  // =========================================================================
+  function renderRouteDetailInto(route, container, isSheet = false) {
+    const all = getAllRoutes();
+    const isFav = state.favorites.includes(route.id);
+    const hasPhases = Array.isArray(route.phases) && route.phases.length > 0;
 
-    const totalText = list.length === 1 ? '1 ruta encontrada' : `${list.length} rutas disponibles`;
-    if (state.onlyFavorites) resultsMeta.textContent = `${totalText} · Guardadas`;
-    else if (hasQuery) resultsMeta.textContent = `${totalText} para «${state.query.trim()}»`;
-    else if (state.category !== 'Todas') resultsMeta.textContent = `${totalText} en ${state.category}`;
-    else resultsMeta.textContent = totalText;
+    container.innerHTML = '';
 
-    resultsContainer.innerHTML = '';
-
-    if (list.length === 0) {
-      emptyState.classList.remove('hidden');
-      emptyStateMsg.textContent = state.onlyFavorites
-        ? 'No tienes rutas guardadas que coincidan con este filtro. Pulsa la estrella en cualquier tarjeta para tenerla siempre a mano.'
-        : 'Prueba con otras palabras o pulsa «+ Añadir ruta» para incorporar este trámite a tu catálogo.';
-      return;
+    // Header (in desktop inspector; mobile sheet already has sticky header)
+    if (!isSheet) {
+      const head = document.createElement('div');
+      head.innerHTML = `
+        <div class="detail-head-badges">
+          <span class="tag">${escapeHTML(route.category)}</span>
+          <span class="tag">${escapeHTML(route.profile)}</span>
+          <span class="${platformTagClass(route.platform)}">${escapeHTML(route.platform)}</span>
+          ${route.custom ? '<span class="badge-accent">Personalizada</span>' : ''}
+          ${route.edited ? '<span class="badge-edited">Editada</span>' : ''}
+        </div>
+        <h2 class="detail-title">${escapeHTML(route.title)}</h2>
+      `;
+      container.appendChild(head);
+    } else {
+      const badges = document.createElement('div');
+      badges.className = 'detail-head-badges';
+      badges.style.marginBottom = '0';
+      badges.innerHTML = `
+        <span class="tag">${escapeHTML(route.profile)}</span>
+        <span class="${platformTagClass(route.platform)}">${escapeHTML(route.platform)}</span>
+        ${route.custom ? '<span class="badge-accent">Personalizada</span>' : ''}
+        ${route.edited ? '<span class="badge-edited">Editada</span>' : ''}
+      `;
+      container.appendChild(badges);
     }
 
-    emptyState.classList.add('hidden');
-    const frag = document.createDocumentFragment();
-
-    list.forEach((route) => {
-      const isFav = state.favorites.includes(route.id);
-      const hasPhases = Array.isArray(route.phases) && route.phases.length > 0;
-      const card = document.createElement('article');
-      card.className = 'route-card';
-      card.tabIndex = 0;
-      card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', `Abrir ruta: ${route.title}`);
-
-      card.innerHTML = `
-        <div>
-          <div class="card-top">
-            <div>
-              <div class="card-kicker-row">
-                <span class="card-category">${escapeHTML(route.category)}</span>
-                ${hasPhases ? `<span class="badge-accent">${route.phases.length} pasos</span>` : ''}
-                ${route.custom ? '<span class="badge-accent">Personalizada</span>' : ''}
-                ${route.edited ? '<span class="badge-edited">Editada</span>' : ''}
-              </div>
-              <h3 class="card-title">${highlightText(route.title, state.query)}</h3>
-            </div>
-            <button type="button" data-action="fav" class="fav-icon-btn${isFav ? ' is-fav' : ''}" aria-label="${isFav ? 'Quitar de guardadas' : 'Guardar ruta'}" title="${isFav ? 'Quitar de guardadas' : 'Guardar ruta'}">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-            </button>
-          </div>
-          <div class="breadcrumbs" style="margin-top:12px;">
-            ${buildBreadcrumbsHTML(route.path, state.query)}
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="card-tags">
-            <span class="tag">${escapeHTML(route.profile)}</span>
-            <span class="${platformTagClass(route.platform)}">${escapeHTML(route.platform)}</span>
-          </div>
-          <div class="card-actions">
-            <button type="button" data-action="edit" class="ghost-btn" title="Editar esta ruta">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 20h9"></path>
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-              </svg>
-              <span>Editar</span>
-            </button>
-            <button type="button" data-action="copy" class="ghost-btn" title="Copiar ruta completa">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span>Copiar</span>
-            </button>
-          </div>
-        </div>
-      `;
-
-      card.addEventListener('click', (e) => {
-        const act = e.target.closest('[data-action]');
-        if (act) {
-          e.stopPropagation();
-          if (act.dataset.action === 'fav') toggleFavorite(route.id);
-          if (act.dataset.action === 'copy') copyText(formatRouteCopyText(route));
-          if (act.dataset.action === 'edit') openEditorModal(route.id);
-          return;
-        }
-        openDetailModal(route.id);
-      });
-
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openDetailModal(route.id);
-        }
-      });
-
-      frag.appendChild(card);
-    });
-
-    resultsContainer.appendChild(frag);
-  }
-
-  function renderAll() {
-    renderHeaderFavorites();
-    renderCategories();
-    renderResults();
-  }
-
-  // =========================================================================
-  // Detail Sheet
-  // =========================================================================
-  function updateDetailFavButton(id) {
-    const btn = document.getElementById('detailFavBtn');
-    const isFav = state.favorites.includes(id);
-    btn.innerHTML = `
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${isFav ? 'color:var(--star)' : ''}">
-        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-      </svg>
-      <span>${isFav ? 'Guardada' : 'Guardar'}</span>
-    `;
-  }
-
-  function openDetailModal(routeId) {
-    const all = getAllRoutes();
-    const route = all.find((r) => r.id === routeId);
-    if (!route) return;
-
-    state.activeRouteId = route.id;
-    document.getElementById('detailTitle').textContent = route.title;
-    document.getElementById('detailDesc').textContent = route.description || '';
-    document.getElementById('detailDesc').classList.toggle('hidden', !route.description);
-
-    document.getElementById('detailBadges').innerHTML = `
-      <span class="tag">${escapeHTML(route.category)}</span>
-      <span class="tag">${escapeHTML(route.profile)}</span>
-      <span class="${platformTagClass(route.platform)}">${escapeHTML(route.platform)}</span>
-      ${route.edited ? '<span class="badge-edited">Editada</span>' : ''}
-      ${route.custom ? '<span class="badge-accent">Personalizada</span>' : ''}
-    `;
-
-    const hasPhases = Array.isArray(route.phases) && route.phases.length > 0;
-    const singleBox = document.getElementById('singlePathBox');
-    const checklistSec = document.getElementById('checklistSection');
-    const multiBox = document.getElementById('multiPhaseContainer');
+    if (route.description) {
+      const p = document.createElement('p');
+      p.className = 'detail-desc';
+      p.textContent = route.description;
+      container.appendChild(p);
+    }
 
     if (hasPhases) {
-      singleBox.classList.add('hidden');
-      checklistSec.classList.add('hidden');
-      multiBox.classList.remove('hidden');
+      const wrap = document.createElement('div');
+      wrap.innerHTML = `
+        <div class="path-box-head">
+          <h3 class="section-label">Proceso por fases (${route.phases.length})</h3>
+          <button type="button" data-copy-all class="ghost-btn">Copiar todo</button>
+        </div>
+      `;
+      wrap.querySelector('[data-copy-all]').addEventListener('click', () => {
+        copyText(formatRouteCopyText(route), 'Proceso completo copiado');
+      });
 
-      const listEl = document.getElementById('multiPhaseList');
-      listEl.innerHTML = '';
+      const list = document.createElement('div');
+      list.style.display = 'flex';
+      list.style.flexDirection = 'column';
+      list.style.gap = '8px';
 
       route.phases.forEach((phase, idx) => {
         const card = document.createElement('div');
@@ -505,7 +420,7 @@
               <span data-circle class="step-circle">${idx + 1}</span>
               <span class="phase-title step-text">${escapeHTML(phase.title)}</span>
             </button>
-            <button type="button" data-copy-phase class="ghost-btn">Copiar</button>
+            <button type="button" data-copy-p class="ghost-btn">Copiar</button>
           </div>
           <div class="breadcrumbs phase-indent">${buildBreadcrumbsHTML(phase.path)}</div>
           ${phase.note ? `<p class="phase-note phase-indent">${escapeHTML(phase.note)}</p>` : ''}
@@ -515,38 +430,57 @@
           const done = card.classList.toggle('done');
           const c = card.querySelector('[data-circle]');
           c.innerHTML = done
-            ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+            ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
             : String(idx + 1);
         });
-
-        card.querySelector('[data-copy-phase]').addEventListener('click', () => {
-          copyText((phase.path || []).join(' > '));
-        });
-
-        listEl.appendChild(card);
+        card.querySelector('[data-copy-p]').addEventListener('click', () => copyText((phase.path || []).join(' > ')));
+        list.appendChild(card);
       });
-    } else {
-      singleBox.classList.remove('hidden');
-      checklistSec.classList.remove('hidden');
-      multiBox.classList.add('hidden');
 
-      document.getElementById('detailBreadcrumbs').innerHTML = buildBreadcrumbsHTML(route.path);
-      const cl = document.getElementById('detailChecklist');
-      cl.innerHTML = '';
+      wrap.appendChild(list);
+      container.appendChild(wrap);
+    } else {
+      // Single path box + compact interactive checklist
+      const pathBox = document.createElement('div');
+      pathBox.className = 'path-box';
+      pathBox.innerHTML = `
+        <div class="path-box-head">
+          <span class="section-label">Ruta en Séneca</span>
+          <button type="button" data-copy-single class="ghost-btn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copiar</span>
+          </button>
+        </div>
+        <div class="breadcrumbs">${buildBreadcrumbsHTML(route.path)}</div>
+      `;
+      pathBox.querySelector('[data-copy-single]').addEventListener('click', () => copyText(formatRouteCopyText(route)));
+      container.appendChild(pathBox);
+
+      const clWrap = document.createElement('div');
+      clWrap.innerHTML = `
+        <div class="path-box-head">
+          <h3 class="section-label">Paso a paso</h3>
+          <span style="font-size:11.5px;color:var(--ink-muted);">Pulsa para marcar</span>
+        </div>
+      `;
+      const ol = document.createElement('ol');
+      ol.className = 'checklist';
 
       (route.path || []).forEach((step, idx, arr) => {
         const li = document.createElement('li');
-        const isLast = idx === arr.length - 1;
         const verb = idx === 0
-          ? (route.platform === 'Portal Docente' ? 'Accede a' : 'En el menú lateral izquierdo, pulsa en')
-          : (isLast ? 'Selecciona la pantalla final:' : 'Despliega el apartado');
+          ? (route.platform === 'Portal Docente' ? 'Accede a' : 'Menú izquierdo')
+          : (idx === arr.length - 1 ? 'Pantalla final' : 'Apartado');
 
         li.innerHTML = `
           <button type="button" class="check-item">
             <span data-circle class="step-circle">${idx + 1}</span>
             <span>
-              <span class="card-category" style="display:block;">${verb}</span>
-              <span class="step-text" style="font-size:14px;font-weight:550;">${escapeHTML(step)}</span>
+              <span style="display:block;font-size:11px;color:var(--ink-muted);">${verb}</span>
+              <span class="step-text" style="font-size:13.5px;font-weight:550;">${escapeHTML(step)}</span>
             </span>
           </button>
         `;
@@ -555,49 +489,414 @@
           const done = btn.classList.toggle('done');
           const c = btn.querySelector('[data-circle]');
           c.innerHTML = done
-            ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+            ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
             : String(idx + 1);
         });
-        cl.appendChild(li);
+        ol.appendChild(li);
+      });
+
+      clWrap.appendChild(ol);
+      container.appendChild(clWrap);
+    }
+
+    if (route.tip) {
+      const tip = document.createElement('div');
+      tip.className = 'tip-box';
+      tip.innerHTML = `
+        <span class="tip-icon">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </span>
+        <div>
+          <strong>Consejo docente</strong>
+          <p>${escapeHTML(route.tip)}</p>
+        </div>
+      `;
+      container.appendChild(tip);
+    }
+
+    const rels = (route.related || []).map((id) => all.find((r) => r.id === id)).filter(Boolean);
+    if (rels.length) {
+      const relWrap = document.createElement('div');
+      relWrap.innerHTML = '<h3 class="section-label">Relacionadas</h3>';
+      const relList = document.createElement('div');
+      relList.className = 'related-list';
+      rels.forEach((rel) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'related-chip';
+        chip.textContent = rel.title;
+        chip.addEventListener('click', () => selectAndShowRoute(rel.id, isSheet));
+        relList.appendChild(chip);
+      });
+      relWrap.appendChild(relList);
+      container.appendChild(relWrap);
+    }
+
+    // Footer actions
+    const footer = document.createElement('div');
+    footer.className = 'detail-footer';
+    footer.innerHTML = `
+      <div class="btn-group">
+        <button type="button" data-fav class="btn btn-secondary">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${isFav ? 'color:var(--star)' : ''}">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>${isFav ? 'Guardada' : 'Guardar'}</span>
+        </button>
+        <button type="button" data-edit class="btn btn-secondary">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>Editar</span>
+        </button>
+      </div>
+      <div class="btn-group">
+        ${route.edited ? '<button type="button" data-restore class="btn btn-secondary">Restaurar</button>' : ''}
+        ${route.custom ? '<button type="button" data-delete class="btn btn-danger">Eliminar</button>' : ''}
+      </div>
+    `;
+
+    footer.querySelector('[data-fav]').addEventListener('click', () => toggleFavorite(route.id));
+    footer.querySelector('[data-edit]').addEventListener('click', () => openEditorModal(route.id));
+
+    const restoreBtn = footer.querySelector('[data-restore]');
+    if (restoreBtn) {
+      restoreBtn.addEventListener('click', () => {
+        delete state.overrides[route.id];
+        saveJSON(STORAGE_OVERRIDES, state.overrides);
+        render();
+        if (isSheet) openMobileDetailSheet(route.id);
+        showToast('Ruta restaurada al original');
       });
     }
 
-    const tipBox = document.getElementById('detailTipBox');
-    tipBox.classList.toggle('hidden', !route.tip);
-    document.getElementById('detailTipText').textContent = route.tip || '';
+    const delBtn = footer.querySelector('[data-delete]');
+    if (delBtn) {
+      delBtn.addEventListener('click', () => {
+        if (delBtn.dataset.confirm !== '1') {
+          delBtn.dataset.confirm = '1';
+          delBtn.textContent = '¿Seguro? Pulsa de nuevo';
+          return;
+        }
+        state.customRoutes = state.customRoutes.filter((r) => r.id !== route.id);
+        state.favorites = state.favorites.filter((fid) => fid !== route.id);
+        saveJSON(STORAGE_CUSTOM, state.customRoutes);
+        saveJSON(STORAGE_FAVS, state.favorites);
+        state.selectedRouteId = null;
+        closeMobileDetailSheet();
+        render();
+        showToast('Ruta eliminada');
+      });
+    }
 
-    const relSec = document.getElementById('detailRelatedSection');
-    const relList = document.getElementById('detailRelatedList');
-    relList.innerHTML = '';
-    const rels = (route.related || []).map((id) => all.find((r) => r.id === id)).filter(Boolean);
-    relSec.classList.toggle('hidden', rels.length === 0);
-    rels.forEach((rel) => {
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'related-chip';
-      chip.textContent = rel.title;
-      chip.addEventListener('click', () => openDetailModal(rel.id));
-      relList.appendChild(chip);
-    });
+    container.appendChild(footer);
+  }
 
-    document.getElementById('detailRestoreBtn').classList.toggle('hidden', !route.edited);
-    document.getElementById('detailDeleteBtn').classList.toggle('hidden', !route.custom);
-    document.getElementById('detailDeleteBtn').dataset.confirm = '0';
-    document.getElementById('detailDeleteBtn').textContent = 'Eliminar';
-
-    updateDetailFavButton(route.id);
+  function openMobileDetailSheet(routeId) {
+    const route = getAllRoutes().find((r) => r.id === routeId);
+    if (!route) return;
+    state.selectedRouteId = route.id;
+    mobileDetailCat.textContent = route.category;
+    mobileDetailTitle.textContent = route.title;
+    renderRouteDetailInto(route, mobileDetailBody, true);
     detailModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
   }
 
-  function closeDetailModal() {
+  function closeMobileDetailSheet() {
     detailModal.classList.add('hidden');
-    state.activeRouteId = null;
     document.body.style.overflow = '';
   }
 
+  function selectAndShowRoute(routeId, forceSheet = false) {
+    const route = getAllRoutes().find((r) => r.id === routeId);
+    if (!route) return;
+    state.selectedRouteId = route.id;
+
+    if (forceSheet || !isDesktop()) {
+      openMobileDetailSheet(route.id);
+      return;
+    }
+
+    // On desktop: if route isn't in current filtered list, jump to its category so Master-Detail shows it cleanly
+    if (state.view === 'home' || !getFilteredRoutes().some((r) => r.id === route.id)) {
+      state.view = 'workspace';
+      state.onlyFavorites = false;
+      state.query = '';
+      searchInput.value = '';
+      state.category = route.category;
+      state.profile = 'all';
+      state.platform = 'all';
+      profileSelect.value = 'all';
+      platformSelect.value = 'all';
+    }
+    render();
+  }
+
   // =========================================================================
-  // Full Create & Edit Route Modal (Single + Multi-Phase)
+  // Home Hub & Master-Detail Renderers
+  // =========================================================================
+  function renderQuickChips() {
+    quickSuggestions.innerHTML = '';
+    QUICK_CHIPS.forEach((chip) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quick-chip';
+      btn.textContent = chip.label;
+      btn.addEventListener('click', () => {
+        state.query = chip.query;
+        state.view = 'workspace';
+        state.onlyFavorites = false;
+        state.category = 'Todas';
+        state.selectedRouteId = null;
+        searchInput.value = chip.query;
+        render();
+      });
+      quickSuggestions.appendChild(btn);
+    });
+  }
+
+  function populateCategorySelect() {
+    categorySelect.innerHTML = '<option value="Todas">Todas las áreas</option>' +
+      CATEGORY_META.map((c) => `<option value="${escapeHTML(c.name)}">${escapeHTML(c.name)}</option>`).join('');
+  }
+
+  function renderHomeHub() {
+    const all = getAllRoutes();
+    totalCatalogCount.textContent = `${all.length} rutas`;
+
+    // Pinned / Saved routes (max 4 compact tiles)
+    const favRoutes = state.favorites
+      .map((id) => all.find((r) => r.id === id))
+      .filter(Boolean)
+      .slice(0, 4);
+
+    pinnedSection.classList.toggle('hidden', favRoutes.length === 0);
+    pinnedGrid.innerHTML = '';
+    favRoutes.forEach((route) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pinned-tile';
+      btn.innerHTML = `
+        <span class="pinned-title">${escapeHTML(route.title)}</span>
+        <span class="pinned-path">${escapeHTML((route.path || []).join(' › '))}</span>
+      `;
+      btn.addEventListener('click', () => selectAndShowRoute(route.id, false));
+      pinnedGrid.appendChild(btn);
+    });
+
+    // 3x3 Category Directory
+    categoryDirectory.innerHTML = '';
+    CATEGORY_META.forEach((cat) => {
+      const count = all.filter((r) => r.category === cat.name).length;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cat-tile';
+      btn.innerHTML = `
+        <span class="cat-tile-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${cat.icon}</svg>
+        </span>
+        <span class="cat-tile-body">
+          <span class="cat-tile-name">${escapeHTML(cat.name)}</span>
+          <span class="cat-tile-desc">${escapeHTML(cat.short)}</span>
+        </span>
+        <span class="cat-tile-meta">
+          <span>${count}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </span>
+      `;
+      btn.addEventListener('click', () => {
+        state.view = 'workspace';
+        state.onlyFavorites = false;
+        state.category = cat.name;
+        state.selectedRouteId = null;
+        render();
+      });
+      categoryDirectory.appendChild(btn);
+    });
+  }
+
+  function renderWorkspace() {
+    const list = getFilteredRoutes();
+    categorySelect.value = state.onlyFavorites ? 'Todas' : state.category;
+    categorySelect.classList.toggle('hidden', state.onlyFavorites);
+
+    if (state.onlyFavorites) workspaceTitle.textContent = 'Guardadas';
+    else if (state.query.trim()) workspaceTitle.textContent = `«${state.query.trim()}»`;
+    else if (state.category !== 'Todas') workspaceTitle.textContent = state.category;
+    else workspaceTitle.textContent = 'Todas las rutas';
+
+    workspaceCount.textContent = list.length === 1 ? '1 ruta' : `${list.length} rutas`;
+
+    // Ensure valid selection on desktop
+    if (list.length > 0 && !list.some((r) => r.id === state.selectedRouteId)) {
+      state.selectedRouteId = list[0].id;
+    } else if (list.length === 0) {
+      state.selectedRouteId = null;
+    }
+
+    listPane.innerHTML = '';
+
+    if (list.length === 0) {
+      listPane.innerHTML = `
+        <div class="empty-state">
+          <h2>Sin resultados</h2>
+          <p>${state.onlyFavorites ? 'No hay rutas guardadas con este filtro.' : 'Prueba con otras palabras o añade esta nueva ruta a tu catálogo.'}</p>
+          <div class="empty-actions">
+            <button id="wsResetBtn" type="button" class="btn btn-secondary">Volver al inicio</button>
+            <button id="wsAddBtn" type="button" class="btn btn-primary">+ Nueva ruta</button>
+          </div>
+        </div>
+      `;
+      listPane.querySelector('#wsResetBtn').addEventListener('click', goHome);
+      listPane.querySelector('#wsAddBtn').addEventListener('click', () => openEditorModal(null));
+
+      inspectorPane.innerHTML = `
+        <div class="inspector-empty">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.5;">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span style="font-size:13.5px;">Selecciona o crea una ruta para ver el paso a paso.</span>
+        </div>
+      `;
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    list.forEach((route) => {
+      const isFav = state.favorites.includes(route.id);
+      const isSelected = isDesktop() && route.id === state.selectedRouteId;
+      const hasPhases = Array.isArray(route.phases) && route.phases.length > 0;
+
+      const row = document.createElement('div');
+      row.className = `route-row${isSelected ? ' selected' : ''}`;
+      row.setAttribute('role', 'button');
+      row.tabIndex = 0;
+      row.dataset.id = route.id;
+
+      row.innerHTML = `
+        <div class="route-row-main">
+          <div class="route-row-top">
+            <span class="route-row-title">${highlightText(route.title, state.query)}</span>
+          </div>
+          <div class="route-row-path">${formatInlinePathHTML(route.path, state.query)}</div>
+          <div class="route-row-meta">
+            <span class="mini-pill">${escapeHTML(route.profile)}</span>
+            <span class="${platformMiniClass(route.platform)}">${escapeHTML(route.platform)}</span>
+            ${hasPhases ? `<span class="mini-pill mini-pill-accent">${route.phases.length} pasos</span>` : ''}
+            ${route.custom ? '<span class="mini-pill mini-pill-accent">Tuya</span>' : ''}
+            ${route.edited ? '<span class="mini-pill mini-pill-warning">Editada</span>' : ''}
+          </div>
+        </div>
+        <div class="route-row-right">
+          <button type="button" data-action="copy" class="row-icon-btn" title="Copiar ruta" aria-label="Copiar ruta">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+          <button type="button" data-action="fav" class="row-icon-btn${isFav ? ' is-fav' : ''}" title="${isFav ? 'Quitar de guardadas' : 'Guardar'}" aria-label="Guardar ruta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </button>
+          <svg class="row-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+      `;
+
+      row.addEventListener('click', (e) => {
+        const act = e.target.closest('[data-action]');
+        if (act) {
+          e.stopPropagation();
+          if (act.dataset.action === 'copy') copyText(formatRouteCopyText(route));
+          if (act.dataset.action === 'fav') toggleFavorite(route.id);
+          return;
+        }
+        state.selectedRouteId = route.id;
+        if (isDesktop()) {
+          renderWorkspaceSelectionOnly(route);
+        } else {
+          openMobileDetailSheet(route.id);
+        }
+      });
+
+      row.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          row.click();
+        }
+      });
+
+      frag.appendChild(row);
+    });
+
+    listPane.appendChild(frag);
+
+    // Populate Desktop Inspector
+    const activeRoute = list.find((r) => r.id === state.selectedRouteId) || list[0];
+    renderInspector(activeRoute);
+  }
+
+  function renderWorkspaceSelectionOnly(route) {
+    listPane.querySelectorAll('.route-row').forEach((el) => {
+      el.classList.toggle('selected', el.dataset.id === route.id);
+    });
+    renderInspector(route);
+  }
+
+  function renderInspector(route) {
+    if (!route) return;
+    inspectorPane.scrollTop = 0;
+    inspectorPane.innerHTML = '<div class="inspector-content"></div>';
+    renderRouteDetailInto(route, inspectorPane.firstElementChild, false);
+  }
+
+  function render() {
+    const hasQuery = state.query.trim().length > 0;
+    clearSearchBtn.classList.toggle('hidden', !hasQuery);
+    kbdHint.classList.toggle('hidden', hasQuery);
+
+    // Header favorites badge
+    favCountBadge.textContent = String(state.favorites.length);
+    const favActive = state.view === 'workspace' && state.onlyFavorites;
+    toggleFavoritesBtn.setAttribute('aria-pressed', String(favActive));
+    toggleFavoritesBtn.classList.toggle('active', favActive);
+    favHeaderIcon.setAttribute('fill', favActive ? 'currentColor' : 'none');
+
+    if (state.view === 'home') {
+      homeHub.classList.remove('hidden');
+      workspaceView.classList.add('hidden');
+      renderHomeHub();
+    } else {
+      homeHub.classList.add('hidden');
+      workspaceView.classList.remove('hidden');
+      renderWorkspace();
+    }
+  }
+
+  function goHome() {
+    state.view = 'home';
+    state.query = '';
+    state.category = 'Todas';
+    state.profile = 'all';
+    state.platform = 'all';
+    state.onlyFavorites = false;
+    state.selectedRouteId = null;
+    searchInput.value = '';
+    profileSelect.value = 'all';
+    platformSelect.value = 'all';
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // =========================================================================
+  // Route Editor Modal (Create & Edit Single or Multi-Phase)
   // =========================================================================
   const edSingleWrap = document.getElementById('edSingleWrap');
   const edPhasesWrap = document.getElementById('edPhasesWrap');
@@ -645,20 +944,18 @@
   }
 
   function openEditorModal(routeId = null) {
-    closeDetailModal();
+    closeMobileDetailSheet();
     state.editingRouteId = routeId;
     edPhasesList.innerHTML = '';
-
-    const form = document.getElementById('routeEditorForm');
-    form.reset();
+    document.getElementById('routeEditorForm').reset();
 
     if (routeId) {
       const route = getAllRoutes().find((r) => r.id === routeId);
       if (!route) return;
       document.getElementById('editorModalTitle').textContent = 'Editar ruta';
-      document.getElementById('editorSubtitle').textContent = route.custom ? 'Ruta personalizada' : 'Se guardará tu versión editada (restaurable)';
+      document.getElementById('editorSubtitle').textContent = route.custom ? 'Ruta personalizada' : 'Se guarda tu versión editada (restaurable)';
       document.getElementById('edTitle').value = route.title || '';
-      document.getElementById('edCategory').value = route.category || CATEGORIES[1];
+      document.getElementById('edCategory').value = route.category || CATEGORY_META[0].name;
       document.getElementById('edProfile').value = route.profile || 'Profesorado';
       document.getElementById('edPlatform').value = route.platform || 'Solo Web';
       document.getElementById('edDesc').value = route.description || '';
@@ -675,11 +972,10 @@
       }
     } else {
       document.getElementById('editorModalTitle').textContent = 'Añadir nueva ruta';
-      document.getElementById('editorSubtitle').textContent = 'Se guardará inmediatamente en tu dispositivo';
+      document.getElementById('editorSubtitle').textContent = 'Se guarda al instante en tu dispositivo';
       setEditorMode('single');
-      if (state.query.trim()) {
-        document.getElementById('edTitle').value = state.query.trim();
-      }
+      if (state.query.trim()) document.getElementById('edTitle').value = state.query.trim();
+      if (state.category !== 'Todas') document.getElementById('edCategory').value = state.category;
     }
 
     editorModal.classList.remove('hidden');
@@ -760,9 +1056,9 @@
       }
       const editedId = state.editingRouteId;
       closeEditorModal();
-      renderAll();
+      state.selectedRouteId = editedId;
+      render();
       showToast('Ruta actualizada');
-      openDetailModal(editedId);
     } else {
       const newRoute = {
         id: 'custom-' + Date.now(),
@@ -773,11 +1069,13 @@
       state.customRoutes.unshift(newRoute);
       saveJSON(STORAGE_CUSTOM, state.customRoutes);
       closeEditorModal();
+      state.view = 'workspace';
       state.onlyFavorites = false;
-      state.category = 'Todas';
+      state.category = newRoute.category;
       state.query = '';
       searchInput.value = '';
-      renderAll();
+      state.selectedRouteId = newRoute.id;
+      render();
       showToast('Nueva ruta guardada');
     }
   });
@@ -862,7 +1160,7 @@
           saveJSON(STORAGE_FAVS, state.favorites);
         }
 
-        renderAll();
+        render();
         openManageModal();
         showToast(`Importación lista (+${added} nuevas, ${updated} editadas)`);
       } catch {
@@ -876,8 +1174,7 @@
 
   document.getElementById('copyBaseCodeBtn').addEventListener('click', () => {
     const cleanAll = getAllRoutes().map(({ edited, custom, ...rest }) => rest);
-    const code = `window.SENECA_BASE_ROUTES = ${JSON.stringify(cleanAll, null, 2)};\n`;
-    copyText(code, 'Código routes-data.js copiado');
+    copyText(`window.SENECA_BASE_ROUTES = ${JSON.stringify(cleanAll, null, 2)};\n`, 'Código routes-data.js copiado');
   });
 
   // PWA Install Prompt
@@ -897,130 +1194,134 @@
   });
 
   // =========================================================================
-  // General Events
+  // Event Wiring & Keyboard Navigation (⌘K, ↑/↓, Esc)
   // =========================================================================
   searchInput.addEventListener('input', (e) => {
     state.query = e.target.value;
-    renderResults();
+    if (state.query.trim()) {
+      state.view = 'workspace';
+      state.onlyFavorites = false;
+      state.selectedRouteId = null;
+    } else if (state.category === 'Todas' && !state.onlyFavorites && state.profile === 'all' && state.platform === 'all') {
+      state.view = 'home';
+    }
+    render();
   });
 
   clearSearchBtn.addEventListener('click', () => {
     state.query = '';
     searchInput.value = '';
+    if (state.category === 'Todas' && !state.onlyFavorites && state.profile === 'all' && state.platform === 'all') {
+      state.view = 'home';
+    }
     searchInput.focus();
-    renderResults();
+    render();
+  });
+
+  categorySelect.addEventListener('change', (e) => {
+    state.category = e.target.value;
+    state.onlyFavorites = false;
+    state.selectedRouteId = null;
+    render();
   });
 
   profileSelect.addEventListener('change', (e) => {
     state.profile = e.target.value;
-    renderResults();
+    state.selectedRouteId = null;
+    render();
   });
 
   platformSelect.addEventListener('change', (e) => {
     state.platform = e.target.value;
-    renderResults();
-  });
-
-  mobileFilterToggle.addEventListener('click', () => {
-    secondaryControls.classList.toggle('open');
+    state.selectedRouteId = null;
+    render();
   });
 
   toggleFavoritesBtn.addEventListener('click', () => {
-    state.onlyFavorites = !state.onlyFavorites;
-    renderAll();
+    if (state.view === 'workspace' && state.onlyFavorites) {
+      goHome();
+    } else {
+      state.view = 'workspace';
+      state.onlyFavorites = true;
+      state.query = '';
+      searchInput.value = '';
+      state.selectedRouteId = null;
+      render();
+    }
   });
 
-  function resetAllFilters() {
-    state.query = '';
-    state.category = 'Todas';
-    state.profile = 'all';
-    state.platform = 'all';
-    state.onlyFavorites = false;
-    searchInput.value = '';
-    profileSelect.value = 'all';
-    platformSelect.value = 'all';
-    renderAll();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  document.getElementById('openAllFavsLink').addEventListener('click', () => {
+    state.view = 'workspace';
+    state.onlyFavorites = true;
+    state.selectedRouteId = null;
+    render();
+  });
 
-  document.getElementById('brandReset').addEventListener('click', resetAllFilters);
-  document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+  document.getElementById('browseAllLink').addEventListener('click', () => {
+    state.view = 'workspace';
+    state.onlyFavorites = false;
+    state.category = 'Todas';
+    state.selectedRouteId = null;
+    render();
+  });
+
+  document.getElementById('brandReset').addEventListener('click', goHome);
+  document.getElementById('backHomeBtn').addEventListener('click', goHome);
   document.getElementById('openAddModalBtn').addEventListener('click', () => openEditorModal(null));
-  document.getElementById('emptyAddRouteBtn').addEventListener('click', () => openEditorModal(null));
   document.getElementById('closeEditorBtn').addEventListener('click', closeEditorModal);
   document.getElementById('cancelEditorBtn').addEventListener('click', closeEditorModal);
   editorModal.addEventListener('click', (e) => { if (e.target === editorModal) closeEditorModal(); });
 
-  document.getElementById('closeDetailBtn').addEventListener('click', closeDetailModal);
-  detailModal.addEventListener('click', (e) => { if (e.target === detailModal) closeDetailModal(); });
+  document.getElementById('closeDetailBtn').addEventListener('click', closeMobileDetailSheet);
+  detailModal.addEventListener('click', (e) => { if (e.target === detailModal) closeMobileDetailSheet(); });
 
-  document.getElementById('detailCopyBtn').addEventListener('click', () => {
-    const r = getAllRoutes().find((x) => x.id === state.activeRouteId);
-    if (r) copyText(formatRouteCopyText(r));
-  });
-
-  document.getElementById('copyAllPhasesBtn').addEventListener('click', () => {
-    const r = getAllRoutes().find((x) => x.id === state.activeRouteId);
-    if (r) copyText(formatRouteCopyText(r), 'Proceso completo copiado');
-  });
-
-  document.getElementById('detailFavBtn').addEventListener('click', () => {
-    if (state.activeRouteId) toggleFavorite(state.activeRouteId);
-  });
-
-  document.getElementById('detailEditBtn').addEventListener('click', () => {
-    if (state.activeRouteId) openEditorModal(state.activeRouteId);
-  });
-
-  document.getElementById('detailRestoreBtn').addEventListener('click', () => {
-    if (!state.activeRouteId) return;
-    delete state.overrides[state.activeRouteId];
-    saveJSON(STORAGE_OVERRIDES, state.overrides);
-    const id = state.activeRouteId;
-    renderAll();
-    openDetailModal(id);
-    showToast('Ruta restaurada al original');
-  });
-
-  document.getElementById('detailDeleteBtn').addEventListener('click', (e) => {
-    const btn = e.currentTarget;
-    if (btn.dataset.confirm !== '1') {
-      btn.dataset.confirm = '1';
-      btn.textContent = '¿Seguro? Pulsa de nuevo';
-      return;
-    }
-    const id = state.activeRouteId;
-    state.customRoutes = state.customRoutes.filter((r) => r.id !== id);
-    state.favorites = state.favorites.filter((fid) => fid !== id);
-    saveJSON(STORAGE_CUSTOM, state.customRoutes);
-    saveJSON(STORAGE_FAVS, state.favorites);
-    closeDetailModal();
-    renderAll();
-    showToast('Ruta eliminada');
-  });
-
-  // Keyboard Shortcuts
+  // Keyboard shortcuts: ⌘K focus search, ↑/↓ navigate list on desktop, Esc close/go home
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      closeDetailModal();
+      closeMobileDetailSheet();
       closeEditorModal();
       closeManageModal();
       searchInput.focus();
       searchInput.select();
-    } else if (e.key === 'Escape') {
+      return;
+    }
+
+    if (e.key === 'Escape') {
       if (!editorModal.classList.contains('hidden')) closeEditorModal();
-      else if (!detailModal.classList.contains('hidden')) closeDetailModal();
+      else if (!detailModal.classList.contains('hidden')) closeMobileDetailSheet();
       else if (!manageModal.classList.contains('hidden')) closeManageModal();
-      else if (document.activeElement === searchInput && state.query) {
-        state.query = '';
-        searchInput.value = '';
-        renderResults();
-      }
+      else if (state.view === 'workspace') goHome();
+      return;
+    }
+
+    if (
+      state.view === 'workspace' &&
+      isDesktop() &&
+      editorModal.classList.contains('hidden') &&
+      manageModal.classList.contains('hidden') &&
+      (e.key === 'ArrowDown' || e.key === 'ArrowUp')
+    ) {
+      const list = getFilteredRoutes();
+      if (!list.length) return;
+      e.preventDefault();
+      const idx = list.findIndex((r) => r.id === state.selectedRouteId);
+      const nextIdx = e.key === 'ArrowDown'
+        ? (idx + 1) % list.length
+        : (idx - 1 + list.length) % list.length;
+      const next = list[nextIdx];
+      state.selectedRouteId = next.id;
+      renderWorkspaceSelectionOnly(next);
+      const el = listPane.querySelector(`[data-id="${CSS.escape(next.id)}"]`);
+      if (el) el.scrollIntoView({ block: 'nearest' });
     }
   });
 
-  // Register Offline Service Worker
+  // Re-sync layout on viewport resize across 900px breakpoint
+  window.matchMedia('(min-width: 900px)').addEventListener('change', () => {
+    if (state.view === 'workspace') render();
+  });
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1028,6 +1329,7 @@
   }
 
   syncThemeIcons();
+  populateCategorySelect();
   renderQuickChips();
-  renderAll();
+  render();
 })();
