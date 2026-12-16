@@ -1,4 +1,4 @@
-const CACHE_NAME = 'seneca-clic-v6';
+const CACHE_NAME = 'seneca-clic-v7';
 const ASSETS = [
   './',
   './index.html',
