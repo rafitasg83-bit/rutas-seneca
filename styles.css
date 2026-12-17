@@ -7,6 +7,7 @@
   --bg: #f4f8fc;
   --bg-wash: linear-gradient(180deg, #e7f4fe 0%, #f4f8fc 240px, #f4f8fc 100%);
   --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.92);
   --surface-2: #edf4fb;
   --surface-hover: #f2f8fe;
   --surface-selected: rgba(0, 118, 228, 0.10);
@@ -47,6 +48,7 @@
   --bg: #041126;
   --bg-wash: linear-gradient(180deg, #071c3b 0%, #041126 240px, #041126 100%);
   --surface: #0a1d3b;
+  --surface-glass: rgba(10, 29, 59, 0.92);
   --surface-2: #122b52;
   --surface-hover: #10274a;
   --surface-selected: rgba(56, 182, 255, 0.17);
@@ -82,10 +84,17 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  background-color: #06244e;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.45;
@@ -99,7 +108,7 @@ body {
 }
 
 button, input, select, textarea { font-family: inherit; color: inherit; }
-button { cursor: pointer; border: none; background: none; padding: 0; }
+button { cursor: pointer; border: none; background: none; padding: 0; touch-action: manipulation; }
 .hidden { display: none !important; }
 
 /* ==========================================================================
@@ -251,25 +260,31 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
    Compact Main Shell & Aulya Aqua-Mint Hero Spotlight Card
    ========================================================================== */
 .app-shell {
+  width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 14px 16px 16px;
+  padding: 14px 14px 18px;
 }
 
 @media (min-width: 640px) {
-  .app-shell { padding: 14px 24px 16px; }
+  .app-shell { padding: 14px 24px 18px; }
 }
 
 .spotlight-section {
   position: relative;
   overflow: hidden;
+  width: 100%;
   max-width: 100%;
   margin: 0 auto 14px;
-  padding: 14px 18px 16px;
+  padding: 14px 16px 16px;
   border-radius: 20px;
   background: linear-gradient(120deg, #ffffff 0%, #f4fcfb 58%, #ddf7f3 100%);
   border: 1px solid rgba(0, 184, 169, 0.16);
   box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 640px) {
+  .spotlight-section { padding: 14px 18px 16px; }
 }
 
 .spotlight-section::after {
@@ -292,14 +307,15 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 10px;
 }
 
 .spotlight-heading h1 {
   margin: 0;
+  min-width: 0;
   font-family: var(--font-display);
-  font-size: clamp(19px, 2.3vw, 23px);
+  font-size: clamp(18px, 4.6vw, 23px);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -315,6 +331,7 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
   padding: 3px 10px;
   border-radius: 999px;
   white-space: nowrap;
+  flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
 
@@ -350,11 +367,16 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 
 .search-input {
   width: 100%;
+  min-width: 0;
   border: none;
   background: transparent;
-  font-size: 14.5px;
+  font-size: 16px;
   color: var(--ink);
   outline: none;
+}
+
+@media (min-width: 640px) {
+  .search-input { font-size: 14.5px; }
 }
 
 .search-input::placeholder { color: var(--ink-subtle); }
@@ -392,7 +414,9 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
   display: flex;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding-bottom: 1px;
 }
@@ -401,7 +425,7 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 
 .quick-chip {
   flex-shrink: 0;
-  height: 27px;
+  height: 28px;
   padding: 0 11px;
   border-radius: 999px;
   font-size: 12px;
@@ -426,12 +450,19 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 }
 
 /* ==========================================================================
-   HOME HUB VIEW (Aulya App Style — Fits cleanly in 1 screen!)
+   HOME HUB VIEW (Aulya App Style — Responsive Mobile / Tablet / Desktop)
    ========================================================================== */
 .home-hub {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.home-hub > section {
+  width: 100%;
+  min-width: 0;
 }
 
 .hub-header {
@@ -476,6 +507,8 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
   padding: 4px 11px;
   border-radius: 999px;
   box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.15s ease;
 }
 
@@ -488,8 +521,9 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 /* Pinned / Saved Compact Strip — Aulya 4 Pastel-Tinted Cards */
 .pinned-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
+  width: 100%;
 }
 
 @media (min-width: 600px) {
@@ -502,10 +536,14 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 
 .pinned-tile {
   position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   background: linear-gradient(180deg, #ffffff 0%, #e9fbf2 100%);
   border: 1px solid #ccefdc;
   border-radius: 18px;
-  padding: 13px 34px 13px 14px;
+  padding: 13px 38px 13px 14px;
   text-align: left;
   display: flex;
   flex-direction: column;
@@ -596,17 +634,22 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 }
 
 .pinned-title {
+  display: -webkit-box;
+  width: 100%;
+  min-width: 0;
   font-family: var(--font-display);
   font-size: 13.5px;
   font-weight: 700;
   color: var(--ink);
-  display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
 .pinned-path {
+  display: block;
+  width: 100%;
+  min-width: 0;
   font-size: 11.5px;
   font-weight: 600;
   color: var(--ink-muted);
@@ -618,8 +661,9 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 /* 3x3 Aulya Directory Cards (Color-Coded Pastel Squircles) */
 .cat-directory {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
+  width: 100%;
 }
 
 @media (min-width: 560px) {
@@ -631,6 +675,10 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 }
 
 .cat-tile {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border-soft);
   border-radius: 18px;
@@ -776,19 +824,21 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
 }
 
 .apple-select {
-  height: 30px;
+  height: 32px;
   padding: 0 9px;
   border-radius: 9px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   background: var(--surface);
   border: 1px solid var(--border-soft);
   color: var(--ink);
   outline: none;
   cursor: pointer;
+  max-width: 100%;
 }
 
 .apple-select:focus { border-color: var(--accent); }
@@ -796,20 +846,24 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 /* Split Container */
 .split-view {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-items: start;
+  width: 100%;
 }
 
 @media (min-width: 900px) {
   .split-view {
-    grid-template-columns: minmax(340px, 43%) 1fr;
+    grid-template-columns: minmax(320px, 43%) minmax(0, 1fr);
     gap: 18px;
   }
 }
 
 /* Compact iOS Inset Grouped List */
 .list-pane {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   background: var(--surface);
   border: 1px solid var(--border-soft);
   border-radius: 18px;
@@ -1290,32 +1344,42 @@ mark.hl {
 .sheet-close:hover { color: var(--ink); }
 
 .sheet-body {
-  padding: 18px;
+  padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0));
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
-/* Forms */
-.form-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
-@media (min-width: 520px) {
-  .form-grid-2 { grid-template-columns: 1fr 1fr; }
-  .form-grid-3 { grid-template-columns: 1.7fr 1fr 1fr; }
+@media (min-width: 640px) {
+  .sheet-body { padding: 18px; }
 }
 
+/* Forms */
+.form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; }
+@media (min-width: 520px) {
+  .form-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-grid-3 { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+.field { min-width: 0; }
 .field label { display: block; font-size: 12px; font-weight: 550; margin-bottom: 4px; color: var(--ink); }
 .field-hint { font-weight: 400; color: var(--ink-muted); }
 
 .input, .textarea, .select-full {
   width: 100%;
-  padding: 8px 11px;
+  min-width: 0;
+  padding: 9px 11px;
   border-radius: 11px;
-  font-size: 13.5px;
+  font-size: 16px;
   background: var(--bg);
   border: 1px solid var(--border);
   color: var(--ink);
   outline: none;
   transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+@media (min-width: 640px) {
+  .input, .textarea, .select-full { font-size: 13.5px; padding: 8px 11px; }
 }
 
 .input:focus, .textarea:focus, .select-full:focus {
@@ -1327,7 +1391,7 @@ mark.hl {
 
 .segmented {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 3px;
   border-radius: 11px;
   background: var(--surface-2);
@@ -1369,7 +1433,7 @@ mark.hl {
 }
 
 /* Catalog Stats & Action List */
-.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
 .stat-card {
   background: var(--bg);
   border: 1px solid var(--border-soft);
