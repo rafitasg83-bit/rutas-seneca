@@ -193,12 +193,20 @@
     };
   }
 
+  // Promote previously imported local routes seamlessly once they enter official BASE_ROUTES
+  const BASE_ID_SET = new Set(BASE_ROUTES.map((r) => r.id));
+  if (state.customRoutes.some((r) => r && BASE_ID_SET.has(r.id))) {
+    state.customRoutes = state.customRoutes.filter((r) => r && !BASE_ID_SET.has(r.id));
+    saveJSON(STORAGE_CUSTOM, state.customRoutes);
+  }
+
   function getAllRoutes() {
     const mergedBase = BASE_ROUTES.map((r) => {
       const ov = state.overrides[r.id];
       return ov ? { ...r, ...ov, id: r.id, edited: true } : r;
     });
-    return [...state.customRoutes, ...mergedBase];
+    const uniqueCustom = state.customRoutes.filter((r) => r && !BASE_ID_SET.has(r.id));
+    return [...uniqueCustom, ...mergedBase];
   }
 
   function normalize(str) {
