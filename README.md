@@ -6,7 +6,7 @@ Buscador rápido, editable e instalable (PWA) del **Ecosistema Aulya** para enco
 
 ## Características
 
-- **124 rutas verificadas** (Evaluación, Punto de Recogida, Cuaderno de clase, LOMLOE, Asistencia, Convivencia, Orientación/PT-AL, Comunicaciones y PASEN, Permisos, Formación/CDD, Documentos y Firmas, FP/Empresa, Secretaría y Gestión Económica).
+- **131 rutas verificadas** (Evaluación, Punto de Recogida, Cuaderno de clase, LOMLOE, Asistencia, Convivencia, Orientación/PT-AL, Comunicaciones y PASEN, Permisos, Formación/CDD, Documentos y Firmas, FP/Empresa, Secretaría y Gestión Económica).
 - **Flujos multipaso interactivos** (por ejemplo: generar, visar con DIPA y publicar boletines en el Punto de Recogida).
 - **100% editable desde la propia app**:
   - Crea rutas directas o procesos por fases con el botón **+ Nueva ruta**.

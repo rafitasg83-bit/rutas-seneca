@@ -1,5 +1,5 @@
 // =========================================================================
-// Catálogo base de Séneca Clic (124 rutas verificadas)
+// Catálogo base de Séneca Clic (131 rutas verificadas)
 // © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 
@@ -3900,6 +3900,257 @@ window.SENECA_BASE_ROUTES = [
       "documentos-solicitados",
       "resumen-faltas",
       "indicadores-autoevaluacion"
+    ]
+  },
+  {
+    "id": "proveedores-contratacion-pedidos",
+    "title": "Dar de alta proveedores, gestionar contratación y pedidos / servicios",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Contratación / Proveedores",
+      "Alta de proveedores, pedidos y facturas electrónicas"
+    ],
+    "description": "Gestiona el fichero de terceros y proveedores del centro, registra pedidos de material o servicios y vincula sus facturas electrónicas (PUEF / FACe) a la contabilidad.",
+    "tip": "Verifica el NIF y el IBAN del proveedor antes de validar el asiento de pago para evitar rechazos en el cuaderno de transferencias.",
+    "keywords": [
+      "proveedores",
+      "alta proveedor",
+      "contratacion",
+      "pedidos",
+      "servicios",
+      "terceros",
+      "facturas electronicas",
+      "puef",
+      "face"
+    ],
+    "related": [
+      "gestion-economica-facturas",
+      "conciliacion-bancaria",
+      "conciliacion-inventario"
+    ]
+  },
+  {
+    "id": "asistencia-facturacion-sscc",
+    "title": "Control diario de asistencia y facturación de Comedor, Aula Matinal y Extraescolares",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Servicios complementarios",
+      "Control diario de asistencia / Facturación y recibos (Plan de Apertura)"
+    ],
+    "description": "Registra los usos diarios del alumnado en Comedor escolar, Aula Matinal y Actividades Extraescolares, revisa las bonificaciones aplicadas y controla la facturación mensual de recibos.",
+    "tip": "Conviene cerrar el control de asistencias antes del final de cada mes para que los recibos y liquidaciones a las empresas adjudicatarias salgan sin incidencias.",
+    "keywords": [
+      "asistencia comedor",
+      "facturacion comedor",
+      "plan de apertura",
+      "recibos aula matinal",
+      "control usos sscc",
+      "facturacion extraescolares",
+      "usos diarios comedor"
+    ],
+    "related": [
+      "servicios-complementarios",
+      "sscc-listados-certificados",
+      "horas-comedor-docentes"
+    ]
+  },
+  {
+    "id": "evaluacion-psicopedagogica-dictamen",
+    "title": "Registrar Evaluación Psicopedagógica, Dictamen de Escolarización y resoluciones",
+    "category": "Convivencia y Orientación",
+    "profile": "Orientación / PT-AL",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Alumnado",
+      "Gestión de la orientación",
+      "Evaluación psicopedagógica / Dictamen de escolarización"
+    ],
+    "description": "Módulo para EOE y Departamentos de Orientación destinado a redactar, firmar y consultar informes de evaluación psicopedagógica, dictámenes de escolarización y resoluciones administrativas.",
+    "tip": "Una vez bloqueado y firmado el informe psicopedagógico o dictamen, el alumnado queda actualizado en el Censo NEAE y visible para la tutoría y especialistas PT/AL.",
+    "keywords": [
+      "evaluacion psicopedagogica",
+      "informe psicopedagogico",
+      "dictamen escolarizacion",
+      "resolucion escolarizacion",
+      "eoe",
+      "orientacion",
+      "orientador",
+      "neae dictamen"
+    ],
+    "related": [
+      "censo-neae",
+      "acs-neae",
+      "acns-pe",
+      "recursos-atencion-diversidad"
+    ]
+  },
+  {
+    "id": "recursos-atencion-diversidad",
+    "title": "Gestionar recursos personales y materiales de Atención a la Diversidad (PT / AL / PTIS)",
+    "category": "Convivencia y Orientación",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Atención a la diversidad",
+      "Recursos personales y materiales"
+    ],
+    "description": "Permite registrar el reparto horario de especialistas de apoyo (PT, AL, PTIS) asignados al alumnado con NEAE y tramitar solicitudes de recursos personales o materiales específicos.",
+    "tip": "Mantener actualizado el Censo NEAE y las horas de atención de PT/AL en este apartado es fundamental para justificar el cupo de especialistas ante la Delegación Territorial.",
+    "keywords": [
+      "recursos atencion diversidad",
+      "reparto horario pt",
+      "reparto al",
+      "ptis",
+      "recursos materiales neae",
+      "recursos personales neae",
+      "especialistas apoyo",
+      "solicitud recursos"
+    ],
+    "related": [
+      "censo-neae",
+      "evaluacion-psicopedagogica-dictamen",
+      "valoracion-final-pe",
+      "medidas-diversidad"
+    ]
+  },
+  {
+    "id": "elecciones-consejo-escolar",
+    "title": "Gestionar procesos electorales del Consejo Escolar (censos, candidaturas, escrutinio y actas)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Órganos colegiados",
+      "Procesos electorales (Consejo Escolar)"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Censos electorales, Junta Electoral y candidaturas",
+        "path": [
+          "Centro",
+          "Órganos colegiados",
+          "Procesos electorales (Consejo Escolar)",
+          "Censos y Candidaturas"
+        ],
+        "note": "Genera y publica los censos por sectores (familias, profesorado, PAS, alumnado), constituye la Junta Electoral y graba las candidaturas admitidas."
+      },
+      {
+        "title": "Paso 2 · Escrutinio, proclamación y acta de constitución",
+        "path": [
+          "Centro",
+          "Órganos colegiados",
+          "Procesos electorales (Consejo Escolar)",
+          "Resultados, Escrutinio y Actas"
+        ],
+        "note": "Introduce los votos de cada sector, genera las actas de escrutinio y proclamación de representantes electos y graba la sesión de constitución del nuevo Consejo Escolar."
+      }
+    ],
+    "description": "Módulo completo para organizar las elecciones y renovaciones bienales del Consejo Escolar: censos por sector, papeletas, candidaturas, escrutinio y actas oficiales.",
+    "tip": "Respeta escrupulosamente el calendario oficial publicado en BOJA cada dos cursos (habitualmente entre octubre y diciembre) y conserva las actas en el Repositorio Documental.",
+    "keywords": [
+      "elecciones consejo escolar",
+      "procesos electorales",
+      "renovacion consejo escolar",
+      "censos consejo escolar",
+      "candidaturas consejo",
+      "escrutinio",
+      "junta electoral",
+      "votaciones consejo escolar"
+    ],
+    "related": [
+      "organos-colegiados",
+      "plan-centro-proyecto-educativo",
+      "repositorio-documental"
+    ]
+  },
+  {
+    "id": "agenda-calendario-centro",
+    "title": "Consultar o configurar la Agenda y Calendario escolar del centro",
+    "category": "Centro y Secretaría",
+    "profile": "Profesorado",
+    "platform": "Web + iSéneca",
+    "path": [
+      "Utilidades",
+      "Agenda / Calendario del centro"
+    ],
+    "description": "Permite consultar y registrar fechas clave del curso: sesiones de evaluación, reuniones de ciclo o departamento, claustros, salidas complementarias y días festivos locales o no lectivos.",
+    "tip": "Los eventos y festivos locales grabados por Dirección en el calendario escolar se reflejan automáticamente en los módulos de faltas de asistencia y en iPasen.",
+    "keywords": [
+      "agenda centro",
+      "calendario escolar",
+      "festivos locales",
+      "dias no lectivos",
+      "fechas evaluacion",
+      "calendario claustros",
+      "reuniones ciclo",
+      "agenda seneca"
+    ],
+    "related": [
+      "organos-colegiados",
+      "fechas-publicacion-notas",
+      "actividades-extraescolares"
+    ]
+  },
+  {
+    "id": "expedientes-absentismo-escolar",
+    "title": "Abrir y seguir expedientes de Absentismo escolar y derivación a Servicios Sociales",
+    "category": "Asistencia y Alumnado",
+    "profile": "Tutoría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Alumnado",
+      "Absentismo escolar",
+      "Expedientes de absentismo"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Apertura del expediente y registro de citas con la familia",
+        "path": [
+          "Alumnado",
+          "Alumnado",
+          "Absentismo escolar",
+          "Expedientes de absentismo → Nuevo expediente / Actuaciones"
+        ],
+        "note": "Cuando se supera el umbral de faltas injustificadas (habitualmente 5 días o 25 horas lectivas al mes sin justificar), abre el expediente, registra las llamadas/cartas certificadas y las entrevistas con la familia."
+      },
+      {
+        "title": "Paso 2 · Informe de seguimiento y derivación a Servicios Sociales",
+        "path": [
+          "Alumnado",
+          "Alumnado",
+          "Absentismo escolar",
+          "Seguimiento y Derivación a Servicios Sociales / Comisión Municipal"
+        ],
+        "note": "Si persiste el absentismo tras la intervención del centro y Jefatura de Estudios, cumplimenta el informe oficial y realiza la derivación a Servicios Sociales Comunitarios."
+      }
+    ],
+    "description": "Protocolo oficial en Séneca para la detección temprana, apertura de expedientes de absentismo escolar, registro de citas y compromisos con familias y derivación a Servicios Sociales.",
+    "tip": "Es imprescindible que todas las faltas diarias estén correctamente pasadas y clasificadas como injustificadas para que el protocolo de absentismo quede respaldado documentalmente.",
+    "keywords": [
+      "absentismo escolar",
+      "expediente absentismo",
+      "protocolo absentismo",
+      "servicios sociales",
+      "derivacion absentismo",
+      "umbral faltas injustificadas",
+      "comision absentismo",
+      "citas absentismo"
+    ],
+    "related": [
+      "resumen-faltas",
+      "faltas-asistencia",
+      "comunicaciones-faltas-ipasen",
+      "entrevistas-acuerdos-tutoria"
     ]
   }
 ];
