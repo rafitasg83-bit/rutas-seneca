@@ -98,6 +98,7 @@
     category: 'Todas',
     profile: 'all',
     platform: 'all',
+    status: 'all',
     onlyFavorites: false,
     favorites: loadJSON(STORAGE_FAVS, ['boletines-punto-recogida', 'faltas-asistencia', 'poner-notas', 'permisos-licencias']),
     customRoutes: loadJSON(STORAGE_CUSTOM, []),
@@ -134,6 +135,14 @@
     return new Date().toISOString().slice(0, 10);
   }
 
+  function normalizeRouteStatus(raw) {
+    const s = normalize(raw);
+    if (!s) return 'verified';
+    if (s === 'pending' || s.includes('pendiente') || s.includes('comprobar') || s.includes('identificad')) return 'pending';
+    if (s === 'review' || s.includes('cambi') || s.includes('revis') || s.includes('obsolet')) return 'review';
+    return 'verified';
+  }
+
   function getVerificationInfo(route) {
     const raw = (route && route.verifiedAt) || DEFAULT_VERIFIED_AT;
     const d = new Date(`${raw}T12:00:00`);
@@ -145,11 +154,42 @@
     const startYear = month >= 9 ? year : year - 1;
     const course = `${startYear}/${String(startYear + 1).slice(-2)}`;
     const ageDays = valid ? Math.floor((Date.now() - d.getTime()) / 86400000) : 0;
+
+    let status = route && route.status ? normalizeRouteStatus(route.status) : 'verified';
+    if (status === 'verified' && ageDays > 365) status = 'review';
+
+    const metaByStatus = {
+      verified: {
+        status: 'verified',
+        icon: '🟢',
+        shortLabel: `Comprobada · ${label}`,
+        badgeClass: 'tag tag-verified',
+        badgeText: `🟢 Comprobada · ${label}`,
+        miniHTML: ''
+      },
+      pending: {
+        status: 'pending',
+        icon: '🟡',
+        shortLabel: 'Falta comprobar ruta exacta',
+        badgeClass: 'tag tag-pending',
+        badgeText: '🟡 Por comprobar',
+        miniHTML: '<span class="mini-pill mini-pill-warning">🟡 Por comprobar</span>'
+      },
+      review: {
+        status: 'review',
+        icon: '🔴',
+        shortLabel: `Puede haber cambiado · ${label}`,
+        badgeClass: 'tag tag-review',
+        badgeText: '🔴 Puede haber cambiado',
+        miniHTML: '<span class="mini-pill mini-pill-danger">🔴 Revisar</span>'
+      }
+    };
+
     return {
       iso: raw,
       label,
       course,
-      outdated: ageDays > 365
+      ...metaByStatus[status]
     };
   }
 
@@ -237,6 +277,7 @@
   const categorySelect = document.getElementById('categorySelect');
   const profileSelect = document.getElementById('profileSelect');
   const platformSelect = document.getElementById('platformSelect');
+  const statusSelect = document.getElementById('statusSelect');
   const listPane = document.getElementById('listPane');
   const inspectorPane = document.getElementById('inspectorPane');
   const toggleFavoritesBtn = document.getElementById('toggleFavoritesBtn');
@@ -339,6 +380,7 @@
         if (state.platform === 'iSéneca' && !(route.platform || '').includes('iSéneca')) return false;
         if (state.platform === 'Solo Web' && route.platform !== 'Solo Web') return false;
         if (state.platform === 'Portal Docente' && route.platform !== 'Portal Docente') return false;
+        if (state.status !== 'all' && getVerificationInfo(route).status !== state.status) return false;
         return true;
       })
       .sort((a, b) => {
@@ -414,26 +456,35 @@
   document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
   lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) closeLightbox(); });
 
-  function markRouteVerifiedToday(route) {
+  function setRouteVerificationStatus(route, nextStatus) {
     if (!isAppUnlocked()) {
-      window.AulyaLicense && window.AulyaLicense.openAuthModal('Actualizar la fecha de verificación está disponible con la licencia activa.');
+      window.AulyaLicense && window.AulyaLicense.openAuthModal('Cambiar el estado de verificación está disponible con la licencia activa.');
       return;
     }
-    const today = todayISO();
+    const cleanStatus = normalizeRouteStatus(nextStatus);
+    const patch = {
+      status: cleanStatus,
+      ...(cleanStatus === 'verified' ? { verifiedAt: todayISO() } : {})
+    };
     const customIdx = state.customRoutes.findIndex((r) => r.id === route.id);
     if (customIdx !== -1) {
-      state.customRoutes[customIdx] = { ...state.customRoutes[customIdx], verifiedAt: today };
+      state.customRoutes[customIdx] = { ...state.customRoutes[customIdx], ...patch };
       saveJSON(STORAGE_CUSTOM, state.customRoutes);
     } else {
       const existing = state.overrides[route.id] || {};
-      state.overrides[route.id] = { ...existing, verifiedAt: today };
+      state.overrides[route.id] = { ...existing, ...patch };
       saveJSON(STORAGE_OVERRIDES, state.overrides);
     }
     render();
     if (!detailModal.classList.contains('hidden') && state.selectedRouteId === route.id) {
       openMobileDetailSheet(route.id);
     }
-    showToast('Marcada como verificada hoy');
+    const toastLabels = {
+      verified: '🟢 Marcada como comprobada hoy',
+      pending: '🟡 Marcada como pendiente de comprobar',
+      review: '🔴 Marcada para revisar (puede haber cambiado)'
+    };
+    showToast(toastLabels[cleanStatus] || 'Estado actualizado');
   }
 
   // =========================================================================
@@ -444,9 +495,7 @@
     const isFav = state.favorites.includes(route.id);
     const hasPhases = Array.isArray(route.phases) && route.phases.length > 0;
     const ver = getVerificationInfo(route);
-    const verBadgeHTML = ver.outdated
-      ? `<span class="tag tag-outdated" title="Última comprobación: ${escapeHTML(ver.iso)}">⚠ Revisar · ${escapeHTML(ver.label)}</span>`
-      : `<span class="tag tag-verified" title="Última comprobación: ${escapeHTML(ver.iso)}">✓ Verificada · ${escapeHTML(ver.label)}</span>`;
+    const verBadgeHTML = `<span class="${ver.badgeClass}" title="Última comprobación: ${escapeHTML(ver.iso)}">${escapeHTML(ver.badgeText)}</span>`;
 
     container.innerHTML = '';
 
@@ -484,6 +533,15 @@
       p.className = 'detail-desc';
       p.textContent = route.description;
       container.appendChild(p);
+    }
+
+    if (ver.status === 'pending' || ver.status === 'review') {
+      const notice = document.createElement('div');
+      notice.className = `status-notice is-${ver.status}`;
+      notice.innerHTML = ver.status === 'pending'
+        ? '<span aria-hidden="true">🟡</span><span><strong>Procedimiento identificado, pendiente de verificar en pantalla:</strong> algún submenú exacto puede variar ligeramente según tu perfil o etapa en Séneca.</span>'
+        : '<span aria-hidden="true">🔴</span><span><strong>Ruta en revisión:</strong> algún apartado puede haber cambiado en una actualización reciente de Séneca. Si la compruebas hoy, puedes validarla o proponer el ajuste abajo.</span>';
+      container.appendChild(notice);
     }
 
     if (isRouteLocked(route)) {
@@ -665,20 +723,24 @@
       container.appendChild(tip);
     }
 
-    // Verification & Teacher Feedback Strip
+    // 3-State Verification & Teacher Feedback Strip
     const verStrip = document.createElement('div');
     verStrip.className = 'verify-strip';
     verStrip.innerHTML = `
       <span class="verify-strip-left">
-        <span class="verify-dot${ver.outdated ? ' is-old' : ''}" aria-hidden="true"></span>
-        <span>Comprobada: <strong style="color:var(--ink);">${escapeHTML(ver.label)}</strong> · Curso ${escapeHTML(ver.course)}</span>
+        <span class="verify-dot is-${ver.status}" aria-hidden="true"></span>
+        <span><strong style="color:var(--ink);">${escapeHTML(ver.shortLabel)}</strong> · Curso ${escapeHTML(ver.course)}</span>
       </span>
-      <span style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
-        <button type="button" data-verify-now class="ghost-btn">✓ Verificada hoy</button>
-        <button type="button" data-report-change class="ghost-btn" style="color:var(--accent);">¿Cambió en Séneca?</button>
+      <span class="status-switcher">
+        <button type="button" data-set-status="verified" class="status-switch-btn${ver.status === 'verified' ? ' is-active-verified' : ''}" title="Marcar como comprobada hoy en Séneca">🟢 Comprobada</button>
+        <button type="button" data-set-status="pending" class="status-switch-btn${ver.status === 'pending' ? ' is-active-pending' : ''}" title="Falta comprobar ruta exacta en Séneca">🟡 Pendiente</button>
+        <button type="button" data-set-status="review" class="status-switch-btn${ver.status === 'review' ? ' is-active-review' : ''}" title="Puede haber cambiado en Séneca">🔴 Cambió</button>
+        <button type="button" data-report-change class="ghost-btn" style="color:var(--accent);">Proponer ajuste</button>
       </span>
     `;
-    verStrip.querySelector('[data-verify-now]').addEventListener('click', () => markRouteVerifiedToday(route));
+    verStrip.querySelectorAll('[data-set-status]').forEach((btn) => {
+      btn.addEventListener('click', () => setRouteVerificationStatus(route, btn.dataset.setStatus));
+    });
     verStrip.querySelector('[data-report-change]').addEventListener('click', () => openContributeModal('fix', route));
     container.appendChild(verStrip);
 
@@ -943,6 +1005,7 @@
       const locked = isRouteLocked(route);
       const extraTerms = (meta && meta.matchedTerms) || [];
       const hasShots = Array.isArray(route.screenshots) && route.screenshots.length > 0;
+      const ver = getVerificationInfo(route);
 
       const row = document.createElement('div');
       row.className = `route-row${isSelected ? ' selected' : ''}`;
@@ -959,6 +1022,7 @@
           <div class="route-row-meta">
             <span class="mini-pill">${escapeHTML(route.profile)}</span>
             <span class="${platformMiniClass(route.platform)}">${escapeHTML(route.platform)}</span>
+            ${ver.miniHTML}
             ${state.query.trim() && meta && meta.intentLabel ? `<span class="mini-pill mini-pill-semantic">✦ ${escapeHTML(meta.intentLabel)}</span>` : (state.query.trim() && meta && meta.viaSynonym ? '<span class="mini-pill mini-pill-semantic">✦ Sinónimo</span>' : '')}
             ${locked ? '<span class="mini-pill mini-pill-lock">🔒 Licencia</span>' : ''}
             ${!locked && hasPhases ? `<span class="mini-pill mini-pill-accent">${route.phases.length} pasos</span>` : ''}
@@ -1059,11 +1123,13 @@
     state.category = 'Todas';
     state.profile = 'all';
     state.platform = 'all';
+    state.status = 'all';
     state.onlyFavorites = false;
     state.selectedRouteId = null;
     searchInput.value = '';
     profileSelect.value = 'all';
     platformSelect.value = 'all';
+    statusSelect.value = 'all';
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1211,6 +1277,7 @@
       document.getElementById('edDesc').value = route.description || '';
       document.getElementById('edKeywords').value = (route.keywords || []).join(', ');
       document.getElementById('edTip').value = route.tip || '';
+      document.getElementById('edStatus').value = getVerificationInfo(route).status;
       document.getElementById('edVerifiedAt').value = route.verifiedAt || DEFAULT_VERIFIED_AT;
       state.editorScreenshots = Array.isArray(route.screenshots)
         ? route.screenshots.map((s) => ({ src: s.src, caption: s.caption || '' }))
@@ -1228,6 +1295,7 @@
       document.getElementById('editorModalTitle').textContent = 'Añadir nueva ruta';
       document.getElementById('editorSubtitle').textContent = 'Se guarda al instante en tu dispositivo';
       setEditorMode('single');
+      document.getElementById('edStatus').value = 'verified';
       document.getElementById('edVerifiedAt').value = todayISO();
       if (state.query.trim()) document.getElementById('edTitle').value = state.query.trim();
       if (state.category !== 'Todas') document.getElementById('edCategory').value = state.category;
@@ -1258,6 +1326,7 @@
     const platform = document.getElementById('edPlatform').value;
     const description = document.getElementById('edDesc').value.trim();
     const tip = document.getElementById('edTip').value.trim();
+    const status = normalizeRouteStatus(document.getElementById('edStatus').value);
     const verifiedAt = document.getElementById('edVerifiedAt').value || todayISO();
     const keywords = document.getElementById('edKeywords').value
       .split(',')
@@ -1304,6 +1373,7 @@
       ...(phases ? { phases } : { phases: undefined }),
       description,
       tip,
+      status,
       verifiedAt,
       ...(screenshots.length ? { screenshots } : { screenshots: [] }),
       keywords: keywords.length ? keywords : [title, ...path]
@@ -1462,12 +1532,23 @@
   });
 
   // =========================================================================
-  // Manage Catalog, Export/Import JSON & PWA Install
+  // Manage Catalog, 3-State Summary, Batch JSON Import & PWA Install
   // =========================================================================
   function openManageModal() {
-    document.getElementById('statTotal').textContent = String(getAllRoutes().length);
+    const all = getAllRoutes();
+    let nVer = 0, nPen = 0, nRev = 0;
+    all.forEach((r) => {
+      const st = getVerificationInfo(r).status;
+      if (st === 'pending') nPen++;
+      else if (st === 'review') nRev++;
+      else nVer++;
+    });
+    document.getElementById('statTotal').textContent = String(all.length);
     document.getElementById('statCustom').textContent = String(state.customRoutes.length);
     document.getElementById('statEdited').textContent = String(Object.keys(state.overrides).length);
+    document.getElementById('statVerified').textContent = String(nVer);
+    document.getElementById('statPending').textContent = String(nPen);
+    document.getElementById('statReview').textContent = String(nRev);
     manageModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
   }
@@ -1477,6 +1558,89 @@
     document.body.style.overflow = '';
   }
 
+  function mapImportedCategory(rawCat) {
+    const s = normalize(rawCat);
+    if (!s) return 'Centro y Secretaría';
+    const exact = CATEGORY_META.find((c) => normalize(c.name) === s);
+    if (exact) return exact.name;
+    if (s.includes('evaluac') || s.includes('calific') || s.includes('boletin') || s.includes('recogida')) return 'Evaluación y Punto de Recogida';
+    if (s.includes('cuaderno')) return 'Cuaderno de Clase';
+    if (s.includes('ausenc') || s.includes('falta') || s.includes('asistenc') || s.includes('matricul') || s.includes('alumn')) return 'Asistencia y Alumnado';
+    if (s.includes('diversid') || s.includes('neae') || s.includes('orientac') || s.includes('convivenc') || s.includes('tutor')) return 'Convivencia y Orientación';
+    if (s.includes('comunic') || s.includes('pasen') || s.includes('mensaj')) return 'Comunicaciones y PASEN';
+    if (s.includes('personal') || s.includes('docente') || s.includes('formac') || s.includes('permiso')) return 'Personal y Formación';
+    if (s.includes('document') || s.includes('firma') || s.includes('informe')) return 'Documentos y Firmas';
+    if (s.includes('fp') || s.includes('empresa') || s.includes('dual')) return 'FP y Empresa';
+    return 'Centro y Secretaría';
+  }
+
+  function mapImportedProfile(rawProfile) {
+    const s = normalize(rawProfile);
+    if (s.includes('direc') || s.includes('jefat') || s.includes('secret')) return 'Dirección / Secretaría';
+    if (s.includes('orient') || s.includes('eoe') || s.includes('pt') || s.includes('al')) return 'Orientación / PT-AL';
+    if (s.includes('tutor')) return 'Tutoría';
+    if (s.includes('coord')) return 'Coordinación';
+    return 'Profesorado';
+  }
+
+  function mapImportedPlatform(rawApp) {
+    const s = normalize(rawApp);
+    if (s.includes('portal')) return 'Portal Docente';
+    if (s.includes('iseneca')) return 'Séneca Web · iSéneca';
+    return 'Solo Web';
+  }
+
+  function normalizeImportedRoute(raw, idx) {
+    if (!raw || typeof raw !== 'object') return null;
+    const title = String(raw.title || raw.titulo || raw.título || '').trim();
+    const rawPath = raw.path || raw.ruta;
+    const path = Array.isArray(rawPath)
+      ? rawPath.map((x) => String(x || '').trim()).filter(Boolean)
+      : splitPathInput(rawPath);
+    if (!title || !path.length) return null;
+
+    const rawKw = raw.keywords || raw.palabras_clave || raw.palabrasClave || [];
+    const keywords = Array.isArray(rawKw)
+      ? rawKw.map((k) => String(k || '').trim()).filter(Boolean)
+      : String(rawKw || '').split(',').map((k) => k.trim()).filter(Boolean);
+
+    const rawPhases = raw.phases || raw.fases;
+    const phases = Array.isArray(rawPhases) && rawPhases.length
+      ? rawPhases.map((p, i) => ({
+          title: String(p.title || p.titulo || `Paso ${i + 1}`).trim(),
+          path: Array.isArray(p.path || p.ruta) ? (p.path || p.ruta) : splitPathInput(p.path || p.ruta),
+          note: String(p.note || p.nota || '').trim()
+        })).filter((p) => p.path.length > 0)
+      : undefined;
+
+    const desc = String(raw.description || raw.descripcion || raw.descripción || '').trim();
+    const extraSteps = typeof raw.pasos === 'string' ? raw.pasos.trim() : '';
+    const tip = String(raw.tip || raw.consejo || extraSteps || '').trim();
+    const status = normalizeRouteStatus(raw.status || raw.verificacion || raw.verificación || raw.estado || 'pending');
+    const verifiedAt = String(raw.verifiedAt || raw.fecha_revision || raw.fechaRevision || todayISO()).trim().slice(0, 10);
+
+    const slug = normalize(title).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+    const id = String(raw.id || `lote-${slug || Date.now()}-${idx}`).trim();
+
+    return {
+      id,
+      title,
+      category: mapImportedCategory(raw.category || raw.categoria || raw.categoría),
+      profile: mapImportedProfile(raw.profile || raw.perfil),
+      platform: mapImportedPlatform(raw.platform || raw.aplicacion || raw.aplicación),
+      path,
+      ...(phases && phases.length ? { phases } : {}),
+      description: desc,
+      tip,
+      status,
+      verifiedAt,
+      keywords: keywords.length ? keywords : [title, ...path],
+      screenshots: Array.isArray(raw.screenshots) ? raw.screenshots : [],
+      related: Array.isArray(raw.related) ? raw.related : [],
+      custom: true
+    };
+  }
+
   document.getElementById('openManageBtn').addEventListener('click', openManageModal);
   document.getElementById('closeManageBtn').addEventListener('click', closeManageModal);
   manageModal.addEventListener('click', (e) => { if (e.target === manageModal) closeManageModal(); });
@@ -1484,7 +1648,7 @@
   document.getElementById('exportJsonBtn').addEventListener('click', () => {
     const data = {
       app: 'Séneca Clic',
-      version: 3,
+      version: 4,
       exportedAt: new Date().toISOString(),
       customRoutes: state.customRoutes,
       overrides: state.overrides,
@@ -1513,22 +1677,38 @@
         let added = 0;
         let updated = 0;
 
-        if (Array.isArray(parsed.customRoutes)) {
-          const existingIds = new Set(state.customRoutes.map((r) => r.id));
-          parsed.customRoutes.forEach((r) => {
-            if (r && r.title && Array.isArray(r.path)) {
-              const id = r.id || ('custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
-              if (!existingIds.has(id)) {
-                state.customRoutes.unshift({ ...r, id, custom: true });
-                existingIds.add(id);
+        const baseIds = new Set(BASE_ROUTES.map((r) => r.id));
+        const customMap = new Map(state.customRoutes.map((r, i) => [r.id, i]));
+        const batchList = Array.isArray(parsed)
+          ? parsed
+          : (Array.isArray(parsed.customRoutes)
+            ? parsed.customRoutes
+            : (Array.isArray(parsed.routes) ? parsed.routes : (Array.isArray(parsed.rutas) ? parsed.rutas : [])));
+
+        if (batchList.length > 0) {
+          batchList.forEach((raw, idx) => {
+            const norm = normalizeImportedRoute(raw, idx);
+            if (!norm) return;
+            if (baseIds.has(norm.id)) {
+              const { id, custom, ...rest } = norm;
+              state.overrides[id] = { ...(state.overrides[id] || {}), ...rest };
+              updated++;
+            } else {
+              const existingIdx = state.customRoutes.findIndex((r) => r.id === norm.id);
+              if (existingIdx !== -1) {
+                state.customRoutes[existingIdx] = { ...state.customRoutes[existingIdx], ...norm, custom: true };
+                updated++;
+              } else {
+                state.customRoutes.unshift(norm);
                 added++;
               }
             }
           });
           saveJSON(STORAGE_CUSTOM, state.customRoutes);
+          saveJSON(STORAGE_OVERRIDES, state.overrides);
         }
 
-        if (parsed.overrides && typeof parsed.overrides === 'object') {
+        if (parsed && !Array.isArray(parsed) && parsed.overrides && typeof parsed.overrides === 'object') {
           Object.entries(parsed.overrides).forEach(([k, v]) => {
             state.overrides[k] = v;
             updated++;
@@ -1536,14 +1716,14 @@
           saveJSON(STORAGE_OVERRIDES, state.overrides);
         }
 
-        if (Array.isArray(parsed.favorites)) {
+        if (parsed && !Array.isArray(parsed) && Array.isArray(parsed.favorites)) {
           state.favorites = Array.from(new Set([...state.favorites, ...parsed.favorites]));
           saveJSON(STORAGE_FAVS, state.favorites);
         }
 
         render();
         openManageModal();
-        showToast(`Importación lista (+${added} nuevas, ${updated} editadas)`);
+        showToast(`Lote importado (+${added} nuevas, ${updated} actualizadas)`);
       } catch {
         showToast('Archivo JSON no válido');
       } finally {
@@ -1583,7 +1763,7 @@
       state.view = 'workspace';
       state.onlyFavorites = false;
       state.selectedRouteId = null;
-    } else if (state.category === 'Todas' && !state.onlyFavorites && state.profile === 'all' && state.platform === 'all') {
+    } else if (state.category === 'Todas' && !state.onlyFavorites && state.profile === 'all' && state.platform === 'all' && state.status === 'all') {
       state.view = 'home';
     }
     render();
@@ -1592,7 +1772,7 @@
   clearSearchBtn.addEventListener('click', () => {
     state.query = '';
     searchInput.value = '';
-    if (state.category === 'Todas' && !state.onlyFavorites && state.profile === 'all' && state.platform === 'all') {
+    if (state.category === 'Todas' && !state.onlyFavorites && state.profile === 'all' && state.platform === 'all' && state.status === 'all') {
       state.view = 'home';
     }
     searchInput.focus();
@@ -1614,6 +1794,12 @@
 
   platformSelect.addEventListener('change', (e) => {
     state.platform = e.target.value;
+    state.selectedRouteId = null;
+    render();
+  });
+
+  statusSelect.addEventListener('change', (e) => {
+    state.status = e.target.value;
     state.selectedRouteId = null;
     render();
   });

@@ -23,7 +23,7 @@
       location.replace('https://' + location.host + location.pathname + location.search + location.hash);
     }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=16" />
+  <link rel="stylesheet" href="./styles.css?v=17" />
   <link rel="stylesheet" href="./aulya-license.css?v=15" />
   <script>
     (function () {
@@ -178,6 +178,12 @@
             <option value="Solo Web">Solo Web</option>
             <option value="Portal Docente">Portal Docente</option>
           </select>
+          <select id="statusSelect" class="apple-select" aria-label="Filtrar por estado de verificación">
+            <option value="all">Todos los estados</option>
+            <option value="verified">🟢 Comprobadas</option>
+            <option value="pending">🟡 Por comprobar</option>
+            <option value="review">🔴 Pueden haber cambiado</option>
+          </select>
         </div>
       </div>
 
@@ -309,20 +315,28 @@
           </div>
         </div>
 
-        <div class="form-grid form-grid-2">
+        <div class="form-grid form-grid-3">
           <div class="field">
-            <label for="edVerifiedAt">Última verificación <span class="field-hint">(evita rutas obsoletas)</span></label>
+            <label for="edStatus">Estado de verificación</label>
+            <select id="edStatus" class="select-full">
+              <option value="verified">🟢 Comprobada en Séneca</option>
+              <option value="pending">🟡 Falta comprobar ruta exacta</option>
+              <option value="review">🔴 Puede haber cambiado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edVerifiedAt">Fecha de revisión</label>
             <input id="edVerifiedAt" type="date" class="input" />
           </div>
           <div class="field">
-            <label>Capturas de pantalla <span class="field-hint">(opcional)</span></label>
+            <label>Capturas de pantalla</label>
             <label class="upload-shot-btn" for="edScreenshotInput">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                 <circle cx="8.5" cy="8.5" r="1.5"></circle>
                 <polyline points="21 15 16 10 5 21"></polyline>
               </svg>
-              <span>Adjuntar captura(s)</span>
+              <span>Adjuntar</span>
             </label>
             <input id="edScreenshotInput" type="file" accept="image/*" multiple class="hidden" />
           </div>
@@ -422,7 +436,7 @@
     <div class="sheet">
       <div class="sheet-header">
         <div>
-          <span style="font-size:12px;color:var(--ink-muted);">Gestión y copias de seguridad</span>
+          <span style="font-size:12px;color:var(--ink-muted);">Gestión, estados y lotes JSON</span>
           <h2 id="manageTitle" class="sheet-title">Tu catálogo de Séneca Clic</h2>
         </div>
         <button id="closeManageBtn" type="button" class="sheet-close" aria-label="Cerrar gestión">
@@ -449,6 +463,12 @@
           </div>
         </div>
 
+        <div class="status-summary-bar">
+          <span class="status-sum-pill is-verified">🟢 Comprobadas: <strong id="statVerified">0</strong></span>
+          <span class="status-sum-pill is-pending">🟡 Por comprobar: <strong id="statPending">0</strong></span>
+          <span class="status-sum-pill is-review">🔴 Revisar: <strong id="statReview">0</strong></span>
+        </div>
+
         <div class="action-list">
           <button id="openContributeFromManageBtn" type="button" class="action-row">
             <div>
@@ -469,15 +489,15 @@
           <button id="exportJsonBtn" type="button" class="action-row">
             <div>
               <strong>Exportar copia de seguridad (.json)</strong>
-              <span>Descarga tus rutas añadidas, capturas, ediciones y favoritos</span>
+              <span>Descarga tus rutas añadidas, capturas, estados y favoritos</span>
             </div>
             <span class="tag">Exportar</span>
           </button>
 
           <button id="importJsonBtn" type="button" class="action-row">
             <div>
-              <strong>Importar rutas (.json)</strong>
-              <span>Combina rutas nuevas o de compañeros sin borrar las tuyas</span>
+              <strong>Importar lote o copia (.json)</strong>
+              <span>Admite copias de Séneca Clic y lotes de 50-100 rutas en JSON (sin duplicar)</span>
             </div>
             <span class="tag">Importar</span>
           </button>
@@ -555,6 +575,6 @@
   <script src="./semantic-search.js?v=16"></script>
   <script src="./aulya-license-config.js?v=16"></script>
   <script src="./aulya-license.js?v=11"></script>
-  <script src="./app.js?v=16"></script>
+  <script src="./app.js?v=17"></script>
 </body>
 </html>
