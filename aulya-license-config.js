@@ -1,13 +1,6 @@
 /* ==========================================================================
    Séneca Clic · Configuración de Autenticación Firebase y Licencia Aulya
    © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
-
-   INSTRUCCIONES RÁPIDAS:
-   1. Pega aquí la configuración web pública de tu proyecto Firebase
-      (la misma que usas en app.aulya.es).
-   2. Añade "seneca.aulya.es" en Firebase Console -> Authentication ->
-      Settings -> Authorized domains.
-   3. Indica la URL de tu backend Express en Google Cloud Run.
    ========================================================================== */
 window.AULYA_LICENSE_CONFIG = {
   appId: 'seneca',
@@ -18,14 +11,14 @@ window.AULYA_LICENSE_CONFIG = {
   demoModalHeadline: 'Desbloquea las 113 rutas de Séneca Clic',
   demoModalSubtitle: 'Inicia sesión con tu cuenta @g.educaand.es (o correo verificado). Los centros con licencia vitalicia o suscripción activa entran automáticamente.',
   firebaseConfig: {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    storageBucket: '',
-    messagingSenderId: '',
-    appId: ''
+    apiKey: 'AIzaSyBTXFRS3GKCYjlvCU2SjVcSpj8StiU0azQ',
+    authDomain: 'gen-lang-client-0691891216.firebaseapp.com',
+    projectId: 'gen-lang-client-0691891216',
+    storageBucket: 'gen-lang-client-0691891216.firebasestorage.app',
+    messagingSenderId: '262383573438',
+    appId: '1:262383573438:web:e443146d9e03f55fc381ef'
   },
-  backendUrl: '', // Ej: 'https://api.aulya.es' o 'https://tu-servicio.run.app'
+  backendUrl: 'https://app.aulya.es',
   verifyEndpoint: '/api/suite/verify-access',
   requestLicenseUrl: 'https://aulya.es/#contacto'
 };
