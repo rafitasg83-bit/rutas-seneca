@@ -6,7 +6,7 @@ Buscador rápido, editable e instalable (PWA) del **Ecosistema Aulya** para enco
 
 ## Características
 
-- **Base de conocimiento estructurada (231 rutas verificadas)** con semáforo de 3 estados (🟢 Comprobada, 🟡 Por comprobar, 🔴 Puede haber cambiado) y fecha de revisión para evitar rutas obsoletas.
+- **Base de conocimiento estructurada (281 rutas verificadas)** con semáforo de 3 estados (🟢 Comprobada, 🟡 Por comprobar, 🔴 Puede haber cambiado) y fecha de revisión para evitar rutas obsoletas.
 - **Buscador semántico en lenguaje natural** (*«Quiero cambiar el tutor de un alumno»*): diccionario de sinónimos docentes de Andalucía, lematización en español, tolerancia a erratas y detección de intención (100% determinista, sin alucinaciones).
 - **Ruta exacta + perfil necesario + flujos multipaso interactivos** con checklist paso a paso.
 - **Capturas de pantalla con zoom (lightbox)** adjuntables y comprimidas automáticamente desde móvil, iPad o PC.

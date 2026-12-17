@@ -1,5 +1,5 @@
 // =========================================================================
-// Catálogo base de Séneca Clic (231 rutas verificadas)
+// Catálogo base de Séneca Clic (281 rutas verificadas)
 // © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 
@@ -6684,5 +6684,1606 @@ window.SENECA_BASE_ROUTES = [
       "mis grupos"
     ],
     "related": []
+  },
+  {
+    "id": "tde-designar-coordinacion-steam40",
+    "title": "Designar la Coordinación TDE y la Coordinación STEAM 4.0 (Código Escuela 4.0)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Planes y Programas Educativos",
+      "Participación de oficio",
+      "TDE (Plan de Actuación Digital – Código Escuela 4.0)",
+      "Coord. TDE / Coord. STEAM 4.0"
+    ],
+    "description": "Designar a los docentes del claustro responsables de la Coordinación TDE y de la Coordinación STEAM 4.0 en centros de Infantil (2.º ciclo), Primaria y ESO.",
+    "tip": "Ruta confirmada en el portal oficial eAprendizaje (Resolución de 1 de agosto de 2025 del PCT Código Escuela 4.0). Recuerda asignar también el perfil correspondiente en Personal > Personal del centro > Asignación de perfiles.",
+    "keywords": [
+      "coordinacion tde",
+      "coordinador steam 4.0",
+      "codigo escuela 4.0",
+      "designar coordinador tde",
+      "nombrar coordinador steam",
+      "transformacion digital educativa",
+      "robotica",
+      "pensamiento computacional"
+    ],
+    "related": [
+      "tde-inscribir-profesorado",
+      "tde-proyecto-steam40",
+      "programas-asignar-perfil-coordinacion"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "tde-inscribir-profesorado",
+    "title": "Inscribir al profesorado participante en TDE y Proyecto STEAM 4.0",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Planes y Programas Educativos",
+      "Participación de oficio",
+      "TDE (Plan de Actuación Digital – Código Escuela 4.0)",
+      "Profesorado participante",
+      "Añadir"
+    ],
+    "description": "Dar de alta a los miembros del claustro que participan en el proceso de Transformación Digital Educativa y en las tareas del Proyecto STEAM 4.0 del centro.",
+    "tip": "Ruta confirmada en eAprendizaje. En el desplegable elige Sector al que pertenece el participante: Profesorado y pulsa Añadir. No se certifica participación por periodos inferiores a seis meses.",
+    "keywords": [
+      "inscribir profesorado tde",
+      "profesorado participante tde",
+      "participantes steam 4.0",
+      "equipo tde",
+      "alta docentes transformacion digital",
+      "codigo escuela 4.0"
+    ],
+    "related": [
+      "tde-designar-coordinacion-steam40",
+      "pad-seguimiento",
+      "programas-descargar-certificacion-individual"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "tde-rubrica-autodiagnostico",
+    "title": "Cumplimentar la Rúbrica TDE y consultar el autodiagnóstico de competencia digital",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Planes y Programas Educativos",
+      "Participación de oficio",
+      "TDE (Plan de Actuación Digital – Código Escuela 4.0)",
+      "Rúbrica TDE"
+    ],
+    "description": "Realizar la autoevaluación de la competencia digital del centro conforme al Marco #DigCompOrg para detectar áreas de mejora e integrarlas en el Plan de Actuación Digital.",
+    "tip": "Ruta confirmada en la guía oficial eAprendizaje y EDEA. Se cumplimenta conjuntamente entre Dirección, Coordinación TDE y Coordinación STEAM 4.0 tomando como base el Informe de Centro CDD.",
+    "keywords": [
+      "rubrica tde",
+      "autodiagnostico competencia digital",
+      "digcomporg",
+      "test cdd centro",
+      "autoevaluacion tde",
+      "plan de actuacion digital"
+    ],
+    "related": [
+      "pad-seguimiento",
+      "tde-proyecto-steam40",
+      "consultar-cdd"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "tde-proyecto-steam40",
+    "title": "Elaborar y registrar evidencias trimestrales del Proyecto STEAM 4.0",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Planes y Programas Educativos",
+      "Participación de oficio",
+      "TDE (Plan de Actuación Digital – Código Escuela 4.0)",
+      "Proyecto STEAM 4.0"
+    ],
+    "description": "Crear el plan de trabajo del Proyecto STEAM 4.0 (robótica, programación, pensamiento computacional e IA) y subir cada trimestre las evidencias de actividades o Situaciones de Aprendizaje.",
+    "tip": "Ruta confirmada en el portal eAprendizaje (PCT Código Escuela 4.0). Comprende dos fases: integración en el PAD e integración en los procesos de enseñanza y aprendizaje.",
+    "keywords": [
+      "proyecto steam 4.0",
+      "seguimiento steam",
+      "evidencias steam",
+      "codigo escuela 4.0",
+      "robotica educativa",
+      "programacion",
+      "inteligencia artificial"
+    ],
+    "related": [
+      "tde-justificacion-steam40",
+      "tde-designar-coordinacion-steam40",
+      "pad-seguimiento"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "tde-justificacion-steam40",
+    "title": "Grabar el informe mensual y validar el trimestral de Coordinación STEAM 4.0",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Planes y Programas Educativos",
+      "Participación de oficio",
+      "TDE (Plan de Actuación Digital – Código Escuela 4.0)",
+      "Justificación de tareas STEAM 4.0 (mensual y trimestral)"
+    ],
+    "description": "Registrar durante la primera semana de cada mes las tareas realizadas por la Coordinación STEAM 4.0 para que Dirección valide y firme el informe trimestral generado automáticamente.",
+    "tip": "Ruta confirmada en el portal oficial eAprendizaje. El informe del mes de junio se puede justificar durante la última semana del propio mes de junio.",
+    "keywords": [
+      "justificacion tareas steam 4.0",
+      "informe mensual steam",
+      "informe trimestral steam",
+      "validar tareas steam",
+      "horas coordinacion steam",
+      "codigo escuela 4.0"
+    ],
+    "related": [
+      "tde-proyecto-steam40",
+      "tde-compdigedu",
+      "bandeja-firmas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "tde-prestamo-dispositivos",
+    "title": "Gestionar Chromebooks y préstamos de dispositivos TDE al alumnado vulnerable",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Equipamiento",
+      "Gestión de dispositivos TDE"
+    ],
+    "description": "Consultar los dispositivos de dotación TDE (Chromebooks, portátiles o tabletas), asignarlos en régimen de préstamo al alumnado vulnerable y generar el documento oficial de préstamo.",
+    "tip": "Ruta confirmada en las FAQ oficiales de GSuite en eAprendizaje. Los Chromebooks de dotación aparecen automáticamente en el inventario del centro; desde esta pantalla se genera el compromiso de préstamo por alumno.",
+    "keywords": [
+      "gestion dispositivos tde",
+      "prestamo chromebooks",
+      "portatiles alumnado vulnerable",
+      "brecha digital",
+      "documento prestamo ordenador",
+      "equipamiento tde"
+    ],
+    "related": [
+      "conciliacion-inventario",
+      "gestion-economica-adi-ecodigedu"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "gsuite-crear-classroom-seneca",
+    "title": "Crear aulas de Google Classroom desde Séneca con el alumnado ya enrolado",
+    "category": "Centro y Secretaría",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Seguimiento Académico",
+      "Mis Alumnos y Alumnas",
+      "Seleccionar grupo",
+      "Icono G (Crear aulas Classroom)"
+    ],
+    "description": "Crear automáticamente aulas en Google Classroom vinculadas a tus grupos de Séneca con el alumnado ya incorporado en cada clase.",
+    "tip": "Ruta confirmada en el portal oficial eAprendizaje («Crear grupos y Aulas Classroom desde Séneca»). Es necesario tener cuenta @g.educaand.es activa y el horario grabado en Séneca.",
+    "keywords": [
+      "crear classroom desde seneca",
+      "google classroom",
+      "aulas classroom",
+      "icono g seneca",
+      "enrolar alumnos classroom",
+      "g.educaand.es"
+    ],
+    "related": [
+      "correo-educaand",
+      "gsuite-grupos-correo",
+      "grupos-alumnos"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "gsuite-cuentas-centro",
+    "title": "Crear la cuenta principal y cuentas secundarias del centro en Google Workspace",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Utilidades",
+      "Plataforma Virtual Aprendizaje",
+      "Cuentas Corporativas"
+    ],
+    "description": "Dar de alta la cuenta oficial del centro (cod_centro@g.educaand.es) y cuentas secundarias (secretaría, departamentos, biblioteca), actualizar contraseñas o suspender cuentas.",
+    "tip": "Ruta confirmada en la guía oficial eAprendizaje («Cuentas corporativas para G Suite»). Disponible exclusivamente para Dirección y personas administradoras de Google Workspace.",
+    "keywords": [
+      "cuenta centro g.educaand.es",
+      "cuentas secundarias google",
+      "correo secretaria educaand",
+      "crear correo departamento",
+      "cuentas corporativas gsuite",
+      "suspender cuenta google"
+    ],
+    "related": [
+      "gsuite-grupos-correo",
+      "gsuite-cambiar-administradores",
+      "correo-educaand"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "gsuite-grupos-correo",
+    "title": "Crear y eliminar grupos de correo corporativo en Google Workspace (@g.educaand.es)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Utilidades",
+      "Plataforma Virtual Aprendizaje",
+      "Admin GSuite",
+      "Grupos"
+    ],
+    "description": "Crear o eliminar listas y grupos personalizados de correo del centro (por ejemplo, ciclos, departamentos o formación) dentro del dominio educativo @g.educaand.es.",
+    "tip": "Ruta confirmada en la guía oficial eAprendizaje y en la Guía g.educaand.es de EDEA. Los cuatro grupos generales (admin, alumnado, profesorado y PAS) se crean y sincronizan automáticamente.",
+    "keywords": [
+      "grupos gsuite",
+      "grupos google workspace",
+      "admin gsuite",
+      "lista correo departamento",
+      "crear grupo educaand",
+      "google groups centro"
+    ],
+    "related": [
+      "gsuite-cuentas-centro",
+      "gsuite-cambiar-administradores",
+      "gsuite-servicios-adicionales-centro"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "gsuite-cambiar-administradores",
+    "title": "Activar plataformas virtuales o cambiar personas administradoras de Google / Microsoft 365",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Utilidades",
+      "Plat. Virtual Aprendizaje"
+    ],
+    "description": "Solicitar la activación de Google Workspace, Microsoft 365 o Moodle Centros para el centro y designar o cambiar a los docentes con rol administrador de la plataforma.",
+    "tip": "Ruta confirmada en las FAQ oficiales de GSuite y Microsoft 365 en eAprendizaje. Los cambios de personas administradoras surten efecto al día siguiente tras la sincronización nocturna.",
+    "keywords": [
+      "cambiar administrador google workspace",
+      "administrador gsuite",
+      "activar microsoft 365 centro",
+      "activar gsuite centro",
+      "plataforma virtual aprendizaje",
+      "activar moodle centros"
+    ],
+    "related": [
+      "gsuite-cuentas-centro",
+      "microsoft365-activar-cuenta",
+      "moodle-activar-aula"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "gsuite-servicios-adicionales-docente",
+    "title": "Habilitar servicios adicionales de Google (YouTube, Earth, Maps) en tu cuenta docente",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Utilidades",
+      "Configuración del usuario",
+      "Cuentas corporativas",
+      "Cuenta GSuite",
+      "Habilitación de servicios adicionales"
+    ],
+    "description": "Activar servicios adicionales de Google como YouTube, Google Earth, Blogger o Maps en tu cuenta personal corporativa @g.educaand.es.",
+    "tip": "Ruta confirmada en la documentación oficial de eAprendizaje sobre Google Workspace Educativo. Cada docente gestiona sus servicios adicionales directamente desde su perfil en Séneca.",
+    "keywords": [
+      "habilitar youtube educaand",
+      "servicios adicionales gsuite",
+      "activar google maps educaand",
+      "google earth cuenta docente",
+      "cuenta gsuite servicios",
+      "youtube bloqueado g.educaand.es"
+    ],
+    "related": [
+      "correo-educaand",
+      "gsuite-servicios-adicionales-centro",
+      "microsoft365-activar-cuenta"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "gsuite-servicios-adicionales-centro",
+    "title": "Habilitar servicios adicionales de Google Workspace para el alumnado y profesorado del centro",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Utilidades",
+      "Plataformas Virtual Aprendizaje",
+      "Admin G Suite",
+      "Habilitación de Servicios"
+    ],
+    "description": "Permitir o restringir el uso de servicios adicionales de Google Workspace (como YouTube o Earth) para las unidades organizativas del centro educativo.",
+    "tip": "Ruta confirmada en la documentación oficial de eAprendizaje. Esta gestión no se realiza desde la consola de Google Admin sino desde el panel Admin G Suite integrado en Séneca.",
+    "keywords": [
+      "habilitar servicios alumnado gsuite",
+      "youtube alumnos educaand",
+      "admin gsuite servicios",
+      "activar aplicaciones google centro",
+      "permisos google workspace"
+    ],
+    "related": [
+      "gsuite-servicios-adicionales-docente",
+      "gsuite-grupos-correo",
+      "gsuite-cambiar-administradores"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "microsoft365-activar-cuenta",
+    "title": "Activar tu cuenta educativa personal de Microsoft 365 (@m.educaand.es)",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Utilidades",
+      "Cuentas corporativas",
+      "Cuenta Office 365"
+    ],
+    "description": "Solicitar y activar tu cuenta educativa personal de Microsoft 365 (IdEA@m.educaand.es) para acceder gratis a Word, Excel, PowerPoint, OneDrive, Teams, OneNote y Forms online.",
+    "tip": "Ruta confirmada en la guía oficial eAprendizaje («Activación de cuenta educativa personal de Microsoft 365 desde Séneca»). Disponible aunque tu centro use Google Workspace; se inicia sesión en office.com con IdEA@m.educaand.es.",
+    "keywords": [
+      "activar microsoft 365",
+      "cuenta office 365",
+      "m.educaand.es",
+      "word excel powerpoint gratis docente",
+      "onedrive teams junta andalucia",
+      "correo microsoft educaand"
+    ],
+    "related": [
+      "correo-educaand",
+      "gsuite-cambiar-administradores",
+      "datos-personales"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "moodle-exportar-notas-seneca",
+    "title": "Exportar calificaciones del calificador de Moodle Centros a Séneca",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Moodle Centros",
+      "Curso",
+      "Calificaciones",
+      "Exportar",
+      "Exportación Séneca"
+    ],
+    "description": "Generar el archivo o sincronización de calificaciones desde el libro de calificaciones de Moodle Centros para volcarlas en el Cuaderno o en la evaluación de Séneca.",
+    "tip": "Procedimiento recogido en la Guía Básica oficial de Moodle Centros Rol Docente (EDEA, apdo. 6.13) y en el Manual de sincronización de notas a Séneca. El alumnado debe estar matriculado en Séneca en la materia correspondiente.",
+    "keywords": [
+      "exportar notas moodle a seneca",
+      "exportacion seneca moodle",
+      "sincronizar calificaciones moodle",
+      "pasar notas moodle cuaderno",
+      "calificador moodle centros"
+    ],
+    "related": [
+      "moodle-activar-aula",
+      "poner-notas",
+      "cuaderno-trasladar-notas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "moodle-revisar-enrolamiento",
+    "title": "Comprobar enrolamiento y visibilidad de aulas de un alumno en Moodle Centros",
+    "category": "Centro y Secretaría",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Moodle Centros",
+      "Punto de encuentro",
+      "Participantes",
+      "Perfil del alumno/a"
+    ],
+    "description": "Verificar si un alumno recién matriculado en Séneca ya está sincronizado en Moodle Centros y comprobar qué aulas tiene visibles u ocultas (en gris).",
+    "tip": "Procedimiento confirmado en la Guía Básica oficial de Moodle Centros (EDEA, apdo. 5 y 6). Las matrículas nuevas tardan 24 h en sincronizar (las familias pueden adelantarlo desde iPasen > Credenciales). Si un aula aparece en gris, está oculta en Configuración del curso.",
+    "keywords": [
+      "alumno no aparece en moodle",
+      "enrolamiento moodle centros",
+      "punto de encuentro moodle",
+      "curso oculto gris moodle",
+      "sincronizacion matricula moodle",
+      "suspender alumno moodle"
+    ],
+    "related": [
+      "moodle-sincronizacion",
+      "moodle-activar-aula",
+      "credenciales-pasen"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "fp-convenios-ffeoe",
+    "title": "Cumplimentar y gestionar convenios de colaboración de Formación en Empresa (FFEOE)",
+    "category": "FP y Empresa",
+    "profile": "Tutoría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "FCT, FP Dual, FE y movilidad",
+      "Formación en empresa",
+      "Convenios de colaboración"
+    ],
+    "description": "Crear, editar y tramitar los convenios de colaboración con empresas u organismos equiparados para el desarrollo de la nueva Fase de Formación en Empresa u Organismo Equiparado (FFEOE).",
+    "tip": "Ruta confirmada en el Manual oficial de Convenios y Adendas FFEOE (25/02/2025) y portal FP Andaluza. Los planes de formación iniciales deben estar en estado «finalizado» (no borrador) para poder crear el convenio.",
+    "keywords": [
+      "convenios ffeoe",
+      "formacion en empresa convenio",
+      "convenio colaboracion fp",
+      "empresas colaboradoras fp",
+      "nueva fp dual convenios",
+      "organismo equiparado"
+    ],
+    "related": [
+      "fp-formacion-empresa",
+      "fp-adenda-convenio-ffeoe",
+      "secretaria-virtual-firma-convenio-empresa"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "fp-adenda-convenio-ffeoe",
+    "title": "Generar y firmar una adenda de modificación o rescisión de convenio FFEOE",
+    "category": "FP y Empresa",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Alumnado",
+      "FCT, FP Dual, FE y movilidad",
+      "Formación en empresa",
+      "Adenda del convenio de colaboración"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Aplicar primero el cambio en el convenio en Séneca",
+        "path": [
+          "Alumnado",
+          "FCT, FP Dual, FE y movilidad",
+          "Formación en empresa",
+          "Convenios de colaboración"
+        ],
+        "note": "Modifica primero el calendario, beca, tutor laboral o elimina los días sobrantes y alumnado afectado; si no se borran los días sobrantes del calendario, Séneca impedirá generar la adenda."
+      },
+      {
+        "title": "Paso 2 · Generar la adenda para firma digital",
+        "path": [
+          "Documentos",
+          "Documentos que se pueden pedir",
+          "Alumnado",
+          "FCT, FP Dual, FE y movilidad",
+          "Formación en empresa",
+          "Adenda del convenio de colaboración"
+        ],
+        "note": "Selecciona el convenio modificado y genera el documento; viajará a la Bandeja de firmas de Dirección."
+      },
+      {
+        "title": "Paso 3 · Firma de Dirección y envío a la empresa por Secretaría Virtual",
+        "path": [
+          "Utilidades",
+          "Bandeja de firmas"
+        ],
+        "note": "Tras la firma de Dirección (certificado digital o DIPA), el documento pasa a Secretaría Virtual para la firma de la empresa. Una vez firmado por ambas partes se consulta en «Documentos firmados digitalmente»."
+      }
+    ],
+    "description": "Tramitar la adenda oficial necesaria para modificar calendario, importe de beca, tutor de empresa, dar de baja a un alumno o rescindir un convenio FFEOE ya firmado por ambas partes.",
+    "tip": "Ruta confirmada en el Manual oficial de Adendas Convenios FFEOE (2025). Si el convenio solo lo firmó el centro y aún no la empresa, no se hace adenda: se elimina y se vuelve a generar.",
+    "keywords": [
+      "adenda convenio ffeoe",
+      "rescindir convenio fp",
+      "modificar convenio empresa",
+      "eliminar alumno convenio fp",
+      "cambiar calendario ffeoe",
+      "anexo modificacion convenio"
+    ],
+    "related": [
+      "fp-convenios-ffeoe",
+      "secretaria-virtual-firma-convenio-empresa",
+      "bandeja-firmas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "fp-registro-actividad-ffeoe",
+    "title": "Registrar y consultar el seguimiento diario del alumnado en Formación en Empresa (FFEOE)",
+    "category": "FP y Empresa",
+    "profile": "Tutoría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Formación en empresa",
+      "Seguimiento del alumnado",
+      "Registro de actividad"
+    ],
+    "description": "Acceder al registro oficial de seguimiento y actividades desarrolladas por el alumnado durante su estancia en la empresa u organismo equiparado.",
+    "tip": "Ruta confirmada en el Documento oficial de Preguntas Frecuentes sobre Normativa de FP en Andalucía (Dirección General de FP, 23/03/2026).",
+    "keywords": [
+      "registro actividad ffeoe",
+      "seguimiento alumnado empresa",
+      "diario practicas fp",
+      "seguimiento formacion en empresa",
+      "actividades formativas empresa",
+      "valoracion tutor empresa"
+    ],
+    "related": [
+      "fp-formacion-empresa",
+      "fp-convenios-ffeoe",
+      "fp-curriculo-competencias"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "fp-documento-proyecto-dual",
+    "title": "Generar y firmar digitalmente el documento oficial de un proyecto de FP Dual",
+    "category": "FP y Empresa",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Alumnado",
+      "FP Dual y FCT",
+      "FP Dual",
+      "Relación de proyectos"
+    ],
+    "description": "Generar el documento oficial del proyecto de FP Dual tras validarlo y proceder a su firma digital y presentación adjuntando la documentación preceptiva.",
+    "tip": "Ruta confirmada en la Guía oficial para presentar proyectos de FP Dual en Séneca. Elige año académico, etapa, modalidad y firmante (Director/a); luego firma con certificado digital o DIPA en Documentos solicitados.",
+    "keywords": [
+      "generar documento fp dual",
+      "firmar proyecto fp dual",
+      "presentar fp dual",
+      "relacion proyectos fp dual",
+      "solicitud proyecto dual"
+    ],
+    "related": [
+      "fp-dual-proyectos",
+      "documentos-solicitados",
+      "bandeja-firmas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "fp-movilidad-alumnado",
+    "title": "Solicitar Movilidades de alumnado de Formación Profesional dentro y fuera de España",
+    "category": "FP y Empresa",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Planes y Programas Educativos",
+      "Formación Profesional",
+      "Solicitados",
+      "Añadir convocatoria",
+      "Movilidades de alumnado de Formación Profesional dentro y fuera de España"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Crear la solicitud y adjuntar Anexos I a VI en PDF",
+        "path": [
+          "Centro",
+          "Planes y Programas Educativos",
+          "Formación Profesional",
+          "Solicitados",
+          "Añadir convocatoria"
+        ],
+        "note": "Cumplimenta datos del proyecto, docente coordinador, acompañantes y alumnado, y sube los anexos obligatorios en PDF (si hay varios anexos III, unifícalos en un solo PDF)."
+      },
+      {
+        "title": "Paso 2 · Generar la solicitud para firma electrónica",
+        "path": [
+          "Documentos",
+          "Documentos que se pueden pedir",
+          "Centro",
+          "Planes y Programas Educativos",
+          "Documentos de solicitud para firma electrónica"
+        ],
+        "note": "Genera el documento oficial desde el perfil Dirección."
+      },
+      {
+        "title": "Paso 3 · Firmar digitalmente para finalizar la presentación",
+        "path": [
+          "Utilidades",
+          "Documentos solicitados"
+        ],
+        "note": "Pulsa sobre la solicitud y firma con certificado digital o DIPA (o envíala a la Bandeja de firmas)."
+      }
+    ],
+    "description": "Cumplimentar, adjuntar anexos y presentar con firma digital una convocatoria de estancias y movilidades de alumnado de Formación Profesional.",
+    "tip": "Ruta confirmada en la Guía oficial de presentación de Movilidades del alumnado de FP (Dirección General de FP). Todos los anexos PDF son obligatorios para poder generar la solicitud.",
+    "keywords": [
+      "movilidad alumnado fp",
+      "estancias fp españa extranjero",
+      "erasmus fp convocatoria",
+      "solicitar movilidad fp",
+      "planes programas formacion profesional"
+    ],
+    "related": [
+      "fp-proyectos-digitalizacion",
+      "programas-solicitud-firma-electronica",
+      "documentos-solicitados"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "fp-proyectos-digitalizacion",
+    "title": "Solicitar Proyectos Colaborativos de Digitalización Aplicada y Transferencia en FP",
+    "category": "FP y Empresa",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Planes y Programas Educativos",
+      "Formación Profesional",
+      "Solicitados",
+      "Añadir",
+      "Proyectos colaborativos de digitalización aplicada y transferencia del conocimiento"
+    ],
+    "description": "Presentar proyectos colaborativos de digitalización aplicada, transferencia del conocimiento o emprendimiento para alumnado de Grados D de Formación Profesional.",
+    "tip": "Ruta confirmada en la Guía oficial 2026/2027 de la Dirección General de FP. Recuerda añadir todos los centros participantes y presupuestos antes de generar la solicitud en Documentos que se pueden pedir.",
+    "keywords": [
+      "proyectos colaborativos digitalizacion fp",
+      "transferencia conocimiento fp",
+      "emprendimiento fp convocatoria",
+      "grados d proyectos fp",
+      "solicitar proyecto fp seneca"
+    ],
+    "related": [
+      "fp-movilidad-alumnado",
+      "programas-solicitud-firma-electronica",
+      "bandeja-firmas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "fp-comunicacion-oferta-modular-privados",
+    "title": "Presentar la comunicación inicial de enseñanzas de FP en centros privados (Oferta Modular)",
+    "category": "FP y Empresa",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Autorización de Oferta Modular",
+      "Añadir"
+    ],
+    "description": "Cumplimentar y presentar en Séneca la comunicación inicial de inicio de curso de enseñanzas de Grados D y E de FP en centros privados no sostenidos con fondos públicos.",
+    "tip": "Ruta confirmada en la Circular informativa oficial de la DGFP de 17/07/2026 (art. 38 del Decreto 147/2025 y art. 63.3 de la Orden de 11 de febrero de 2026).",
+    "keywords": [
+      "autorizacion oferta modular",
+      "comunicacion inicial fp centros privados",
+      "fp privado seneca",
+      "decreto 147/2025",
+      "grados d y e fp"
+    ],
+    "related": [
+      "fp-convenios-ffeoe",
+      "fp-dual-proyectos"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "secretaria-virtual-firma-convenio-empresa",
+    "title": "Firmar electrónicamente un convenio o adenda de Formación en Empresa (Secretaría Virtual)",
+    "category": "FP y Empresa",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Secretaría Virtual de los Centros Educativos",
+      "Firma convenio de formación en empresas"
+    ],
+    "description": "Canal oficial de la Secretaría Virtual donde la empresa u organismo equiparado accede con Certificado Digital o Cl@ve para firmar electrónicamente el convenio o adenda FFEOE previamente firmado por la Dirección en Séneca.",
+    "tip": "Trámite oficial de Secretaría Virtual (accesoTramite/429) documentado en el Manual de Adendas Convenios FFEOE 2025. Tras firmarlo la empresa, el PDF final aparece automáticamente en Séneca.",
+    "keywords": [
+      "firma convenio empresa secretaria virtual",
+      "como firma la empresa convenio fp",
+      "firma adenda empresa",
+      "secretaria virtual ffeoe",
+      "enlace firma convenio empresa"
+    ],
+    "related": [
+      "fp-convenios-ffeoe",
+      "fp-adenda-convenio-ffeoe"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "bilingue-validar-alumnado",
+    "title": "Comprobar y validar el listado de alumnado bilingüe antes de certificar",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Plurilingüismo",
+      "Alumnado bilingüe"
+    ],
+    "description": "Revisar que todo el alumnado participante en enseñanza bilingüe o plurilingüe aparece correctamente vinculado antes de emitir sus certificados de final de etapa.",
+    "tip": "Ruta confirmada en la Guía de cierre de curso 2025/2026 para Centros Bilingües (Servicio de Programas Educativos Internacionales). El listado depende de la marca «docencia bilingüe» en el horario regular del profesorado (los cambios se reflejan al día siguiente).",
+    "keywords": [
+      "alumnado bilingue",
+      "plurilinguismo seneca",
+      "validar alumnos bilingues",
+      "comprobar listado bilingue",
+      "anl docencia bilingue"
+    ],
+    "related": [
+      "bilingue-certificado-alumnado",
+      "bilingue-memoria-anual",
+      "bilingue-certificar-profesorado"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "bilingue-certificado-alumnado",
+    "title": "Generar el Certificado de enseñanzas cursadas en centros bilingües para el alumnado",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Matriculación",
+      "Certificados",
+      "Certificado de enseñanzas cursadas en centros bilingües"
+    ],
+    "description": "Emitir al finalizar la etapa el certificado oficial que acredita los cursos realizados por el alumnado en el programa de enseñanza bilingüe o plurilingüe.",
+    "tip": "Ruta confirmada en la Guía de cierre de curso 2025/2026 para Centros Bilingües. Solo aparecen los cursos en los que el alumnado constó grabado como participante en enseñanza bilingüe.",
+    "keywords": [
+      "certificado bilingue alumno",
+      "certificado enseñanzas bilingues",
+      "acreditar bilinguismo alumnado",
+      "diploma bilingue 6 primaria eso bachillerato",
+      "certificados matriculacion"
+    ],
+    "related": [
+      "bilingue-validar-alumnado",
+      "bilingue-memoria-anual",
+      "historial-academico-6ep"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "bilingue-memoria-anual",
+    "title": "Cumplimentar la Memoria Anual de Enseñanza Bilingüe o Plurilingüe",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Planes y Programas Educativos",
+      "Programas Internacionales",
+      "Seleccionar programa bilingüe",
+      "Memorias anuales",
+      "Memoria final"
+    ],
+    "description": "Rellenar y grabar entre el 1 y el 30 de junio la Memoria Final obligatoria del programa bilingüe o plurilingüe del centro.",
+    "tip": "Ruta confirmada en la Guía de cierre de curso 2025/2026 y Cronograma 2026-2027 para Centros Bilingües. Cumplimentar esta memoria es requisito imprescindible para poder certificar al profesorado.",
+    "keywords": [
+      "memoria bilinguismo",
+      "memoria anual centro bilingue",
+      "programas internacionales memoria",
+      "coordinacion bilingue memoria final",
+      "plurilinguismo junio"
+    ],
+    "related": [
+      "bilingue-certificar-profesorado",
+      "bilingue-validar-alumnado",
+      "programa-memoria"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "bilingue-certificar-profesorado",
+    "title": "Solicitar la certificación con firma digital del profesorado y coordinación bilingüe",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Centro",
+      "Planes y Proyectos Educativos",
+      "Programa de centro bilingüe",
+      "Certificación con firma digital de la participación"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Cumplimentar la Memoria Anual de Bilingüismo",
+        "path": [
+          "Centro",
+          "Planes y Programas Educativos",
+          "Programas Internacionales",
+          "Memorias anuales"
+        ],
+        "note": "Obligatorio entre el 1 y el 30 de junio antes de pedir certificados."
+      },
+      {
+        "title": "Paso 2 · Solicitar la certificación con firma digital (Dirección)",
+        "path": [
+          "Documentos",
+          "Documentos que se pueden pedir",
+          "Centro",
+          "Planes y Proyectos Educativos",
+          "Programa de centro bilingüe",
+          "Certificación con firma digital de la participación"
+        ],
+        "note": "Tras aceptarse por la Dirección, los documentos viajan automáticamente a la bandeja de firmas de la Dirección General competente."
+      },
+      {
+        "title": "Paso 3 · Descarga individual por cada docente",
+        "path": [
+          "Centro",
+          "Premios y Proyectos educativos",
+          "Certificaciones de participación"
+        ],
+        "note": "Una vez firmados por la Dirección General, cada docente descarga su certificado individual desde su perfil Profesorado."
+      }
+    ],
+    "description": "Tramitar al final de curso los certificados oficiales de participación del profesorado ANL, L2 y coordinación del programa bilingüe del centro.",
+    "tip": "Ruta confirmada en el Cronograma oficial de actuaciones para Centros Bilingües y Plurilingües 2026-2027. El profesorado sustituto incorporado antes del 30 de octubre certifica si permanece hasta final de curso.",
+    "keywords": [
+      "certificar profesorado bilingue",
+      "certificado participacion bilingue",
+      "firma digital bilinguismo",
+      "certificado coordinador bilingue",
+      "sustituto bilingue certificado"
+    ],
+    "related": [
+      "bilingue-memoria-anual",
+      "programas-descargar-certificacion-individual",
+      "certificados-planes-programas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "programas-descargar-certificacion-individual",
+    "title": "Descargar tu certificación individual de Programas Educativos (CIMA, Bilingüismo, Biblioteca)",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Premios y Proyectos educativos",
+      "Certificaciones de participación"
+    ],
+    "description": "Consultar y descargar en PDF con código seguro de verificación tus certificados individuales de participación o coordinación en Programa CIMA, Enseñanza Bilingüe, Biblioteca Escolar u otros proyectos.",
+    "tip": "Ruta confirmada en los tutoriales oficiales de Programa CIMA (2025), Instrucciones de Bibliotecas Escolares (2024/25) y Cronograma Bilingüe 2026-2027. La firma por la Dirección General no es inmediata tras el acta del centro.",
+    "keywords": [
+      "descargar certificado cima",
+      "certificaciones de participacion",
+      "certificado biblioteca escolar",
+      "certificado programa educativo",
+      "meritos planes y proyectos",
+      "descargar diploma bilingue docente"
+    ],
+    "related": [
+      "cima-acta-certificacion-firma",
+      "bilingue-certificar-profesorado",
+      "certificados-planes-programas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "cima-acta-certificacion-firma",
+    "title": "Firmar y ratificar el Acta de certificación del profesorado participante en Programa CIMA",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Utilidades",
+      "Bandeja de firmas",
+      "Acta de certificación del profesorado participante CIMA"
+    ],
+    "description": "Ratificar mediante firma electrónica desde Dirección el Acta de certificación generada por la Coordinación CIMA para que la Consejería expida los certificados individuales del claustro.",
+    "tip": "Procedimiento confirmado en el Tutorial oficial de certificación Programa CIMA (eAprendizaje, junio 2025). Una vez firmada, puede revisarse en Bandeja de firmas > Firmados > Ver documento firmado.",
+    "keywords": [
+      "acta certificacion cima",
+      "firmar acta cima",
+      "ratificar cima direccion",
+      "programa cima certificados",
+      "certificar participantes cima"
+    ],
+    "related": [
+      "programas-descargar-certificacion-individual",
+      "bandeja-firmas",
+      "firma-consulta-firmados"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "programas-asignar-perfil-coordinacion",
+    "title": "Asignar el perfil de Coordinación de Programa Educativo o TDE a un docente",
+    "category": "Personal y Formación",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Personal",
+      "Personal del centro",
+      "Asignación de perfiles",
+      "Coordinación de Programa Educativo"
+    ],
+    "description": "Otorgar permisos en Séneca al docente designado como coordinador de un programa educativo (CIMA, TDE, STEAM 4.0, Bilingüismo, etc.) cuando el sistema no le asigna el perfil automáticamente.",
+    "tip": "Ruta confirmada en el Tutorial oficial de Solicitud de Programas Educativos 2026/2027 y en la Guía PAD de EDEA. Pulsa el icono «Asignación de perfiles», elige el perfil deseado, marca al docente y acepta.",
+    "keywords": [
+      "asignar perfil coordinacion programa",
+      "no me sale el perfil coordinador",
+      "permisos coordinador tde",
+      "dar acceso programa educativo",
+      "asignacion de perfiles personal"
+    ],
+    "related": [
+      "personal-coordinaciones",
+      "tde-designar-coordinacion-steam40",
+      "planes-programas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "programas-finalizar-solicitud",
+    "title": "Finalizar y registrar la solicitud de participación en Programas Educativos",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Planes y Programas Educativos",
+      "Seleccionar programa",
+      "Menú contextual",
+      "Finalizar solicitud"
+    ],
+    "description": "Completar el registro oficial de la solicitud de participación del centro en programas de convocatoria general o específica (procedimientos tipo B y C).",
+    "tip": "Paso crítico confirmado en el Tutorial oficial de Solicitud de Programas Educativos 2026/2027 (eAprendizaje). Si realizas cualquier modificación antes de cerrar el plazo, debes volver a pulsar «Finalizar solicitud».",
+    "keywords": [
+      "finalizar solicitud programa educativo",
+      "enviar solicitud cima",
+      "registrar programa educativo",
+      "solicitud no presentada programas",
+      "procedimiento tipo b c programas"
+    ],
+    "related": [
+      "planes-programas",
+      "programas-solicitud-firma-electronica",
+      "solicitar-periodo-estival"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "programas-solicitud-firma-electronica",
+    "title": "Generar el documento de solicitud para firma electrónica de un Plan o Programa Educativo",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Centro",
+      "Planes y Programas Educativos",
+      "Documentos de solicitud para firma electrónica"
+    ],
+    "description": "Emitir el documento oficial de solicitud de un proyecto o programa educativo para firmarlo electrónicamente desde Documentos solicitados o Bandeja de firmas.",
+    "tip": "Ruta confirmada en los tutoriales oficiales 2025/2026 de tramitación de solicitudes en Séneca (Innovación Educativa y Formación Profesional).",
+    "keywords": [
+      "documento solicitud firma electronica programa",
+      "firmar solicitud proyecto educativo",
+      "generar solicitud plan educativo",
+      "planes y proyectos documentos pedir"
+    ],
+    "related": [
+      "programas-finalizar-solicitud",
+      "documentos-solicitados",
+      "bandeja-firmas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "programas-toma-conocimiento",
+    "title": "Generar el documento de Toma de Conocimiento de Planes y Proyectos Educativos",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Centro",
+      "Planes y Proyectos Educativos",
+      "Toma de conocimiento"
+    ],
+    "description": "Obtener el documento oficial de Toma de Conocimiento requerido en determinados programas educativos (como Competencia Comunicativa en Enseñanza Bilingüe) para su firma y archivo.",
+    "tip": "Ruta confirmada en la Resolución oficial de 3 de septiembre de 2026 del Programa de Competencia Comunicativa en Enseñanza Bilingüe.",
+    "keywords": [
+      "toma de conocimiento",
+      "documento toma conocimiento programa",
+      "competencia comunicativa bilingue",
+      "planes y proyectos educativos documentos"
+    ],
+    "related": [
+      "programas-solicitud-firma-electronica",
+      "bilingue-memoria-anual"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "proa-transformate-modelos",
+    "title": "Descargar los modelos oficiales del programa PROA+ Transfórmate 2024-2028",
+    "category": "Documentos y Firmas",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Utilidades",
+      "Documentos",
+      "Centro",
+      "Planes y Programas",
+      "PROA+ Transfórmate 2024-2028"
+    ],
+    "description": "Acceder y descargar las plantillas y modelos oficiales necesarios para la planificación, seguimiento y justificación de actuaciones palanca del programa PROA+ Transfórmate.",
+    "tip": "Ruta confirmada en el portal oficial de Planes y Programas (Gestión Séneca PROA+ Transfórmate 2024-2028).",
+    "keywords": [
+      "proa+ transformate",
+      "modelos proa plus",
+      "actividades palanca",
+      "documentos proa 2024 2028",
+      "plantillas proa seneca"
+    ],
+    "related": [
+      "planes-programas",
+      "pedir-documentos"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "refuerzo-estival-memoria-final",
+    "title": "Cumplimentar la Memoria Final del Programa de Refuerzo Educativo en Periodo Estival",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Servicios Ofertados",
+      "Servicios del centro",
+      "Programa de Refuerzo estival",
+      "Memoria Final"
+    ],
+    "description": "Rellenar la memoria de cierre y seguimiento del Programa de Refuerzo Educativo en Periodo Estival (verano) tras finalizar el mes de julio.",
+    "tip": "Ruta confirmada en la sección Gestión Séneca del portal oficial de Planes y Programas para el Programa de Refuerzo Educativo en Periodo Estival.",
+    "keywords": [
+      "memoria refuerzo estival",
+      "programa verano memoria final",
+      "refuerzo educativo julio",
+      "cierre programa estival",
+      "servicios del centro refuerzo estival"
+    ],
+    "related": [
+      "solicitar-periodo-estival",
+      "programa-memoria"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "premios-guichot-ado-solicitud",
+    "title": "Presentar solicitud a los Premios Joaquín Guichot y Antonio Domínguez Ortiz",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Premios y Proyectos educativos",
+      "Premios",
+      "Premio Joaquín Guichot y Antonio Domínguez Ortiz"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Grabar la solicitud (Anexo I) y adjuntar el trabajo",
+        "path": [
+          "Centro",
+          "Premios y Proyectos educativos",
+          "Premios",
+          "Premio Joaquín Guichot y Antonio Domínguez Ortiz",
+          "Nuevo"
+        ],
+        "note": "Elige modalidad (Guichot o ADO) y adjunta el trabajo en PDF o ZIP (máximo 250 MB; si pesa más usa el servicio Consigna de la Junta)."
+      },
+      {
+        "title": "Paso 2 · Firmar primero la Declaración responsable (Anexo II) por todos los participantes",
+        "path": [
+          "Documentos",
+          "Documentos que se pueden pedir",
+          "Centro",
+          "Premios y Concurso",
+          "Premio Joaquín Guichot-ADO",
+          "Anexo II. Declaración responsable"
+        ],
+        "note": "Cada miembro del equipo debe entrar con su clave IdEA, generar y firmar su Anexo II antes de generar el Anexo I."
+      },
+      {
+        "title": "Paso 3 · Generar el Anexo I y enviarlo a la Bandeja de firmas",
+        "path": [
+          "Documentos",
+          "Documentos que se pueden pedir",
+          "Centro",
+          "Premios y Concurso",
+          "Premio Joaquín Guichot-ADO",
+          "Anexo I. Documento de solicitud"
+        ],
+        "note": "Desde Documentos solicitados pulsa «Enviar a la bandeja de firmas» para que todos los participantes lo firmen con DIPA o certificado digital."
+      }
+    ],
+    "description": "Cumplimentar la solicitud, adjuntar el trabajo de investigación o innovación educativa y recabar las firmas digitales de los participantes en los Premios Joaquín Guichot y Antonio Domínguez Ortiz.",
+    "tip": "Ruta y orden de firma confirmados en el Tutorial oficial de solicitud Guichot-ADO Séneca 2025. Es imprescindible firmar primero todos los Anexos II antes de generar el Anexo I.",
+    "keywords": [
+      "premio joaquin guichot",
+      "premio antonio dominguez ortiz",
+      "premios innovacion educativa",
+      "concurso investigacion seneca",
+      "premios profesorado andalucia"
+    ],
+    "related": [
+      "premios-guichot-anexos-firma",
+      "bandeja-firmas",
+      "programas-descargar-certificacion-individual"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "gestion-economica-subcuentas",
+    "title": "Consultar y configurar la estructura de subcuentas de ingresos y gastos",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Configuración",
+      "Estructura de subcuentas"
+    ],
+    "description": "Revisar el árbol de subcuentas contables del centro (funcionamiento ordinario, gastos específicos, programas e inversiones) para imputar correctamente ingresos y facturas.",
+    "tip": "Ruta confirmada en la documentación oficial de Normativa y Gestión Económica de Centros Educativos (DT Educación Cádiz / CEP Jerez).",
+    "keywords": [
+      "estructura subcuentas",
+      "subcuentas gastos ingresos",
+      "plan contable centro",
+      "configuracion gestion economica",
+      "partidas presupuestarias seneca"
+    ],
+    "related": [
+      "gestion-economica-facturas",
+      "gestion-economica-asiento-no-predefinido",
+      "conciliacion-bancaria"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "gestion-economica-asiento-no-predefinido",
+    "title": "Registrar un asiento no predefinido de ingresos al centro",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Asientos",
+      "Asientos no predefinidos",
+      "Tipo de asiento: Ingresos al centro"
+    ],
+    "description": "Contabilizar ingresos recibidos por el centro que no correspondan a un asiento automatizado o predefinido del ejercicio económico.",
+    "tip": "Ruta confirmada en los materiales oficiales de Gestión Económica en Séneca (DT Educación Cádiz, Sesión 2). Recuerda que el ejercicio económico escolar va del 1 de octubre al 30 de septiembre.",
+    "keywords": [
+      "asientos no predefinidos",
+      "registrar ingreso centro",
+      "contabilizar ingreso seneca",
+      "asiento de ingreso",
+      "gestion economica asientos"
+    ],
+    "related": [
+      "gestion-economica-facturas",
+      "gestion-economica-subcuentas",
+      "arqueo-caja"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "gestion-economica-adi-ecodigedu",
+    "title": "Consultar cuantía y gestionar la actuación económica de Aulas Digitales Interactivas (#EcoDigEdu)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Actuaciones Económicas",
+      "Aulas Digitales Interactivas PCT #EcoDigEdu"
+    ],
+    "description": "Ver la dotación económica asignada al centro (IVA incluido) y gestionar la documentación y justificación de la adquisición de equipamiento de Aulas Digitales Interactivas.",
+    "tip": "Ruta confirmada en el portal oficial eAprendizaje (Justificación económica Actuación 2 Aulas Digitales Interactivas). El importe adjudicado incluye IVA y el contrato no puede superar dicha cuantía.",
+    "keywords": [
+      "aulas digitales interactivas",
+      "ecodigedu",
+      "paneles interactivos justificacion",
+      "actuaciones economicas seneca",
+      "dotacion adi",
+      "contratacion equipamiento digital"
+    ],
+    "related": [
+      "tde-prestamo-dispositivos",
+      "gestion-economica-facturas",
+      "proveedores-contratacion-pedidos"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "unidades-mixtas-sedes-dispersas",
+    "title": "Crear unidades mixtas o de sedes/aulas dispersas (CEPER, SEPER o CPR)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Unidades",
+      "Relación de unidades",
+      "Unidad nueva"
+    ],
+    "description": "Dar de alta unidades correspondientes a distintas localidades, sedes, aulas dispersas o grupos mixtos de varios cursos o planes educativos.",
+    "tip": "Procedimiento confirmado en el Manual oficial de registro de itinerancias en Séneca (Servicio de Educación Permanente). Si la sede es distinta a la principal, el nombre debe empezar por las 3 primeras letras o abreviatura de la localidad.",
+    "keywords": [
+      "unidad mixta",
+      "aulas dispersas",
+      "sedes ceper seper cpr",
+      "crear unidad localidad",
+      "unidades sujetas a convenio",
+      "relacion de unidades"
+    ],
+    "related": [
+      "personal-horario-itinerancias",
+      "crear-unidades-asignar",
+      "unidades-consulta"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "personal-horario-itinerancias",
+    "title": "Registrar tramos de itinerancia y docencia en sedes dispersas en el horario regular",
+    "category": "Personal y Formación",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Personal",
+      "Horario regular",
+      "Nueva actividad"
+    ],
+    "description": "Grabar en el horario regular del profesorado itinerante tanto la docencia en cada sede/edificio como los tramos de «Itinerancia para impartir docencia» que computan para reducción horaria e indemnización.",
+    "tip": "Ruta confirmada en el Manual oficial de registro en Séneca de horarios del profesorado que realiza itinerancias. Cuando el desplazamiento sea a día completo no se graba tramo de itinerancia (aunque sí computa para indemnización).",
+    "keywords": [
+      "itinerancias horario",
+      "profesorado itinerante",
+      "desplazamiento entre sedes",
+      "reduccion lectiva itinerancia",
+      "cpr ceper seper horario",
+      "nueva actividad horario regular"
+    ],
+    "related": [
+      "unidades-mixtas-sedes-dispersas",
+      "horario-personal",
+      "elaboracion-gestion-horarios"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "evaluacion-diagnostico-adaptaciones",
+    "title": "Consignar alumnado con adaptaciones de acceso para la Evaluación de Diagnóstico",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Evaluación de diagnóstico",
+      "Alumnado con adaptaciones de acceso"
+    ],
+    "description": "Registrar al alumnado con discapacidad visual, motórica o auditiva que requiere cuadernillos en Braille, formato ampliado, formato digital adaptado o transcripción de audios en la Evaluación de Diagnóstico.",
+    "tip": "Ruta confirmada en el portal oficial de Evaluación Educativa de la Junta de Andalucía. Se cumplimenta con perfil Dirección dentro del plazo habilitado en marzo.",
+    "keywords": [
+      "adaptaciones acceso evaluacion diagnostico",
+      "braille evaluacion diagnostico",
+      "formato ampliado pruebas diagnostico",
+      "alumnado nee diagnostico",
+      "transcripcion audios diagnostico"
+    ],
+    "related": [
+      "evaluacion-diagnostico",
+      "censo-neae"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "premios-guichot-anexos-firma",
+    "title": "Generar los Anexos I y II (Solicitud y Declaración responsable) de Premios Educativos",
+    "category": "Documentos y Firmas",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Centro",
+      "Premios y Concurso",
+      "Premio Joaquín Guichot-ADO"
+    ],
+    "description": "Generar el Anexo II (Declaración responsable individual de cada participante) y el Anexo I (Documento oficial de solicitud) para su firma electrónica en Séneca.",
+    "tip": "Ruta confirmada en el Tutorial oficial de Solicitud Guichot-ADO Séneca 2025. Primero deben firmar todos el Anexo II; solo entonces se genera el Anexo I y se envía a la Bandeja de firmas.",
+    "keywords": [
+      "anexo ii declaracion responsable guichot",
+      "anexo i solicitud premios",
+      "premios y concurso documentos",
+      "firmar declaracion responsable ado"
+    ],
+    "related": [
+      "premios-guichot-ado-solicitud",
+      "bandeja-firmas",
+      "documentos-solicitados"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "evaluacion-informe-individualizado",
+    "title": "Cumplimentar el Informe de Evaluación Individualizado del alumnado",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Tutoría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Informes",
+      "Informe personal",
+      "Informe de evaluación individualizado"
+    ],
+    "description": "Redactar el informe personal de evaluación individualizado del alumnado para dejar constancia de su progreso, dificultades detectadas y medidas de refuerzo o tránsito.",
+    "tip": "Ruta confirmada en las Aclaraciones oficiales de la Consejería de Educación para Educación Infantil y Primaria.",
+    "keywords": [
+      "informe evaluacion individualizado",
+      "informe personal evaluacion",
+      "informe individualizado alumno",
+      "informes alumnado seneca"
+    ],
+    "related": [
+      "informe-final-etapa-6ep",
+      "informe-traslado",
+      "boletines-punto-recogida"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "cheque-libro-seguimiento-entrega",
+    "title": "Comprobar la descarga del Cheque-Libro o marcar entrega presencial al alumnado",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Ayuda al Estudio",
+      "Gratuidad en Libros de Texto",
+      "Alumnado beneficiario"
+    ],
+    "description": "Verificar la fecha de descarga del cheque-libro por las familias en el Punto de Recogida, consultar la librería/proveedor asignado o marcar la casilla «Cheque-Libro recogido» si se entregó en papel.",
+    "tip": "Ruta confirmada en el Manual oficial «Punto de recogida del cheque-libro» de la Junta de Andalucía. Muestra tres estados: Descargado en el Punto de recogida, Recogido presencialmente o Entregado (Reservado en un proveedor).",
+    "keywords": [
+      "seguimiento cheque libro",
+      "quien ha descargado cheque libro",
+      "cheque libro recogido presencialmente",
+      "alumnado beneficiario gratuidad",
+      "proveedor libreria cheque libro",
+      "punto de recogida cheque libro"
+    ],
+    "related": [
+      "cheque-libro",
+      "seguimiento-punto-recogida"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "secretaria-virtual-expedicion-titulos",
+    "title": "Solicitar la expedición de títulos académicos del alumnado (Secretaría Virtual)",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Secretaría Virtual de los Centros Educativos",
+      "Solicitudes",
+      "Solicitud de expedición de títulos del alumnado"
+    ],
+    "description": "Trámite telemático oficial para que el alumnado o sus familias soliciten la expedición de títulos académicos no universitarios (Bachillerato, FP, Enseñanzas de Régimen Especial) con clave iANDE, Cl@ve o Certificado Digital.",
+    "tip": "Trámite oficial de Secretaría Virtual (accesoTramite/302). Las familias o alumnado mayor de edad se autentican con clave iANDE (disponible en iPasen), Cl@ve o Certificado Digital con AutoFirma.",
+    "keywords": [
+      "solicitud expedicion titulos",
+      "pedir titulo bachillerato fp",
+      "secretaria virtual titulos",
+      "tramite 302 titulos",
+      "recoger titulo oficial"
+    ],
+    "related": [
+      "clave-iande",
+      "promocion-titulacion",
+      "certificados-informes-inspeccion"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "secretaria-virtual-pago-seguro-escolar",
+    "title": "Realizar el pago telemático del Seguro Escolar obligatorio (3.º ESO, Bachillerato y FP)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Secretaría Virtual de los Centros Educativos",
+      "Pago Seguro Escolar"
+    ],
+    "description": "Pasarela oficial de la Secretaría Virtual para que el alumnado a partir de 3.º de ESO, Bachillerato y Formación Profesional (menor de 28 años) abone la cuota anual del Seguro Escolar.",
+    "tip": "Trámite oficial en Secretaría Virtual (/seguroEscolar/pagoSeguroEscolar/). Se selecciona provincia, municipio, centro docente y NIF/NIE del alumno o alumna.",
+    "keywords": [
+      "pago seguro escolar",
+      "abonar seguro escolar",
+      "seguro escolar 3 eso bachillerato fp",
+      "cuota seguro escolar",
+      "secretaria virtual seguro"
+    ],
+    "related": [
+      "admision-matriculacion",
+      "secretaria-virtual-expedicion-titulos"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "secretaria-virtual-ayuda-transporte",
+    "title": "Solicitar o consultar las Ayudas Individualizadas para el Transporte Escolar",
+    "category": "Asistencia y Alumnado",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Secretaría Virtual de los Centros Educativos",
+      "Solicitudes / Consultas",
+      "Ayudas Individualizadas para el Transporte Escolar"
+    ],
+    "description": "Tramitar o consultar el estado de concesión de las ayudas individualizadas de transporte escolar para alumnado que debe desplazarse fuera de su localidad o reside en núcleos dispersos.",
+    "tip": "Trámite oficial del portal Becas y Ayudas y Secretaría Virtual (accesoConsultas/1615). Se accede mediante clave iANDE, Certificado Digital o Cl@ve.",
+    "keywords": [
+      "ayuda transporte escolar",
+      "beca transporte",
+      "transporte escolar nucleos dispersos",
+      "consultar ayuda transporte",
+      "secretaria virtual transporte"
+    ],
+    "related": [
+      "secretaria-virtual-beca-6000",
+      "clave-iande"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "secretaria-virtual-beca-6000",
+    "title": "Tramitar o consultar la Beca 6000 (Bachillerato y Ciclos Formativos de Grado Medio)",
+    "category": "Asistencia y Alumnado",
+    "profile": "Orientación / PT-AL",
+    "platform": "Solo Web",
+    "path": [
+      "Secretaría Virtual de los Centros Educativos",
+      "Solicitudes",
+      "Beca 6000"
+    ],
+    "description": "Cumplimentar la solicitud, consultar el estado o presentar alegaciones y recursos de la Beca 6000 destinada a facilitar la permanencia en el sistema educativo tras la ESO.",
+    "tip": "Trámite oficial confirmado en el portal Becas y Ayudas de la Junta de Andalucía. Es requisito participar también en la convocatoria general de becas del Ministerio.",
+    "keywords": [
+      "beca 6000",
+      "solicitar beca 6000",
+      "becas bachillerato grado medio",
+      "permanencia sistema educativo",
+      "secretaria virtual beca"
+    ],
+    "related": [
+      "becas-neae",
+      "secretaria-virtual-ayuda-transporte",
+      "clave-iande"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "secretaria-virtual-consulta-cep",
+    "title": "Consultar e inscribirse en actividades formativas del CEP desde Secretaría Virtual",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Secretaría Virtual de los Centros Educativos",
+      "Consultas",
+      "Actividades Formativas CEP"
+    ],
+    "description": "Buscar cursos, jornadas y talleres de los Centros del Profesorado (CEP) de Andalucía por provincia, código o modalidad e inscribirse online con usuario IdEA.",
+    "tip": "Portal oficial de consulta CEP en Secretaría Virtual (/consultaCEP/) complementario a Personal > Actividad Formativa en Séneca. Permite ver plazas, sesiones, fechas y asesoría responsable.",
+    "keywords": [
+      "cursos cep secretaria virtual",
+      "inscribirse curso cep",
+      "actividades formativas cep",
+      "formacion profesorado andalucia",
+      "buscar cursos cep"
+    ],
+    "related": [
+      "formacion-cep",
+      "formacion-grupos",
+      "formacion-historial"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
   }
 ];
