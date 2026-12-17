@@ -386,7 +386,7 @@
         if (!state.onlyFavorites && state.category !== 'Todas' && route.category !== state.category) return false;
         if (state.profile !== 'all' && route.profile !== state.profile) return false;
         if (state.platform === 'iSéneca' && !(route.platform || '').includes('iSéneca')) return false;
-        if (state.platform === 'Solo Web' && route.platform !== 'Solo Web') return false;
+        if (state.platform === 'Solo Web' && ((route.platform || '').includes('iSéneca') || route.platform === 'Portal Docente')) return false;
         if (state.platform === 'Portal Docente' && route.platform !== 'Portal Docente') return false;
         if (state.status !== 'all' && getVerificationInfo(route).status !== state.status) return false;
         return true;

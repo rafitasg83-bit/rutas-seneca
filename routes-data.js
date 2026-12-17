@@ -11,10 +11,9 @@ window.SENECA_BASE_ROUTES = [
     "profile": "Tutoría",
     "platform": "Solo Web",
     "path": [
-      "Documentos",
       "Alumnado",
       "Evaluación",
-      "Boletines de calificaciones (Visado electrónico - punto de recogida)"
+      "Boletines de calificaciones del alumnado (Visado electrónico - Punto de Recogida)"
     ],
     "phases": [
       {
@@ -49,7 +48,7 @@ window.SENECA_BASE_ROUTES = [
       }
     ],
     "description": "Proceso completo para que las familias reciban y descarguen el boletín oficial de calificaciones en su Punto de Recogida Electrónico de iPasen.",
-    "tip": "Los boletines no se imprimen en papel salvo que una familia tenga problemas con iPasen y solicite copia por escrito. En muchos centros el candado/Publicar lo activa Jefatura de Estudios para todo el centro a la vez.",
+    "tip": "Un tutorial de evaluación de Séneca documenta esta ruta para validar, visar y enviar los boletines al Punto de Recogida. La disponibilidad de la opción depende del perfil y de los permisos de tutoría/dirección.",
     "keywords": [
       "subir notas",
       "punto de recogida",
@@ -70,11 +69,11 @@ window.SENECA_BASE_ROUTES = [
       "poner-notas"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "candado-punto-recogida",
-    "title": "Abrir o cerrar el candado del Punto de Recogida (publicar notas a familias)",
+    "title": "Publicar en el Punto de Recogida los documentos de evaluación ya incorporados",
     "category": "Evaluación y Punto de Recogida",
     "profile": "Tutoría",
     "platform": "Solo Web",
@@ -82,10 +81,10 @@ window.SENECA_BASE_ROUTES = [
       "Alumnado",
       "Evaluación",
       "Punto de recogida",
-      "Icono del candado / Publicar"
+      "Publicar documentos"
     ],
-    "description": "Controla cuándo son visibles los boletines y documentos de evaluación para las familias de tu tutoría en iPasen.",
-    "tip": "Si subes boletines antes del día de entrega, comprueba que el candado (esquina superior derecha) está cerrado para que las familias no los vean antes de tiempo.",
+    "description": "Publicar los documentos de evaluación que ya se han incorporado al Punto de Recogida para que los tutores legales puedan descargarlos.",
+    "tip": "El manual del Punto de Recogida confirma que, una vez incorporados los documentos, se publican para permitir la descarga de los tutores legales. La fuente acredita la publicación, pero no permite asegurar que el icono del candado conserve exactamente el mismo diseño o ubicación en la versión actual.",
     "keywords": [
       "candado",
       "abrir candado",
@@ -106,7 +105,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "subir-manual-punto-recogida",
-    "title": "Subir documentos manuales al Punto de Recogida (pendientes, PT/AL, otros PDF)",
+    "title": "Añadir manualmente documentos al Punto de Recogida",
     "category": "Evaluación y Punto de Recogida",
     "profile": "Profesorado",
     "platform": "Solo Web",
@@ -114,10 +113,11 @@ window.SENECA_BASE_ROUTES = [
       "Alumnado",
       "Evaluación",
       "Punto de recogida",
-      "Nuevo (Adjuntar PDF)"
+      "Subida manual",
+      "Otros documentos"
     ],
-    "description": "Deposita informes individualizados en PDF para un alumno/a concreto: informe de materias pendientes, informe final de PT/AL, plan de refuerzo u otros documentos de evaluación.",
-    "tip": "Si eres tutor/a verás «Punto de recogida (tutoría)»; si eres profesor/a de materia verás «Punto de recogida (por materia)». Elige tipo de documento, alumno/a, adjunta el PDF y pulsa Aceptar.",
+    "description": "Adjuntar documentos no incorporados automáticamente al Punto de Recogida para su posterior publicación a las familias.",
+    "tip": "El manual distingue expresamente entre subida automatizada y subida manual, y contempla «Otros documentos». La fuente no detalla los permisos por perfil ni todos los pasos de la pantalla actual; por eso la ruta queda limitada a esa operación general.",
     "keywords": [
       "subir pdf",
       "subir informe",
@@ -139,7 +139,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "seguimiento-punto-recogida",
-    "title": "Comprobar qué familias han descargado ya las notas (seguimiento de recogida)",
+    "title": "Comprobar qué familias han descargado los documentos del Punto de Recogida",
     "category": "Evaluación y Punto de Recogida",
     "profile": "Tutoría",
     "platform": "Solo Web",
@@ -147,10 +147,11 @@ window.SENECA_BASE_ROUTES = [
       "Alumnado",
       "Evaluación",
       "Punto de recogida",
-      "Columna Fecha de recepción (familia)"
+      "Seguimiento de la recogida",
+      "Fecha de recepción (familia)"
     ],
-    "description": "Verifica qué tutores legales han recogido telemáticamente el boletín o el Consejo Orientador y la fecha/hora exacta de su primera descarga.",
-    "tip": "Si alguna familia no ha recogido el boletín tras varios días, puedes recordarles desde Comunicaciones que pueden descargarlo en iPasen o con su clave iANDe.",
+    "description": "Consultar el registro de primera descarga de cada documento publicado y comprobar qué tutores legales lo han recibido.",
+    "tip": "El manual del Punto de Recogida indica expresamente que la fecha y hora de la primera descarga queda registrada en la columna «Fecha de recepción (familia)». La guía es de 2020; los nombres de pantalla pueden haber cambiado.",
     "keywords": [
       "han visto las notas",
       "descargado boletin",
@@ -175,11 +176,12 @@ window.SENECA_BASE_ROUTES = [
     "platform": "Séneca Web · iSéneca",
     "path": [
       "Alumnado",
+      "Alumnado",
       "Evaluación",
       "Calificaciones"
     ],
     "description": "Graba las notas oficiales de cada convocatoria en tus materias/áreas: selecciona Curso, Convocatorias oficiales, Unidad, Evaluación de un conjunto de materias, Convocatoria (Ordinaria), Refrescar y Materias a mostrar (Todas).",
-    "tip": "¡Ojo! Ya no existe la 3ª Evaluación: al final de curso tanto tutores como especialistas rellenan directamente la Evaluación Ordinaria (final). Recuerda revisar materias pendientes y pulsar Aceptar antes de salir.",
+    "tip": "La guía de evaluación de Séneca documenta la introducción de calificaciones en Alumnado > Alumnado > Evaluación > Calificaciones. El formulario requiere seleccionar curso, convocatoria, unidad y tipo de evaluación.",
     "keywords": [
       "notas",
       "calificaciones",
@@ -200,7 +202,7 @@ window.SENECA_BASE_ROUTES = [
       "cuaderno-trasladar-notas"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "pendientes-extraordinaria",
@@ -235,18 +237,20 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "observaciones-notas",
-    "title": "Añadir observaciones a las calificaciones del boletín",
+    "title": "Consultar las observaciones del alumnado desde su seguimiento académico",
     "category": "Evaluación y Punto de Recogida",
     "profile": "Profesorado",
     "platform": "Solo Web",
     "path": [
       "Alumnado",
-      "Evaluación",
-      "Calificaciones",
-      "Observaciones"
+      "Alumnado",
+      "Seguimiento académico",
+      "Mis alumnos/as",
+      "Datos del alumno/a",
+      "Mis observaciones"
     ],
-    "description": "Redacta comentarios personalizados por materia o globales de tutoría que se imprimen dentro del boletín de calificaciones.",
-    "tip": "Requiere tener tus grupos cargados previamente en Mis alumnos y alumnas > Grupos de alumnos. Revisa que no sea excesivamente largo para no descuadrar el PDF del boletín.",
+    "description": "Acceder a las observaciones registradas para un alumno o alumna desde su ficha de seguimiento académico.",
+    "tip": "La guía de Séneca para el profesorado confirma esta ruta de acceso a los datos del alumno y menciona expresamente «mis observaciones». No se presenta como una función específica de edición del boletín.",
     "keywords": [
       "observaciones boletin",
       "comentarios notas",
@@ -264,18 +268,18 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "observaciones-evaluacion-punto-recogida",
-    "title": "Enviar observaciones compartidas de evaluación al Punto de Recogida",
+    "title": "Vincular observaciones compartidas a una convocatoria de evaluación y publicarlas a las familias",
     "category": "Evaluación y Punto de Recogida",
     "profile": "Tutoría",
-    "platform": "Solo Web",
+    "platform": "Séneca Web · iPasen",
     "path": [
       "Alumnado",
-      "Seguimiento académico",
-      "Mis alumnos y alumnas",
+      "Evaluación",
+      "Calificaciones",
       "Observaciones compartidas"
     ],
-    "description": "Vincula observaciones del equipo docente a una sesión de evaluación concreta para generar su informe y compartirlo con las familias junto al boletín.",
-    "tip": "Al crear la observación compartida, asóciala a la convocatoria (1ª, 2ª o final) para poder exportarla como documento conjunto para las familias.",
+    "description": "Añadir observaciones compartidas vinculadas a una evaluación para que se publiquen a las familias junto con las calificaciones cuando se habilite la consulta.",
+    "tip": "La documentación consultada describe expresamente observaciones compartidas vinculadas a la evaluación trimestral y su visualización en iPasen al desbloquear las notas. La denominación exacta de la pantalla puede variar en la versión actual.",
     "keywords": [
       "observaciones compartidas evaluacion",
       "compartir observaciones familias",
@@ -393,7 +397,7 @@ window.SENECA_BASE_ROUTES = [
         "note": "Añade por DNI a Dirección, Jefatura de Estudios, PT, AL u Orientación si deben firmar también el acta."
       }
     ],
-    "tip": "No olvides incluir a Dirección como firmante del acta. Al firmar con DIPA el acta generada en Séneca, también queda firmado digitalmente cualquier PDF que hayas adjuntado.",
+    "tip": "La guía de evaluación documenta la creación de sesiones en Alumnado > Evaluación > Sesiones de evaluación, con selección de curso, unidad y convocatoria, y posibilidad de adjuntar el acta firmada.",
     "keywords": [
       "acta evaluacion",
       "evaluacion inicial",
@@ -410,7 +414,7 @@ window.SENECA_BASE_ROUTES = [
       "actillas-evaluacion"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "programaciones-lomloe",
@@ -425,7 +429,7 @@ window.SENECA_BASE_ROUTES = [
       "Programaciones didácticas"
     ],
     "description": "Configura aspectos generales, concreción anual, criterios de evaluación, ponderaciones/método de cálculo (aritmético o continuo) y bloqueo de la programación.",
-    "tip": "Si no puedes editar la programación, pide a Jefatura/Dirección que te asigne el perfil de elaborador/a o coordinador/a dentro de Currículo por competencias.",
+    "tip": "La guía oficial de Séneca para el profesorado confirma la elaboración de programaciones didácticas en el módulo de Currículo por competencias LOMLOE. Se mantiene la ruta de menú que figura en el catálogo, respaldada por los tutoriales del módulo.",
     "keywords": [
       "programacion",
       "programacion didactica",
@@ -442,7 +446,7 @@ window.SENECA_BASE_ROUTES = [
       "cuaderno-actividades"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "sda-lomloe",
@@ -458,7 +462,7 @@ window.SENECA_BASE_ROUTES = [
       "Mis Situaciones de Aprendizaje"
     ],
     "description": "Crea Situaciones de Aprendizaje desde cero o clona las del repositorio del centro, vinculando criterios, saberes básicos, DUA e instrumentos de evaluación.",
-    "tip": "Desde cada Situación de Aprendizaje puedes generar automáticamente las actividades evaluables de tu Cuaderno de clase.",
+    "tip": "La Hoja de ruta de Séneca documenta el acceso a «Mis Situaciones de Aprendizaje» y la creación mediante el botón «Nueva situación de aprendizaje». La denominación puede variar ligeramente entre versiones.",
     "keywords": [
       "sda",
       "situaciones de aprendizaje",
@@ -473,23 +477,23 @@ window.SENECA_BASE_ROUTES = [
       "cuaderno-actividades"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "perfil-competencial",
-    "title": "Evaluar el Perfil Competencial y Competencias Clave (final de ciclo/etapa)",
+    "title": "Registrar la descripción del nivel competencial del alumnado",
     "category": "Evaluación y Punto de Recogida",
     "profile": "Tutoría",
     "platform": "Solo Web",
     "path": [
       "Alumnado",
       "Evaluación",
-      "Currículo por competencias R.G. LOMLOE",
+      "Currículo por competencias",
       "Evaluación del alumnado",
-      "Perfil competencial"
+      "Descripción del nivel competencial"
     ],
-    "description": "Revisa y valida el nivel competencial (NAD, ADE, BUE, EXC) en los cursos de cierre de ciclo o etapa (Infantil 5 años, 2º, 4º, 6º Primaria, ESO).",
-    "tip": "Si el equipo docente ha evaluado los criterios en el Cuaderno, pulsa el icono de dos flechas arriba a la derecha para trasladar automáticamente el nivel propuesto y ahorrar horas de trabajo.",
+    "description": "Cumplimentar la descripción del nivel competencial del alumnado al finalizar los cursos y ciclos previstos.",
+    "tip": "La Consejería confirma que el procedimiento y las escalas se incorporan a Séneca. La ruta de menú aparece en el manual formativo consultado. El acceso requiere perfil autorizado para evaluar.",
     "keywords": [
       "competencias clave",
       "perfil competencial",
@@ -511,17 +515,20 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "medidas-diversidad",
-    "title": "Grabar medidas de atención a la diversidad y Programas de Refuerzo (PRA)",
+    "title": "Cumplimentar Programas de Refuerzo ANEAE (PRn) para alumnado con NEAE",
     "category": "Evaluación y Punto de Recogida",
     "profile": "Profesorado",
     "platform": "Solo Web",
     "path": [
       "Alumnado",
-      "Evaluación",
-      "Medidas de atención a la diversidad"
+      "Alumnado",
+      "Gestión de la orientación",
+      "Organización de la respuesta educativa",
+      "Programas de atención a la diversidad ANEAE",
+      "Programas de Refuerzo ANEAE Ed. Básica"
     ],
-    "description": "Registra programas de refuerzo del aprendizaje (PRA), programas de profundización, agrupamientos flexibles o adaptaciones aplicadas al alumnado.",
-    "tip": "Es necesario tener grabadas estas medidas para que aparezcan en los informes oficiales y cuenten correctamente en los indicadores homologados del centro.",
+    "description": "Acceder al listado de alumnado NEAE y crear o consultar sus Programas de Refuerzo ANEAE (PRn), vinculados a las medidas de respuesta educativa.",
+    "tip": "La ruta está documentada en un tutorial específico. Los PRn sustituyen en este contexto a las antiguas ACNS; no debe interpretarse como una ruta para grabar cualquier medida general de atención a la diversidad.",
     "keywords": [
       "refuerzo",
       "pra",
@@ -547,12 +554,13 @@ window.SENECA_BASE_ROUTES = [
     "platform": "Solo Web",
     "path": [
       "Alumnado",
+      "Alumnado",
       "Cuaderno de clase",
       "Parámetros",
       "Categorías evaluables"
     ],
     "description": "Crea tus propias categorías de evaluación (Pruebas escritas, Proyectos, Cuaderno, Exposiciones, Prácticas...) y decide cuáles son diarias.",
-    "tip": "Antes de entrar al Cuaderno por primera vez en el curso, asegúrate de haber validado tus grupos en Alumnado > Seguimiento académico > Mis alumnos y alumnas > Grupos de alumnos.",
+    "tip": "La Hoja de ruta para la gestión en centros documenta la ruta Alumnado > Alumnado > Cuaderno de clase > Parámetros y la pestaña Categorías, desde la que se crean categorías evaluables.",
     "keywords": [
       "cuaderno",
       "categorias",
@@ -566,22 +574,22 @@ window.SENECA_BASE_ROUTES = [
       "grupos-alumnos"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "cuaderno-visibilidad-familias",
-    "title": "Configurar si las familias ven comentarios y actitud del Cuaderno en iPasen",
+    "title": "Configurar la información del Cuaderno de clase que se comparte con las familias",
     "category": "Cuaderno de Clase",
     "profile": "Profesorado",
-    "platform": "Solo Web",
+    "platform": "Séneca Web · iSéneca",
     "path": [
       "Alumnado",
       "Cuaderno de clase",
       "Parámetros",
-      "Información a familias"
+      "Información a las familias"
     ],
-    "description": "Decide de forma global o por materia si los registros diarios de Actitud y Comentarios del cuaderno se muestran automáticamente a las familias en iPasen.",
-    "tip": "Puedes activar o desactivar la visibilidad de Comentarios y Actitud de forma independiente por cada grupo y asignatura.",
+    "description": "Configurar la comunicación a las familias de determinados datos del Cuaderno, como actitud y comentarios, según la convocatoria.",
+    "tip": "La guía del Cuaderno confirma que actitud y comentarios pueden mantenerse solo para el docente o compartirse con las familias a través de Pasen, y que la opción debe activarse en cada convocatoria. La ruta concreta de la pestaña puede haber cambiado.",
     "keywords": [
       "informacion a familias",
       "visibilidad ipasen",
@@ -598,7 +606,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "cuaderno-actividades",
-    "title": "Crear actividades evaluables y asociar criterios de evaluación",
+    "title": "Crear actividades evaluables y vincularlas a criterios de evaluación",
     "category": "Cuaderno de Clase",
     "profile": "Profesorado",
     "platform": "Séneca Web · iSéneca",
@@ -607,8 +615,8 @@ window.SENECA_BASE_ROUTES = [
       "Cuaderno de clase",
       "Actividades evaluables"
     ],
-    "description": "Define exámenes, entregas, tareas o rúbricas, selecciona la categoría, el sistema de calificación, los criterios LOMLOE y si se publica fecha y nota en iPasen.",
-    "tip": "Si impartes la misma materia en varios grupos (por ejemplo 2ºA, 2ºB y 2ºC), puedes clonar/copiar las actividades creadas a los demás grupos con el botón de copiar actividad.",
+    "description": "Crear actividades evaluables en el Cuaderno de clase y asociarlas a criterios para que sus calificaciones puedan alimentar el módulo de evaluación por competencias.",
+    "tip": "La guía del profesorado documenta la creación y calificación de actividades evaluables y el traslado de sus calificaciones al módulo de currículo por competencias cuando se han asociado criterios. La ruta exacta del menú puede variar entre web e iSéneca.",
     "keywords": [
       "actividad evaluable",
       "crear examen",
@@ -634,11 +642,12 @@ window.SENECA_BASE_ROUTES = [
     "platform": "Séneca Web · iSéneca",
     "path": [
       "Alumnado",
+      "Alumnado",
       "Cuaderno de clase",
-      "Cuaderno"
+      "Actividades evaluables"
     ],
     "description": "Introduce las calificaciones numéricas o por nivel de logro (rúbricas) de cada alumno/a y añade comentarios individuales por actividad.",
-    "tip": "En la app móvil iSéneca puedes calificar actividades y añadir notas de voz o comentarios rápidos directamente desde el aula.",
+    "tip": "La guía «Calificar con el Cuaderno» confirma la calificación de actividades evaluables tanto en Séneca web como en iSéneca. La consulta del resumen y el traspaso de notas al módulo de currículo por competencias se realiza en web.",
     "keywords": [
       "calificar",
       "poner notas cuaderno",
@@ -652,11 +661,11 @@ window.SENECA_BASE_ROUTES = [
       "informes-cuaderno"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "cuaderno-actitud-diaria",
-    "title": "Registrar actitud y comentarios diarios en clase",
+    "title": "Registrar actitud y comentarios del alumnado en el Cuaderno de clase",
     "category": "Cuaderno de Clase",
     "profile": "Profesorado",
     "platform": "Séneca Web · iSéneca",
@@ -664,10 +673,10 @@ window.SENECA_BASE_ROUTES = [
       "Alumnado",
       "Cuaderno de clase",
       "Cuaderno",
-      "Actitud / Comentarios"
+      "Actitud y comentarios"
     ],
-    "description": "Anota positivos, negativos, falta de material o incidencias diarias de trabajo por alumno/a y fecha.",
-    "tip": "Recuerda revisar primero en Parámetros > Información a familias si quieres que estas anotaciones diarias lleguen o no a iPasen.",
+    "description": "Anotar información sobre la actitud y el desarrollo de las clases, con posibilidad de mantenerla para uso docente o compartirla con las familias.",
+    "tip": "La guía oficial de formación del profesorado describe el apartado «Actitud y comentarios» y su posible comunicación a las familias mediante Pasen, si se activa en la convocatoria.",
     "keywords": [
       "actitud",
       "positivos",
@@ -691,12 +700,12 @@ window.SENECA_BASE_ROUTES = [
     "platform": "Solo Web",
     "path": [
       "Alumnado",
+      "Alumnado",
       "Cuaderno de clase",
-      "Resumen del cuaderno",
-      "Trasladar calificaciones"
+      "Resumen del Cuaderno"
     ],
     "description": "Consulta la nota propuesta por criterios de evaluación de cada trimestre y pásala con un clic a la pantalla oficial de Calificaciones.",
-    "tip": "Después de trasladar las notas, entra en Alumnado > Evaluación > Calificaciones para verificar redondeos y pulsar Aceptar.",
+    "tip": "La guía de evaluación del Cuaderno confirma que las calificaciones de actividades vinculadas a criterios se trasladan al módulo de Currículo por competencias, donde se aplican los pesos definidos. La operación se consulta en la versión web.",
     "keywords": [
       "trasladar notas",
       "pasar notas del cuaderno",
@@ -710,7 +719,7 @@ window.SENECA_BASE_ROUTES = [
       "informes-cuaderno"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "informes-cuaderno",
@@ -719,13 +728,13 @@ window.SENECA_BASE_ROUTES = [
     "profile": "Profesorado",
     "platform": "Solo Web",
     "path": [
+      "Utilidades",
       "Documentos",
-      "Documentos que se pueden pedir",
       "Alumnado",
-      "Evaluación / Cuaderno de clase"
+      "Seguimiento académico"
     ],
     "description": "Descarga el resumen de calificaciones del cuaderno y el mapa de qué criterios se han evaluado y cuántas veces a lo largo del curso.",
-    "tip": "Ideal antes de la evaluación final para detectar si te falta algún criterio de evaluación sin calificar.",
+    "tip": "La guía de generación de documentos para el profesorado documenta Utilidades > Documentos > Alumnado > Seguimiento académico para extraer informes de evaluación del Cuaderno de clase. El catálogo disponible depende del perfil.",
     "keywords": [
       "informe cuaderno",
       "criterios trabajados",
@@ -738,7 +747,7 @@ window.SENECA_BASE_ROUTES = [
       "cuaderno-trasladar-notas"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "faltas-asistencia",
@@ -748,12 +757,11 @@ window.SENECA_BASE_ROUTES = [
     "platform": "Séneca Web · iSéneca",
     "path": [
       "Alumnado",
-      "Seguimiento académico",
-      "Faltas de asistencia",
+      "Alumnado",
       "Faltas de asistencia"
     ],
     "description": "Registra ausencias injustificadas, justificadas o retrasos por día y sesión horaria en cada grupo.",
-    "tip": "Desde la app iSéneca pasar lista lleva apenas segundos. En Séneca Web recuerda pulsar Aceptar (check verde arriba a la derecha) para guardar.",
+    "tip": "El manual de usuario del perfil profesorado documenta expresamente Alumnado > Alumnado > Faltas de asistencia, incluida la introducción de faltas y retrasos y la consulta de comunicaciones de tutores legales.",
     "keywords": [
       "pasar lista",
       "faltas",
@@ -770,22 +778,22 @@ window.SENECA_BASE_ROUTES = [
       "grupos-alumnos"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "justificar-faltas",
-    "title": "Justificar faltas de asistencia y revisar avisos de familias (iPasen)",
+    "title": "Revisar comunicaciones de ausencia y justificar faltas del alumnado",
     "category": "Asistencia y Alumnado",
     "profile": "Tutoría",
-    "platform": "Séneca Web · iSéneca",
+    "platform": "Séneca Web · iPasen",
     "path": [
       "Alumnado",
-      "Seguimiento académico",
+      "Alumnado",
       "Faltas de asistencia",
-      "Justificación de faltas"
+      "A días completos / Comunicaciones de ausencias alumnado / Justificaciones de ausencias alumnado"
     ],
-    "description": "Cambia faltas injustificadas a justificadas y revisa las comunicaciones de ausencia enviadas por madres/padres desde iPasen.",
-    "tip": "Las familias pueden comunicar ausencias previas o justificar faltas directamente desde iPasen; el tutor/a las valida aquí.",
+    "description": "Registrar las faltas del alumnado y revisar las comunicaciones o justificaciones remitidas por las familias desde iPasen, para decidir si procede justificarlas.",
+    "tip": "La comunicación familiar no convierte automáticamente la falta en justificada: el profesorado debe revisar el motivo y validarlo. La guía consultada documenta la ruta de faltas y las comunicaciones; los nombres de opciones pueden variar según el perfil y la versión.",
     "keywords": [
       "justificar",
       "justificante",
@@ -803,18 +811,19 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "resumen-faltas",
-    "title": "Consultar resumen de faltas y control de absentismo escolar",
+    "title": "Generar el resumen de faltas de asistencia de una unidad",
     "category": "Asistencia y Alumnado",
     "profile": "Tutoría",
     "platform": "Solo Web",
     "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
       "Alumnado",
-      "Seguimiento académico",
       "Faltas de asistencia",
-      "Resumen de faltas"
+      "Resumen de Faltas de Asistencia del Alumnado de una Unidad en un Periodo"
     ],
     "description": "Obtén el recuento total de faltas justificadas, injustificadas y retrasos por alumno/a en cualquier periodo o mes.",
-    "tip": "Imprescindible para el seguimiento mensual de absentismo y para que los datos de asistencia cuadren antes de generar boletines.",
+    "tip": "El manual de rutas muestra el documento «Resumen de Faltas de Asistencia del Alumnado de una Unidad en un Periodo» dentro de Documentos > Alumnado > Faltas de Asistencia. El informe se genera seleccionando curso, unidad y periodo. Es un documento de consulta, no una pantalla de resumen dentro del menú Seguimiento académico.",
     "keywords": [
       "absentismo",
       "resumen faltas",
@@ -827,22 +836,22 @@ window.SENECA_BASE_ROUTES = [
       "justificar-faltas"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "grupos-alumnos",
-    "title": "Cargar o actualizar mis grupos de alumnos y alumnas",
+    "title": "Cargar los grupos de alumnado asociados al horario docente",
     "category": "Asistencia y Alumnado",
     "profile": "Profesorado",
     "platform": "Solo Web",
     "path": [
       "Alumnado",
-      "Seguimiento académico",
+      "Alumnado",
       "Mis alumnos y alumnas",
-      "Grupos de alumnos"
+      "Carga de grupos"
     ],
     "description": "Asocia los grupos y materias de tu horario a tu perfil para activar el Cuaderno de clase, faltas, observaciones y listas.",
-    "tip": "Si al inicio de curso o tras un cambio de horario no te sale una clase en iSéneca o en el Cuaderno, entra aquí y pulsa Validar arriba a la derecha.",
+    "tip": "La Hoja de ruta de Séneca documenta expresamente Alumnado > Alumnado > Mis alumnos y alumnas > Carga de grupos. El proceso carga los grupos, cursos y áreas vinculados al horario del docente para habilitar listas y el Cuaderno. La asignación depende del horario grabado.",
     "keywords": [
       "mis alumnos",
       "grupos",
@@ -856,21 +865,24 @@ window.SENECA_BASE_ROUTES = [
       "faltas-asistencia"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "ficha-alumnado",
-    "title": "Ver ficha del alumno/a, teléfonos, tutores legales y alertas médicas",
+    "title": "Consultar la ficha y los datos de contacto del alumno o alumna",
     "category": "Asistencia y Alumnado",
     "profile": "Profesorado",
     "platform": "Séneca Web · iSéneca",
     "path": [
       "Alumnado",
       "Alumnado",
-      "Alumnado del centro"
+      "Seguimiento académico",
+      "Mis alumnos y alumnas",
+      "Seleccionar alumno/a",
+      "Ficha del alumno/a / Datos de contacto"
     ],
-    "description": "Consulta datos identificativos, fotografía, teléfonos de padres/madres, dirección, alergias o circunstancias familiares relevantes.",
-    "tip": "Al pulsar sobre el nombre del alumno/a se despliega el menú emergente con Ficha, Tutores legales, Personas autorizadas, Horario y Seguimiento.",
+    "description": "Consultar los datos personales del alumno o alumna y la información de contacto de sus representantes legales desde el menú individual.",
+    "tip": "La guía formativa consultada enumera la ficha del alumno y los datos de contacto entre las opciones del menú que aparece al seleccionar un alumno. No se debe interpretar como acceso libre a datos médicos sensibles ni a campos no autorizados.",
     "keywords": [
       "telefono",
       "padres",
@@ -894,18 +906,17 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "personas-autorizadas",
-    "title": "Consultar o registrar personas autorizadas para recoger al alumnado",
+    "title": "Consultar las personas autorizadas para la recogida del alumnado",
     "category": "Asistencia y Alumnado",
     "profile": "Tutoría",
-    "platform": "Séneca Web · iSéneca",
+    "platform": "Solo Web",
     "path": [
       "Alumnado",
       "Alumnado",
-      "Alumnado del centro",
-      "Menú del alumno/a > Personas autorizadas"
+      "Autorizaciones de recogida del alumnado"
     ],
-    "description": "Comprueba quién está autorizado oficialmente por la familia (abuelos, tíos, etc., con DNI y teléfono) para recoger a un menor del centro.",
-    "tip": "Las familias también pueden consultar y proponer personas autorizadas desde iPasen/matrícula, y en iSéneca el profesorado puede consultarlo rápidamente en la ficha del alumno.",
+    "description": "Consultar las autorizaciones de recogida registradas para un alumno o alumna y obtener el listado de personas autorizadas.",
+    "tip": "La documentación formativa describe la ruta de autorizaciones de recogida y la posibilidad de obtener un listado de personas autorizadas desde Documentos que se pueden pedir. El registro y la consulta dependen del perfil asignado.",
     "keywords": [
       "recoger",
       "personas autorizadas",
@@ -923,18 +934,18 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "autorizaciones-firmas",
-    "title": "Crear autorizaciones digitales para familias (excursiones, salidas, uso de imágenes)",
+    "title": "Crear autorizaciones digitales y consultar las firmas de las familias",
     "category": "Asistencia y Alumnado",
     "profile": "Profesorado",
-    "platform": "Solo Web",
+    "platform": "Séneca Web · iPasen",
     "path": [
       "Alumnado",
       "Alumnado",
-      "Gestión autorizaciones/firmas",
-      "Añadir (Crear autorización)"
+      "Gestión de autorizaciones/firmas",
+      "Añadir"
     ],
-    "description": "Envía autorizaciones a iPasen para salidas escolares, excursiones o derechos de imagen/voz y controla en tiempo real quién ha firmado e incluso quién ha pagado.",
-    "tip": "Una vez creada, entra en el apartado «Firmas» de esa autorización para ver el listado actualizado de familias firmantes, pendientes y control de pagos.",
+    "description": "Crear una autorización para una actividad u otra necesidad del centro, seleccionar el alumnado destinatario y comprobar qué tutores legales han firmado.",
+    "tip": "La ruta y el proceso de alta, selección de destinatarios y consulta de firmas están descritos en tutoriales de Séneca. En materiales recientes el menú puede aparecer bajo «Familias y tutores».",
     "keywords": [
       "autorizacion",
       "autorizaciones",
@@ -956,18 +967,20 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "observaciones-compartidas",
-    "title": "Añadir o consultar observaciones compartidas entre el profesorado",
+    "title": "Consultar y compartir observaciones del alumnado con el equipo docente o las familias",
     "category": "Asistencia y Alumnado",
     "profile": "Profesorado",
     "platform": "Séneca Web · iSéneca",
     "path": [
       "Alumnado",
+      "Alumnado",
       "Seguimiento académico",
-      "Mis alumnos y alumnas",
+      "Mis alumnos/as",
+      "Datos del alumno/a",
       "Observaciones compartidas"
     ],
-    "description": "Registra anotaciones internas visibles para todo el equipo docente que imparte clase al alumno/a.",
-    "tip": "También puedes añadirlas y leerlas desde la app iSéneca entrando en Alumnado > Grupo > Alumno/a > Observaciones.",
+    "description": "Desde los datos del alumno o alumna, acceder a las observaciones compartidas con el equipo educativo y/o las familias.",
+    "tip": "La guía de Séneca para el profesorado sitúa «observaciones compartidas» dentro de los datos del alumno accesibles desde Mis alumnos/as. La disponibilidad de compartir con equipo y familias depende de las opciones y permisos configurados.",
     "keywords": [
       "observaciones",
       "notas internas",
@@ -1014,18 +1027,17 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "conductas-contrarias",
-    "title": "Poner un parte leve (Conducta contraria a la convivencia)",
+    "title": "Registrar conductas contrarias o gravemente perjudiciales para la convivencia",
     "category": "Convivencia y Orientación",
     "profile": "Profesorado",
-    "platform": "Séneca Web · iSéneca",
+    "platform": "Solo Web",
     "path": [
       "Alumnado",
       "Alumnado",
-      "Gestión de la convivencia",
-      "Conductas contrarias"
+      "Part. Centros seguimiento de la convivencia"
     ],
-    "description": "Registra incidencias contrarias a las normas de convivencia, describe objetivamente los hechos, señala la medida correctora y comunica a la familia.",
-    "tip": "Selecciona curso y unidad, pulsa Nuevo arriba a la derecha y redacta hechos concretos y objetivos. Desde iSéneca también se pueden grabar partes rápidos.",
+    "description": "Registrar incidencias de convivencia, tanto conductas contrarias como gravemente perjudiciales, e indicar las correcciones o medidas disciplinarias adoptadas.",
+    "tip": "La documentación oficial confirma el registro de ambos tipos de conductas y, cuando proceda, la asistencia al Aula de Convivencia. La guía consultada no detalla cada pantalla interna ni los permisos concretos de cada perfil.",
     "keywords": [
       "parte",
       "parte leve",
@@ -1046,7 +1058,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "conductas-graves",
-    "title": "Registrar conducta gravemente perjudicial (parte grave / suspensión)",
+    "title": "Registrar conductas gravemente perjudiciales para la convivencia",
     "category": "Convivencia y Orientación",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
@@ -1056,8 +1068,8 @@ window.SENECA_BASE_ROUTES = [
       "Gestión de la convivencia",
       "Conductas gravemente perjudiciales"
     ],
-    "description": "Tramita conductas graves, trámite de audiencia a las familias, medidas disciplinarias y resoluciones de suspensión de asistencia.",
-    "tip": "Aunque cualquier docente informa de los hechos, la imposición de medidas graves como la expulsión o suspensión corresponde a Dirección.",
+    "description": "Registrar una conducta gravemente perjudicial y las medidas disciplinarias adoptadas conforme al procedimiento de convivencia del centro.",
+    "tip": "La normativa y la guía de recogida de incidencias confirman la obligación de registrar en Séneca las conductas gravemente perjudiciales y sus medidas disciplinarias. El nombre exacto de la pantalla puede depender del perfil y de la actualización del módulo.",
     "keywords": [
       "parte grave",
       "expulsion",
@@ -1076,7 +1088,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "aula-convivencia",
-    "title": "Gestionar derivaciones al Aula de Convivencia",
+    "title": "Registrar la asistencia del alumnado al Aula de Convivencia",
     "category": "Convivencia y Orientación",
     "profile": "Profesorado",
     "platform": "Solo Web",
@@ -1084,10 +1096,11 @@ window.SENECA_BASE_ROUTES = [
       "Alumnado",
       "Alumnado",
       "Gestión de la convivencia",
-      "Aula de convivencia"
+      "Registro de incidencias",
+      "Asistencia al Aula de Convivencia"
     ],
-    "description": "Registra la derivación de alumnado al Aula de Convivencia, las tareas asignadas y el seguimiento realizado por el profesorado de guardia/convivencia.",
-    "tip": "Requiere que el centro tenga el Aula de Convivencia contemplada y activada en su Plan de Convivencia.",
+    "description": "Reflejar en el registro de incidencias, cuando proceda, la asistencia del alumno o alumna al Aula de Convivencia.",
+    "tip": "La guía oficial de recogida de incidencias indica que el registro en Séneca debe reflejar, en su caso, la asistencia al Aula de Convivencia. La fuente acredita el registro de asistencia, no un flujo completo de gestión de derivaciones.",
     "keywords": [
       "aula de convivencia",
       "expulsion de clase",
@@ -1103,18 +1116,17 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "protocolo-acoso",
-    "title": "Abrir y seguir Protocolo de supuesto acoso escolar, ciberacoso o agresión",
+    "title": "Registrar y realizar el seguimiento del protocolo de supuesto acoso escolar",
     "category": "Convivencia y Orientación",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
       "Alumnado",
-      "Alumnado",
-      "Gestión de la convivencia",
-      "Protocolos de actuación (Supuesto acoso escolar / Violencia / Agresión)"
+      "Part. Centros seguimiento de la convivencia",
+      "Protocolo de supuesto acoso escolar"
     ],
-    "description": "Registra la apertura oficial de protocolos (acoso, ciberacoso, maltrato infantil, violencia de género, identidad de género o agresión al profesorado), actas de comisión y medidas.",
-    "tip": "Todo protocolo activado queda vinculado al seguimiento de Inspección Educativa y el Gabinete Provincial de Convivencia.",
+    "description": "Acceder al módulo habilitado para registrar la apertura, las actuaciones, las medidas y el seguimiento de un protocolo de supuesto acoso escolar o ciberacoso.",
+    "tip": "La documentación del módulo identifica esta ruta y los perfiles con acceso (Dirección, Centro concertado y Centro público no dependiente de la CEC). La Orden andaluza vigente exige registrar en Séneca las reuniones, la información recogida y las actuaciones acordadas. No sustituye el protocolo normativo ni las actuaciones urgentes.",
     "keywords": [
       "acoso",
       "acoso escolar",
@@ -1134,18 +1146,19 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "compromisos-convivencia",
-    "title": "Crear compromisos educativos o de convivencia con familias",
+    "title": "Registrar compromisos educativos o de convivencia y enviarlos a las familias",
     "category": "Convivencia y Orientación",
     "profile": "Tutoría",
     "platform": "Solo Web",
     "path": [
       "Alumnado",
-      "Alumnado",
-      "Gestión de la convivencia",
-      "Compromisos de convivencia"
+      "Atención a la Diversidad",
+      "Compromisos Educativos / Convivencia",
+      "Relación de Compromisos",
+      "Nuevo Registro"
     ],
-    "description": "Da de alta compromisos educativos o de convivencia acordados con la familia y realiza el seguimiento de su grado de cumplimiento.",
-    "tip": "Puedes imprimir el documento oficial del compromiso desde Documentos que se pueden pedir para recoger las firmas de familia y tutoría.",
+    "description": "Registrar el compromiso, seleccionar al alumno o alumna, el tipo de compromiso, fecha de inicio y medidas acordadas; posteriormente puede remitirse a las familias para firma electrónica mediante iPasen.",
+    "tip": "La guía de procedimiento publicada en noviembre de 2026 detalla la ruta de alta, el envío a iPasen y el seguimiento trimestral. La denominación del menú puede variar entre perfiles y versiones.",
     "keywords": [
       "compromiso",
       "compromiso educativo",
@@ -1161,18 +1174,20 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "citas-tutoria",
-    "title": "Programar cita o visita de tutoría con una familia",
+    "title": "Programar una visita o cita de tutoría con una familia",
     "category": "Convivencia y Orientación",
     "profile": "Tutoría",
-    "platform": "Séneca Web · iSéneca",
+    "platform": "Séneca Web · iPasen",
     "path": [
       "Alumnado",
       "Seguimiento académico",
-      "Tutoría",
-      "Visitas programadas"
+      "Mis alumnos y alumnas",
+      "Seleccionar alumno/a",
+      "Visitas programadas",
+      "Nueva visita"
     ],
-    "description": "Concierta reuniones presenciales o telefónicas con los tutores legales indicando fecha, hora y motivo; la cita aparece automáticamente en iPasen.",
-    "tip": "Desde aquí también puedes aceptar o responder las peticiones de tutoría solicitadas por las familias en iPasen y marcar la asistencia.",
+    "description": "Crear una visita programada con los tutores legales de un alumno o alumna; la cita se incorpora a la agenda y genera una comunicación a la familia.",
+    "tip": "La guía consultada confirma el uso de Visitas programadas, la notificación automática a las familias y su reflejo en la agenda. Se indica expresamente que esta operación se realiza desde el navegador web y no desde iSéneca.",
     "keywords": [
       "cita",
       "tutoria",
@@ -1190,7 +1205,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "censo-neae",
-    "title": "Consultar el Censo de alumnado NEAE e informes psicopedagógicos",
+    "title": "Consultar y actualizar el Censo de alumnado con NEAE",
     "category": "Convivencia y Orientación",
     "profile": "Orientación / PT-AL",
     "platform": "Solo Web",
@@ -1200,8 +1215,8 @@ window.SENECA_BASE_ROUTES = [
       "Gestión de la orientación",
       "Censo de alumnado NEAE"
     ],
-    "description": "Accede al censo oficial de Necesidades Específicas de Apoyo Educativo, dictámenes de escolarización, evaluaciones psicopedagógicas y atención recibida.",
-    "tip": "El profesorado tutor puede consultar la ficha resumida del alumnado NEAE de su unidad para conocer las medidas recomendadas.",
+    "description": "Registrar o actualizar la información del alumnado con necesidades específicas de apoyo educativo en el censo de Séneca.",
+    "tip": "La Consejería identifica el censo de alumnado NEAE en Séneca y ofrece instrucciones específicas para su registro y actualización. El acceso y la edición corresponden a los perfiles autorizados en Gestión de la Orientación.",
     "keywords": [
       "neae",
       "nee",
@@ -1230,12 +1245,12 @@ window.SENECA_BASE_ROUTES = [
     "path": [
       "Alumnado",
       "Alumnado",
-      "Gestión de la orientación",
+      "Gestión de la Orientación",
       "Medidas Específicas (alumnado NEAE)",
       "ACS"
     ],
     "description": "Cumplimenta la propuesta curricular por asignatura, profesionales implicados, criterios de promoción y seguimiento trimestral de las ACS.",
-    "tip": "Disponible desde el perfil Profesorado Especialista EE (PT-AL). Recuerda cerrar el candado al finalizar el seguimiento y adjuntar el PDF firmado si el centro lo custodia escaneado.",
+    "tip": "El tutorial de la Consejería para la cumplimentación de Adaptaciones Curriculares Significativas confirma la gestión de ACS dentro del módulo Gestión de la Orientación, incluyendo cumplimentación, bloqueo, adjuntar documento firmado y valoración continua/final. La disponibilidad depende del perfil autorizado.",
     "keywords": [
       "acs",
       "adaptacion curricular significativa",
@@ -1252,11 +1267,11 @@ window.SENECA_BASE_ROUTES = [
       "subir-manual-punto-recogida"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "acns-pe",
-    "title": "Cumplimentar y valorar ACNS y Programas Específicos (PE)",
+    "title": "Cumplimentar Adaptaciones Curriculares No Significativas y Programas Específicos",
     "category": "Convivencia y Orientación",
     "profile": "Orientación / PT-AL",
     "platform": "Solo Web",
@@ -1267,8 +1282,8 @@ window.SENECA_BASE_ROUTES = [
       "Medidas Específicas (alumnado NEAE)",
       "ACNS / Programas Específicos"
     ],
-    "description": "Elabora Adaptaciones Curriculares No Significativas (ACNS), Adaptaciones de Altas Capacidades (ACAI) y Programas Específicos (PE), y registra su valoración trimestral.",
-    "tip": "No olvides validar cada apartado obligatorio (marcados con asterisco rojo) y generar el informe de seguimiento al finalizar cada trimestre.",
+    "description": "Cumplimentar la documentación de Adaptaciones Curriculares No Significativas y Programas Específicos para el alumnado que lo requiera.",
+    "tip": "La página de Gestión Séneca del EOE publica tutoriales específicos para la cumplimentación de ACNS y Programas Específicos en el Módulo de Gestión de la Orientación. La denominación de las medidas puede variar con las actualizaciones normativas; revisar el tipo de programa vigente antes de usar esta ruta.",
     "keywords": [
       "acns",
       "no significativa",
@@ -1289,7 +1304,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "deteccion-aaccii",
-    "title": "Cumplimentar cuestionario de detección de Altas Capacidades (AACCII)",
+    "title": "Cumplimentar el cuestionario de detección de altas capacidades intelectuales",
     "category": "Convivencia y Orientación",
     "profile": "Tutoría",
     "platform": "Solo Web",
@@ -1297,11 +1312,11 @@ window.SENECA_BASE_ROUTES = [
       "Alumnado",
       "Alumnado",
       "Gestión de la orientación",
-      "Protocolo detección alumnado con AACCII",
-      "Cuestionario de detección"
+      "Protocolo Detección Alumnado con AACCII",
+      "Cuestionario de detección AACCII"
     ],
-    "description": "Rellena el cuestionario oficial de detección temprana de alumnado con altas capacidades en los cursos establecidos por protocolo.",
-    "tip": "Selecciona curso (Infantil 5 años, 1º Primaria, 6º Primaria o 1º ESO) y unidad, cumplimenta alumno por alumno y valida arriba a la derecha.",
+    "description": "Acceder al cuestionario de detección de altas capacidades intelectuales dirigido al tutor o tutora docente.",
+    "tip": "El material formativo del centro distingue el cuestionario para familias del cuestionario para tutores/as y proporciona esta ruta para el perfil docente. No confundir ambos cuestionarios.",
     "keywords": [
       "altas capacidades",
       "aaccii",
@@ -1319,13 +1334,15 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "consejo-orientador",
-    "title": "Cumplimentar Consejo Orientador (ESO) y enviarlo al Punto de Recogida",
+    "title": "Cumplimentar el informe de Consejo Orientador",
     "category": "Convivencia y Orientación",
     "profile": "Tutoría",
     "platform": "Solo Web",
     "path": [
       "Alumnado",
       "Informes",
+      "Informes oficiales de evaluación",
+      "Vigentes",
       "Consejo Orientador",
       "Cumplimentar informe"
     ],
@@ -1362,8 +1379,8 @@ window.SENECA_BASE_ROUTES = [
         "note": "Firma desde Utilidades > Bandeja de firmas; cuando firme Dirección, aparecerá automáticamente en el Repositorio Documental y en el Punto de Recogida."
       }
     ],
-    "description": "Elabora, firma electrónicamente y entrega a las familias el Consejo Orientador de ESO con propuesta de itinerario académico.",
-    "tip": "Al seguir la firma digital integrada sin descargar y resubir el PDF, el documento viaja solo al Repositorio Documental y al Punto de Recogida.",
+    "description": "Seleccionar el tipo de informe, curso y unidad, y cumplimentar el Consejo Orientador del alumnado para el que proceda.",
+    "tip": "La documentación consultada describe la ruta de informes oficiales vigentes y el proceso de cumplimentación del Consejo Orientador. Es una funcionalidad propia de las enseñanzas que requieren este informe; no es una ruta ordinaria de Educación Primaria.",
     "keywords": [
       "consejo orientador",
       "eso",
@@ -1383,7 +1400,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "expediente-complementario",
-    "title": "Rellenar datos complementarios del expediente e informes de final de ciclo/etapa",
+    "title": "Revisar y cumplimentar los datos complementarios del expediente del alumnado",
     "category": "Convivencia y Orientación",
     "profile": "Tutoría",
     "platform": "Solo Web",
@@ -1393,8 +1410,8 @@ window.SENECA_BASE_ROUTES = [
       "Datos complementarios del expediente",
       "Cumplimentar informe"
     ],
-    "description": "Añade observaciones para el Expediente e Historial Académico, datos psicopedagógicos relevantes o cumplimenta informes de final de ciclo/etapa (Infantil 5 años, Primaria).",
-    "tip": "En «Apartado» selecciona «Cualquiera» para ver todas las columnas editables del alumno/a y recuerda validar arriba a la derecha en Aceptar.",
+    "description": "Seleccionar el expediente de Educación Infantil o Primaria, elegir el alumnado y cumplimentar o revisar los apartados complementarios del expediente.",
+    "tip": "Las guías de centro describen la selección del expediente de Infantil/Primaria, la opción Cumplimentar informe y la revisión de apartados como domicilio, observaciones de escolaridad y datos relevantes. Los datos médicos o psicopedagógicos deben tratarse con la debida confidencialidad y coordinación profesional.",
     "keywords": [
       "expediente",
       "historial",
@@ -1413,7 +1430,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "informe-traslado",
-    "title": "Cumplimentar Informe Personal por Traslado de centro",
+    "title": "Cumplimentar el Informe Personal por Traslado de centro",
     "category": "Convivencia y Orientación",
     "profile": "Tutoría",
     "platform": "Solo Web",
@@ -1423,8 +1440,8 @@ window.SENECA_BASE_ROUTES = [
       "Informe personal",
       "Cumplimentar informe"
     ],
-    "description": "Elabora el informe oficial cuando un alumno/a cambia de centro educativo durante el curso escolar.",
-    "tip": "Selecciona Curso, Unidad, «Informe personal por traslado» y pulsa Refrescar para que aparezca el listado del alumnado.",
+    "description": "Seleccionar curso, unidad e Informe Personal por Traslado, refrescar el listado, elegir al alumno o alumna y cumplimentar los apartados correspondientes.",
+    "tip": "La ruta y los pasos están descritos en procedimientos de final de curso y guías de centro. Este informe se utiliza cuando se produce un traslado durante el curso; no debe confundirse con el informe final de etapa.",
     "keywords": [
       "traslado",
       "cambio de centro",
@@ -1441,18 +1458,18 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "becas-neae",
-    "title": "Tramitar y certificar solicitudes de Becas NEAE",
+    "title": "Grabar y tramitar solicitudes de ayudas NEAE",
     "category": "Convivencia y Orientación",
     "profile": "Orientación / PT-AL",
     "platform": "Solo Web",
     "path": [
       "Alumnado",
-      "Alumnado",
-      "Gestión de la orientación",
-      "Solicitudes de ayudas NEAE"
+      "Ayudas al Estudio",
+      "Convocatoria de Becas y Ayudas ME",
+      "Ayudas NEAE"
     ],
-    "description": "Cumplimenta los certificados del Equipo de Orientación y del centro para las ayudas de alumnado con necesidad específica de apoyo educativo.",
-    "tip": "No hace falta enviar anexos en papel a Delegación una vez firmados digitalmente en Séneca. Si te equivocas tras firmar un certificado, recházalo en Utilidades > Bandeja de firmas > Documentos firmados antes de emitir uno nuevo.",
+    "description": "Dar de alta una solicitud de ayuda NEAE, comprobar los datos y documentación y continuar la tramitación con los certificados del equipo de orientación y del centro.",
+    "tip": "El manual de centros documenta la creación de la solicitud desde esta ruta y el flujo posterior: pasa al orientador o EOE para el certificado de orientación y vuelve al centro para el certificado correspondiente. Los permisos y la convocatoria anual condicionan la tramitación.",
     "keywords": [
       "becas",
       "becas neae",
@@ -1469,7 +1486,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "enviar-mensaje",
-    "title": "Enviar mensaje a familias (iPasen) o a compañeros/as",
+    "title": "Enviar mensajes internos a familias, alumnado o profesionales del centro",
     "category": "Comunicaciones y PASEN",
     "profile": "Profesorado",
     "platform": "Séneca Web · iSéneca",
@@ -1479,8 +1496,8 @@ window.SENECA_BASE_ROUTES = [
       "Mensajes de salida",
       "Nuevo mensaje"
     ],
-    "description": "Envía comunicaciones privadas a tutores legales, alumnado o claustro, con opción de adjuntar archivos y solicitar confirmación de lectura.",
-    "tip": "Activa «Con notificación de lectura» cuando necesites comprobar desde Lista de destinatarios quién ha leído el mensaje.",
+    "description": "Redactar y enviar mensajes internos a una persona o a un colectivo del ámbito autorizado, seleccionando destinatarios individuales o una lista de contactos.",
+    "tip": "La guía de Séneca para el profesorado documenta la mensajería individual y el envío a colectivos mediante listas de contactos. El alcance de destinatarios depende del perfil y de las relaciones habilitadas.",
     "keywords": [
       "mensaje",
       "enviar mensaje",
@@ -1502,7 +1519,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "mensajes-entrada",
-    "title": "Leer mensajes recibidos de familias o del equipo directivo",
+    "title": "Consultar los mensajes recibidos en la mensajería interna de Séneca",
     "category": "Comunicaciones y PASEN",
     "profile": "Profesorado",
     "platform": "Séneca Web · iSéneca",
@@ -1511,8 +1528,8 @@ window.SENECA_BASE_ROUTES = [
       "Comunicaciones",
       "Mensajes de entrada"
     ],
-    "description": "Consulta y responde todas las comunicaciones recibidas en tu buzón interno de Séneca y PASEN.",
-    "tip": "Si ves el icono del sobre parpadeando en la barra superior de Séneca, al pulsarlo accedes directamente a tus mensajes sin leer.",
+    "description": "Consultar los mensajes recibidos de otros usuarios de Séneca y gestionar la bandeja de entrada.",
+    "tip": "La documentación del módulo de mensajería identifica expresamente «Mensajes de entrada» como una opción de Comunicaciones. La disponibilidad de mensajes depende del perfil y de los destinatarios.",
     "keywords": [
       "bandeja de entrada",
       "mensajes recibidos",
@@ -1529,7 +1546,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "lista-contactos",
-    "title": "Crear listas de contactos (todas las familias de mi grupo o clase)",
+    "title": "Crear listas personalizadas de contactos para enviar mensajes colectivos",
     "category": "Comunicaciones y PASEN",
     "profile": "Profesorado",
     "platform": "Solo Web",
@@ -1538,8 +1555,8 @@ window.SENECA_BASE_ROUTES = [
       "Comunicaciones",
       "Lista de contactos"
     ],
-    "description": "Configura grupos de destinatarios frecuentes para escribir a todas las familias de tu tutoría o asignaturas sin seleccionarlas una a una.",
-    "tip": "Pulsa Nuevo, elige ámbito «Profesorado, padres/madres y alumnado del centro» y añade «Padres/madres de mis alumnos/as».",
+    "description": "Crear listas de destinatarios para facilitar el envío de mensajes a colectivos habituales del centro.",
+    "tip": "La documentación describe la creación de listas personalizadas y advierte que los destinatarios disponibles dependen del perfil con el que se accede. No todas las listas son visibles para todos los usuarios.",
     "keywords": [
       "contactos",
       "lista de contactos",
@@ -1556,17 +1573,17 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "avisos-pasen",
-    "title": "Publicar avisos o circulares en el tablón de PASEN / iPasen",
+    "title": "Gestionar avisos PASEN para informar a las familias",
     "category": "Comunicaciones y PASEN",
     "profile": "Dirección / Secretaría",
-    "platform": "Solo Web",
+    "platform": "Séneca Web · iPasen",
     "path": [
       "Utilidades",
       "Comunicaciones",
       "Avisos PASEN"
     ],
-    "description": "Publica anuncios en el tablón general de iPasen dirigidos a todo el centro o a enseñanzas/cursos específicos.",
-    "tip": "También puedes configurar el mensaje e imagen de bienvenida de la portada de PASEN desde el menú Centro > Identificación del centro.",
+    "description": "Acceder a los avisos PASEN para gestionar comunicaciones informativas destinadas a las familias.",
+    "tip": "El manual de comunicaciones identifica Utilidades > Comunicaciones > Avisos Pasen. La publicación de avisos y la gestión de suscripciones pueden estar sujetas a permisos y configuración del centro.",
     "keywords": [
       "tablon",
       "anuncio",
@@ -1584,16 +1601,18 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "credenciales-pasen",
-    "title": "Gestionar usuarios y enviar credenciales PASEN / iPasen por SMS",
+    "title": "Generar credenciales de acceso iPasen para el alumnado",
     "category": "Comunicaciones y PASEN",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
-      "Utilidades",
-      "Gestión de usuarios PASEN"
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Alumnado",
+      "Gestión de credenciales del alumnado"
     ],
     "description": "Activa cuentas de tutores legales o alumnado, consulta bloqueos y reenvía usuario y contraseña de acceso por SMS.",
-    "tip": "Recuerda a las familias que pueden autogenerar o recuperar sus claves al instante pulsando «No tengo acceso» en iPasen (siempre que su móvil esté grabado en Séneca).",
+    "tip": "El manual de rutas documenta la generación de usuario y contraseña del alumnado desde Documentos que se pueden pedir > Alumnado > Gestión de credenciales del alumnado, seleccionando plan educativo y unidad. Esta ruta acredita credenciales del alumnado; no se extiende a la gestión de cuentas de tutores legales.",
     "keywords": [
       "credenciales",
       "usuario pasen",
@@ -1608,21 +1627,21 @@ window.SENECA_BASE_ROUTES = [
       "ficha-alumnado"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "clave-iande",
-    "title": "Consultar o facilitar la clave iANDe del alumnado (Punto de Recogida / Cheques-libro)",
+    "title": "Registrar presencialmente una clave iANDe para alumnado mayor de 18 años",
     "category": "Comunicaciones y PASEN",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
-      "Utilidades",
       "Comunicaciones",
-      "Avisos / Clave iANDe (o en iPasen > Mensajes fijados)"
+      "Gestión de iANDe",
+      "Registro iANDe Presencial"
     ],
     "description": "La clave iANDe permite a las familias acceder sin usuario PASEN al Punto de Recogida Electrónico, cheques-libro y Secretaría Virtual.",
-    "tip": "Las familias siempre la tienen fijada en un mensaje anclado en la bandeja de entrada de iPasen y también pueden obtenerla desde Secretaría Virtual.",
+    "tip": "El manual documenta esta ruta desde el perfil de Dirección para registrar presencialmente una clave iANDe de una persona mayor de 18 años, con identificación y teléfono móvil. No equivale a una consulta universal de claves iANDe de menores.",
     "keywords": [
       "iande",
       "clave iande",
@@ -1636,7 +1655,7 @@ window.SENECA_BASE_ROUTES = [
       "credenciales-pasen"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "permisos-licencias",
@@ -1647,10 +1666,11 @@ window.SENECA_BASE_ROUTES = [
     "path": [
       "Personal",
       "Ausencias",
-      "Solicitud de Permisos y Licencias (Anexo I)"
+      "Solicitud de Permisos y Licencias (Anexo I)",
+      "Nueva solicitud"
     ],
     "description": "Tramita online permisos retribuidos y no retribuidos (asuntos particulares, médico, fallecimiento/enfermedad familiar, exámenes, nacimiento...), adjunta justificantes y firma.",
-    "tip": "Puedes guardar un borrador y revisarlo antes de firmar. Una vez firmado con DIPA o certificado crea registro de entrada automático y pasa a Dirección para resolver o tramitar a Delegación.",
+    "tip": "La documentación de la Junta y los manuales de gestión de jornada confirman Personal > Ausencias > Solicitud de Permisos y Licencias (Anexo I), donde se crea, adjunta documentación y firma la solicitud.",
     "keywords": [
       "permiso",
       "licencia",
@@ -1671,7 +1691,7 @@ window.SENECA_BASE_ROUTES = [
       "portal-docente"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "resolver-permisos-direccion",
@@ -1682,10 +1702,11 @@ window.SENECA_BASE_ROUTES = [
     "path": [
       "Personal",
       "Ausencias",
-      "Solicitud de Permisos y Licencias (Anexo I)"
+      "Solicitud de Permisos y Licencias (Anexo I)",
+      "Relación de Solicitudes de Licencias"
     ],
     "description": "Resuelve los permisos competencia de Dirección (generando resolución y ausencia automática) o tramita hacia Delegación/Servicios Centrales.",
-    "tip": "Al autorizar un permiso, marca la casilla «Generar la ausencia» para que se grabe automáticamente en el módulo de Ausencias del personal sin introducirlo dos veces.",
+    "tip": "El manual documenta que la solicitud firmada por el docente llega a Dirección, que puede consultar el detalle y seleccionar Aceptar, Rechazar o Tramitar. La ruta y las opciones están descritas expresamente; la competencia para resolver depende del tipo de permiso.",
     "keywords": [
       "autorizar permiso",
       "tramitar anexo 1",
@@ -1699,20 +1720,21 @@ window.SENECA_BASE_ROUTES = [
       "control-presencia"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "control-presencia",
-    "title": "Control de presencia: consultar fichajes y cambiar mi PIN",
+    "title": "Consultar el registro de fichajes y comunicar incidencias de control de presencia",
     "category": "Personal y Formación",
     "profile": "Profesorado",
-    "platform": "Solo Web",
+    "platform": "Séneca Web · iSéneca",
     "path": [
       "Personal",
-      "Control de presencia"
+      "Control de presencia",
+      "Registro de fichajes"
     ],
-    "description": "Consulta tu registro de entradas/salidas en el centro y cambia el código PIN personal utilizado en el terminal o lector de fichaje.",
-    "tip": "Si olvidas tu PIN de fichaje en el centro, puedes establecer uno nuevo aquí al instante con tu perfil de Profesorado.",
+    "description": "Consultar los registros de entrada y salida del personal y, cuando proceda, comunicar una incidencia de fichaje para su validación por el equipo directivo.",
+    "tip": "La Hoja de Ruta de Séneca documenta Personal > Control de presencia > Registro de fichajes > Nueva incidencia. La validación posterior corresponde al equipo directivo. Los métodos de fichaje habilitados dependen de la configuración del centro.",
     "keywords": [
       "fichar",
       "fichaje",
@@ -1731,17 +1753,17 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "horario-personal",
-    "title": "Consultar mi horario docente, guardias o el horario de un grupo",
+    "title": "Consultar o completar el horario regular del docente",
     "category": "Personal y Formación",
     "profile": "Profesorado",
-    "platform": "Séneca Web · iSéneca",
+    "platform": "Solo Web",
     "path": [
       "Personal",
-      "Personal del centro",
-      "Horarios"
+      "Horario",
+      "Regular"
     ],
-    "description": "Visualiza tu horario lectivo y no lectivo semanal, aulas y guardias asignadas.",
-    "tip": "Para consultar el horario de cualquier grupo o aula del centro, accede también a Centro > Organización del centro > Horarios.",
+    "description": "Acceder al horario regular individual del profesorado y consultar o completar sus tramos horarios.",
+    "tip": "El tutorial de la Junta documenta Personal > Horario > Regular y la opción Horario gráfico. No se amplía esta ruta a guardias ni al horario de grupos, porque esa parte no queda acreditada por la fuente consultada.",
     "keywords": [
       "horario",
       "mi horario",
@@ -1759,17 +1781,17 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "formacion-cep",
-    "title": "Inscribirme en cursos del CEP, hacer encuestas y bajar certificados",
+    "title": "Buscar actividades formativas del CEP y consultar solicitudes",
     "category": "Personal y Formación",
     "profile": "Profesorado",
     "platform": "Solo Web",
     "path": [
       "Personal",
-      "Actividad formativa",
-      "Actividades formativas / Mis actividades"
+      "Actividad Formativa",
+      "Actividades formativas"
     ],
     "description": "Busca oferta formativa de los Centros del Profesorado (CEP), tramita solicitudes, rellena las encuestas obligatorias y descarga certificados de horas.",
-    "tip": "Para que un curso finalizado emita certificado y sume para sexenios/CDD, recuerda rellenar la encuesta de valoración en plazo dentro de Mis actividades.",
+    "tip": "El manual documenta Personal > Actividad formativa > Actividades formativas para buscar acciones formativas y tramitar solicitudes; también describe Personal > Actividad formativa > Mis solicitudes para consultar el estado de cada solicitud. Se limita la ruta principal a la búsqueda/inscripción.",
     "keywords": [
       "cep",
       "cursos",
@@ -1785,21 +1807,22 @@ window.SENECA_BASE_ROUTES = [
       "portal-docente"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "consultar-cdd",
-    "title": "Consultar mi nivel acreditado de Competencia Digital Docente (CDD)",
+    "title": "Consultar el nivel acreditado de Competencia Digital Docente",
     "category": "Personal y Formación",
     "profile": "Profesorado",
     "platform": "Solo Web",
     "path": [
       "Personal",
-      "Actividad formativa",
-      "Formación CDD"
+      "Actividad Formativa",
+      "Formación CDD",
+      "Historial de acreditaciones"
     ],
     "description": "Comprueba tu nivel global acreditado (A1, A2, B1, B2, C1, C2) y el desglose alcanzado en cada una de las 6 áreas del marco de Competencia Digital Docente.",
-    "tip": "Tu nivel global corresponde al nivel mínimo alcanzado en el conjunto de las seis áreas; aquí puedes ver exactamente qué áreas te faltan para subir de nivel.",
+    "tip": "El manual de rutas documenta Personal > Actividad formativa > Formación CDD > Historial de acreditaciones para consultar el nivel acreditado de Competencia Digital Docente. La pantalla también distingue el nivel informativo del nivel oficialmente acreditado.",
     "keywords": [
       "cdd",
       "competencia digital docente",
@@ -1813,21 +1836,22 @@ window.SENECA_BASE_ROUTES = [
       "planes-programas"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "datos-personales",
-    "title": "Actualizar mis datos personales, teléfono o correo de contacto",
+    "title": "Consultar y modificar teléfono y correo en los datos personales",
     "category": "Personal y Formación",
     "profile": "Profesorado",
     "platform": "Solo Web",
     "path": [
-      "Personal",
-      "Personal del centro",
-      "Mis datos personales"
+      "Utilidades",
+      "Configuración del usuario",
+      "Mis datos",
+      "Datos"
     ],
     "description": "Actualiza tu teléfono móvil, correo electrónico y datos de contacto en Séneca.",
-    "tip": "Mantener el teléfono actualizado te asegura recibir los SMS de recuperación de contraseña y avisos urgentes.",
+    "tip": "El manual documenta Utilidades > Configuración del usuario > Mis datos > Datos. En esa pantalla se pueden consultar los datos y modificar correo electrónico y teléfonos tras introducir la contraseña actual; otros datos deben tramitarse desde el Portal Docente.",
     "keywords": [
       "datos personales",
       "cambiar correo",
@@ -1840,7 +1864,7 @@ window.SENECA_BASE_ROUTES = [
       "tarjeta-dipa"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "perfil-defecto",
@@ -1934,16 +1958,16 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "bandeja-firmas",
-    "title": "Firmar documentos oficiales o rechazar un documento ya firmado",
+    "title": "Consultar, firmar o rechazar documentos en la Bandeja de Firmas",
     "category": "Documentos y Firmas",
     "profile": "Profesorado",
-    "platform": "Séneca Web · iSéneca",
+    "platform": "Solo Web",
     "path": [
       "Utilidades",
       "Bandeja de firmas"
     ],
-    "description": "Firma digitalmente actas de evaluación, permisos, consejos orientadores o certificados con tu tarjeta DIPA o certificado digital.",
-    "tip": "¿Te equivocaste en un documento ya firmado? Cambia el filtro a «Mostrar documentos firmados», pulsa sobre el archivo y elige «Rechazar» para poder generar y firmar uno nuevo.",
+    "description": "Consultar documentos pendientes o firmados, revisar el detalle de la transacción, firmar con certificado digital o tarjeta docente y rechazar documentos cuando proceda.",
+    "tip": "La ruta Utilidades > Bandeja de firmas está documentada en manuales y tutoriales de la Junta. El rechazo permite devolver documentos que ya no son válidos para su corrección y nueva generación. Las opciones disponibles dependen del estado del documento y de la persona firmante.",
     "keywords": [
       "firmar",
       "firma",
@@ -1964,17 +1988,17 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "pedir-documentos",
-    "title": "Generar listas de clase, orlas con fotos, horarios o boletines (PDF/Excel)",
+    "title": "Solicitar documentos oficiales y listados del alumnado desde Séneca",
     "category": "Documentos y Firmas",
     "profile": "Profesorado",
     "platform": "Solo Web",
     "path": [
+      "Utilidades",
       "Documentos",
-      "Documentos que se pueden pedir",
       "Alumnado"
     ],
-    "description": "Solicita listados de grupo (en PDF o Excel), orlas con fotografía, fichas de clase, boletines, horarios o informes de seguimiento.",
-    "tip": "Todos los documentos pedidos tardan unos segundos en generarse y aparecen después listos para descargar en Documentos > Documentos solicitados.",
+    "description": "Acceder al árbol de documentos del alumnado para solicitar listados de clase por unidad o materia, horarios de unidades y boletines oficiales de evaluación.",
+    "tip": "La memoria de la Comunidad de Prácticas SéneQAs documenta la ruta Utilidades > Documentos > Alumnado > Unidades del centro > Lista de clases por unidades y otros listados. También describe la solicitud de boletines desde Documentos que se pueden pedir > Alumnado > Evaluación > Documentos oficiales de evaluación. No se afirma que todos los documentos imaginables estén disponibles para todos los perfiles.",
     "keywords": [
       "lista de clase",
       "listado",
@@ -1996,16 +2020,16 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "documentos-solicitados",
-    "title": "Descargar los documentos PDF o Excel que acabo de generar",
+    "title": "Consultar, descargar y firmar documentos generados por Séneca",
     "category": "Documentos y Firmas",
     "profile": "Profesorado",
     "platform": "Solo Web",
     "path": [
-      "Documentos",
+      "Utilidades",
       "Documentos solicitados"
     ],
-    "description": "Visualiza, descarga, borra o envía a Bandeja de firmas / Punto de Recogida todos los documentos generados.",
-    "tip": "Si el estado figura «En proceso», pulsa el icono de refrescar tras unos segundos hasta que pase a «Generado».",
+    "description": "Consultar el estado de generación de los documentos solicitados, abrirlos, descargarlos y, cuando proceda, enviarlos a firma o firmarlos.",
+    "tip": "La documentación de la Junta confirma la ruta Utilidades > Documentos solicitados y las opciones de ver, descargar y enviar a la Bandeja de Firmas o firmar con tarjeta/certificado. Las acciones concretas dependen del documento y del perfil.",
     "keywords": [
       "descargar",
       "documentos solicitados",
@@ -2023,7 +2047,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "repositorio-documental",
-    "title": "Consultar o archivar actas en el Repositorio Documental del centro",
+    "title": "Consultar y archivar documentos en el Repositorio Documental del centro",
     "category": "Documentos y Firmas",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
@@ -2031,8 +2055,8 @@ window.SENECA_BASE_ROUTES = [
       "Utilidades",
       "Repositorio documental"
     ],
-    "description": "Archivo electrónico oficial donde se custodian documentos firmados de evaluación, certificados PROA/PALI, actas de Claustro/Consejo Escolar y gestión económica.",
-    "tip": "No descargues documentos oficiales para subirlos como externos a firmar: si mantienes su flujo nativo en Séneca, «viajan solos» al Repositorio Documental al firmarse.",
+    "description": "Consultar documentos archivados y enviar documentos firmados al repositorio, seleccionando la ubicación documental correspondiente del centro.",
+    "tip": "La memoria de la Comunidad de Prácticas SéneQAs muestra el apartado Repositorio documental dentro de Utilidades y describe el envío de documentos firmados al repositorio y la selección de una ruta de archivo. La estructura de carpetas disponible depende de la organización documental del centro y de los permisos.",
     "keywords": [
       "repositorio",
       "repositorio documental",
@@ -2078,16 +2102,17 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "registro-electronico",
-    "title": "Gestionar Registro electrónico de entrada/salida y registro auxiliar (CSV)",
+    "title": "Acceder al Registro Electrónico y a la Ventanilla Electrónica de Séneca",
     "category": "Documentos y Firmas",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
       "Utilidades",
-      "Registro electrónico / Ventanilla electrónica"
+      "Registro y ventanilla electrónica",
+      "Registro electrónico"
     ],
-    "description": "Registra oficialmente entradas y salidas de documentación del centro, consultas de Secretaría Virtual e importaciones masivas en CSV (como matrículas).",
-    "tip": "En campañas masivas como Matriculación en junio, utiliza el Registro Auxiliar mediante archivo CSV para registrar todas las solicitudes en un único asiento.",
+    "description": "Acceder al módulo de Registro Electrónico de Séneca y a la Ventanilla Electrónica para consultar las comunicaciones registradas por el centro.",
+    "tip": "La documentación oficial de Ventanilla Electrónica muestra el menú Utilidades > Registro y ventanilla electrónica, con las opciones Registro electrónico y Ventanilla electrónica. Se limita la descripción al acceso al módulo y consulta de comunicaciones; no se detallan operaciones de registro no descritas por la guía.",
     "keywords": [
       "registro",
       "registro electronico",
@@ -2133,18 +2158,19 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "fp-formacion-empresa",
-    "title": "Gestionar Formación en Empresa (FE) y Plan de Formación Inicial (Nueva FP)",
+    "title": "Cumplimentar el Plan de Formación Inicial de la fase de Formación en Empresa",
     "category": "FP y Empresa",
     "profile": "Profesorado",
     "platform": "Solo Web",
     "path": [
+      "Tutoría de FP Dual",
       "Alumnado",
       "FCT, FP Dual, FE y movilidad",
       "Formación en empresa",
-      "Plan de formación inicial"
+      "Planes de formación inicial"
     ],
-    "description": "Configura y realiza el seguimiento de los planes formativos en empresa, empresas colaboradoras y resultados de aprendizaje asociados en la nueva FP Dual.",
-    "tip": "El profesorado tutor de FP necesita tener asignado el perfil correspondiente por Dirección para cumplimentar el seguimiento en empresa.",
+    "description": "Acceder al Plan de Formación Inicial de la fase de Formación en Empresa u organismo equiparado y cumplimentarlo como tutor o tutora dual del centro.",
+    "tip": "La ruta exacta está reproducida en documentación de centros andaluces y el material de Formación Profesional confirma que el tutor o tutora dual cumplimenta este plan en Séneca. Se aplica a enseñanzas de FP con fase de formación en empresa, no a Primaria.",
     "keywords": [
       "fp",
       "formacion en empresa",
@@ -2164,18 +2190,18 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "fp-dual-proyectos",
-    "title": "Presentar, renovar y firmar proyectos de FP Dual",
+    "title": "Crear, cumplimentar, validar y presentar proyectos de FP Dual",
     "category": "FP y Empresa",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
       "Alumnado",
-      "FCT, FP Dual, FE y movilidad",
+      "FCT, FP Dual y movilidad",
       "FP Dual",
       "Relación de proyectos"
     ],
-    "description": "Cumplimenta proyectos de FP Dual (perfil Tutor FP Dual o Dirección), valídalos y realiza su presentación con firma digital.",
-    "tip": "El tutor FP Dual puede rellenar todos los apartados, pero la validación, generación del documento y firma final solo pueden realizarse con perfil Dirección.",
+    "description": "Crear un proyecto de FP Dual, cumplimentar sus apartados, validarlo, generar el documento y presentarlo con firma digital y documentación adjunta.",
+    "tip": "La guía oficial de la Junta describe esta ruta y diferencia permisos: Tutor FP Dual puede cumplimentar los apartados; la validación, generación, presentación y firma corresponden al perfil Dirección. La guía consultada corresponde a cursos anteriores, por lo que algunos rótulos pueden haber cambiado con la nueva ordenación de FP.",
     "keywords": [
       "fp dual",
       "proyecto dual",
@@ -2192,18 +2218,18 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "fp-acuerdos-fct",
-    "title": "Gestionar Acuerdos de colaboración y Adendas FCT con empresas",
+    "title": "Gestionar convenios y acuerdos de colaboración de FP Dual y FCT",
     "category": "FP y Empresa",
     "profile": "Profesorado",
     "platform": "Solo Web",
     "path": [
       "Alumnado",
-      "FCT, FP Dual, FE y movilidad",
-      "FCT",
-      "Acuerdos de colaboración / Calendarios"
+      "FCT, FP Dual y movilidad",
+      "FP Dual",
+      "Convenios de colaboración"
     ],
-    "description": "Da de alta acuerdos con empresas, calendarios de prácticas, adendas de alumnado y controla la firma digital vía Secretaría Virtual.",
-    "tip": "Si adjuntas una nueva adenda con firma manual, recuerda descargar antes las anteriores y subirlas todas juntas en un único ZIP para que no se sobrescriba la documentación previa.",
+    "description": "Crear y gestionar convenios de colaboración con empresas, asociar sedes, periodos y alumnado participante y generar el documento del convenio con sus anexos.",
+    "tip": "Los manuales de la Junta documentan la ruta de Convenios de colaboración, la asociación de sedes y alumnado, y la generación del PDF desde Documentos que se pueden pedir > FP Dual y FCT > FP Dual > Convenio de colaboración. La firma digital del documento generado corresponde al perfil Dirección.",
     "keywords": [
       "fct",
       "acuerdo colaboracion",
@@ -2221,18 +2247,18 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "fp-curriculo-competencias",
-    "title": "Evaluar Resultados de Aprendizaje (RA) en Currículo por Competencias FP",
+    "title": "Calificar Resultados de Aprendizaje y criterios en FP",
     "category": "FP y Empresa",
     "profile": "Profesorado",
     "platform": "Solo Web",
     "path": [
-      "Alumnado",
       "Evaluación",
       "Currículo por competencias FP",
-      "Evaluación del alumnado"
+      "Evaluación del alumnado",
+      "Calificar"
     ],
-    "description": "Configura instrumentos de evaluación, pondera Resultados de Aprendizaje (RA) y Criterios de Evaluación (CE) de módulos profesionales de FP.",
-    "tip": "Una vez configurados los RA/CE en el módulo FP, puedes vincularlos directamente con las actividades de tu Cuaderno de clase.",
+    "description": "Consultar y registrar calificaciones por criterio de evaluación y Resultado de Aprendizaje en módulos profesionales de FP.",
+    "tip": "El material formativo de Séneca FP documenta la ruta Evaluación > Currículo por competencias FP > Evaluación del alumnado > Calificar, con selección de módulo, Resultado de Aprendizaje y criterio. La guía consultada corresponde a la estructura de FP anterior a los cambios recientes; conviene validar la denominación vigente en la interfaz.",
     "keywords": [
       "curriculo fp",
       "resultados de aprendizaje",
@@ -2250,16 +2276,18 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "moodle-centros",
-    "title": "Activar aulas virtuales en Moodle Centros y gestionar plataformas",
+    "title": "Crear aulas virtuales vinculadas a grupos y materias de Séneca en Moodle Centros",
     "category": "Centro y Secretaría",
     "profile": "Profesorado",
     "platform": "Solo Web",
     "path": [
-      "Utilidades",
-      "Plat. Virtual Aprendizaje / Gestión de aulas virtuales (Moodle Centros)"
+      "Moodle Centros",
+      "Área personal",
+      "Gestión de Aulas",
+      "Creación de aulas"
     ],
-    "description": "Crea y sincroniza automáticamente tus aulas de Moodle Centros a partir de tus grupos de Séneca.",
-    "tip": "Al activar un aula desde Séneca, el alumnado matriculado se sincroniza automáticamente en Moodle Centros en un plazo aproximado de 24 horas.",
+    "description": "Acceder al bloque Gestión de Aulas, seleccionar las aulas asociadas a las materias y grupos docentes y procesar su creación con el alumnado sincronizado desde Séneca.",
+    "tip": "La guía oficial de Moodle Centros documenta esta ruta funcional y la sincronización con Séneca. Es una operación que se realiza dentro de Moodle Centros, no en un menú interno de Séneca. En el curso 2026-2027 cada docente activa las aulas que vaya a utilizar; el rol gestor ya no puede activarlas masivamente por todo el claustro.",
     "keywords": [
       "moodle",
       "aula virtual",
@@ -2277,7 +2305,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "correo-educaand",
-    "title": "Consultar mi cuenta corporativa @g.educaand.es (Google Workspace)",
+    "title": "Solicitar o consultar la cuenta personal @g.educaand.es desde Séneca",
     "category": "Centro y Secretaría",
     "profile": "Profesorado",
     "platform": "Solo Web",
@@ -2285,8 +2313,8 @@ window.SENECA_BASE_ROUTES = [
       "Utilidades",
       "Correo corporativo"
     ],
-    "description": "Consulta los detalles de tu cuenta corporativa @g.educaand.es y gestiona aulas de Google Classroom vinculadas al centro.",
-    "tip": "Tu contraseña inicial de @g.educaand.es coincide con la de Séneca/IdEA. Para dar de alta el servicio en el centro, Dirección lo solicita en Utilidades > Plat. Virtual Aprendizaje.",
+    "description": "Acceder a la pantalla de correo corporativo para solicitar la activación de la cuenta personal del dominio educativo @g.educaand.es.",
+    "tip": "La guía oficial de eAprendizaje confirma que cualquier docente de un centro público puede solicitar una cuenta personal desde Séneca > Utilidades > Correo corporativo, incluso si el centro no tiene activado Google Workspace. No confundir esta cuenta educativa con el correo oficial @juntadeandalucia.es.",
     "keywords": [
       "educaand",
       "g.educaand.es",
@@ -2332,16 +2360,16 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "planes-programas",
-    "title": "Gestionar Planes y Programas Educativos (BiblioWeb, PAD, PROA+, Aldea, Código 4.0)",
+    "title": "Gestionar la participación del centro en Planes y Programas Educativos",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
       "Centro",
-      "Planes y programas educativos"
+      "Planes y Programas Educativos"
     ],
-    "description": "Graba el profesorado participante, asigna responsables/coordinación y cumplimenta el Plan de Actuación Digital (PAD), adscripción a Biblioteca Escolar y memorias finales.",
-    "tip": "Para que la persona coordinadora pueda editar el programa, Dirección debe asignarle el perfil «Coordinador/a de Programa Educativo» en Personal > Personal del centro.",
+    "description": "Acceder a la gestión de Planes y Programas Educativos para consultar convocatorias, solicitudes, participación del centro y programas vigentes.",
+    "tip": "La guía oficial de inscripción 2025 documenta el acceso con perfil Dirección a Centro > Planes y Programas Educativos y las opciones de convocatoria general y específica. La ruta y las opciones concretas dependen del tipo de programa y del curso escolar.",
     "keywords": [
       "planes",
       "programas",
@@ -2394,13 +2422,12 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "indicadores-autoevaluacion",
-    "title": "Descargar Indicadores Homologados y elaborar Memoria de Autoevaluación / Plan de Centro",
+    "title": "Solicitar el informe de Indicadores Homologados del centro",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
       "Documentos",
-      "Documentos que se pueden pedir",
       "Centro",
       "Indicadores homologados"
     ],
@@ -2424,8 +2451,8 @@ window.SENECA_BASE_ROUTES = [
         "note": "Actualiza el Proyecto Educativo, ROF, propuestas de mejora y valoración anual del centro."
       }
     ],
-    "description": "Obtén los indicadores estadísticos oficiales de la Agencia Andaluza de Evaluación Educativa y cumplimenta la Memoria de Autoevaluación anual.",
-    "tip": "Los resultados de indicadores homologados se actualizan a partir de finales de junio en función de las notas, medidas de diversidad y partes grabados en Séneca.",
+    "description": "Solicitar el informe de indicadores homologados para analizar resultados del centro y apoyar el proceso de autoevaluación.",
+    "tip": "La documentación consultada confirma la ruta Documentos > Centro > Indicadores Homologados y la selección del informe más reciente. Se separa esta operación de la cumplimentación de la Memoria de Autoevaluación, que se realiza en otra opción de Séneca.",
     "keywords": [
       "indicadores homologados",
       "memoria de autoevaluacion",
@@ -2472,15 +2499,14 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "cheque-libro",
-    "title": "Asignación de libros de texto (PGLT), listado oficial y Cheques-libro",
+    "title": "Acceder al módulo de Gratuidad en Libros de Texto",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
       "Alumnado",
-      "Ayuda al estudio",
-      "Gratuidad en libros de texto",
-      "Asignación de libros a materias"
+      "Ayuda al Estudio",
+      "Gratuidad en Libros de Texto"
     ],
     "phases": [
       {
@@ -2505,8 +2531,8 @@ window.SENECA_BASE_ROUTES = [
         "note": "Selecciona el año y pulsa Aceptar para generar el listado oficial que se publica en el tablón y por iPasen."
       }
     ],
-    "description": "Configura la relación de libros del Programa de Gratuidad (PGLT), prepara los cheques-libro del curso siguiente y genera el listado oficial de libros usados en cada materia.",
-    "tip": "Las familias descargan el cheque-libro directamente en iPasen o en el Punto de Recogida usando la fecha de nacimiento y clave iANDe del alumno/a.",
+    "description": "Acceder al módulo de Gratuidad en Libros de Texto del alumnado para consultar y gestionar las actuaciones del programa.",
+    "tip": "El manual oficial de usuario del Punto de Recogida del cheque-libro confirma la navegación Alumnado > Ayuda al Estudio > Gratuidad en Libros de Texto. La fuente consultada confirma el acceso al módulo, pero no todos los pasos específicos de asignación de libros a materias ni la emisión de listados; por eso se acota la descripción.",
     "keywords": [
       "cheque libro",
       "cheques libro",
@@ -2527,7 +2553,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "admision-matriculacion",
-    "title": "Gestionar Admisión, Matriculación y Relación de Unidades / Planes de estudio",
+    "title": "Consultar matrículas y formalizar una nueva matrícula",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
@@ -2565,8 +2591,8 @@ window.SENECA_BASE_ROUTES = [
         "note": "Consolida matrículas telemáticas revisando antes autorizaciones de imágenes, religión/atención educativa y servicios."
       }
     ],
-    "description": "Tramita escolarización, configuración del sobre electrónico, consolidación masiva de matrículas telemáticas y grabación en papel.",
-    "tip": "Antes de matricular al alumnado de Primaria para el curso siguiente, recuerda haber grabado las decisiones de promoción (Alumnado > Evaluación > Calificaciones > Promoción del alumnado).",
+    "description": "Consultar las matrículas de un curso y, desde el centro receptor y con el perfil habilitado, iniciar una nueva matrícula para alumnado que se incorpora al centro.",
+    "tip": "El manual de traslado de expedientes documenta la ruta Alumnado > Matriculación > Relación de matrículas y el botón Nueva matrícula, previa selección de año académico y curso. La fuente describe el procedimiento de incorporación por traslado; no se extiende aquí a todos los trámites del proceso general de admisión.",
     "keywords": [
       "matricula",
       "matriculacion",
@@ -2588,16 +2614,19 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "gestion-economica-facturas",
-    "title": "Gestión Económica: Presupuesto, Facturas-e, Gastos e Ingresos",
+    "title": "Gestionar asientos, facturas electrónicas y presupuesto del centro",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
       "Gestión Económica",
-      "Asientos / Facturas-e / Presupuesto por centro de gasto"
+      "Actividad económica",
+      "Gestión de asientos",
+      "Bandeja de facturas-e",
+      "Presupuesto"
     ],
-    "description": "Elabora el presupuesto anual (Anexos I-II), gestiona la bandeja de facturas electrónicas, graba ingresos externos, dietas, anticipos y cuadernos de transferencia.",
-    "tip": "Si una factura imputa material inventariable o inversiones de más de 300,50 €, Séneca bloqueará el pago hasta que vincules el asiento con el módulo de Inventario.",
+    "description": "Acceder al módulo de Gestión Económica para gestionar asientos, facturas electrónicas, presupuesto, contratos y órdenes de pago.",
+    "tip": "La formación de la Junta dirigida a responsables de gestión económica describe el módulo Séneca y sus secciones de subcuentas, centros de gasto, presupuesto, gestión de asientos, bandeja de facturas-e, contratos, órdenes de pago y estado de cuentas. El acceso y las operaciones requieren el perfil Responsable de Gestión Económica.",
     "keywords": [
       "gestion economica",
       "facturas",
@@ -2623,16 +2652,18 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "conciliacion-inventario",
-    "title": "Gestionar el Inventario del centro y Registro de Biblioteca (Anexo IX)",
+    "title": "Consultar y actualizar el inventario de material del centro",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
-      "Gestión Económica",
-      "Inventario"
+      "Centro",
+      "Equipamiento",
+      "Inventario",
+      "Material inventariado"
     ],
     "description": "Registra altas de material inventariable vinculadas a facturas (> 300,50 €), bajas de material (rotura, obsolescencia, robo) y el Registro de Inventario de Biblioteca.",
-    "tip": "Al dar de baja cualquier bien del inventario indica siempre el motivo oficial; los ejemplares de biblioteca tienen su propio registro (Anexo IX).",
+    "tip": "El manual de rutas documenta Centro > Equipamiento > Inventario > Material inventariado para consultar el inventario, dar de alta material, darlo de baja y generar el listado. La documentación corresponde al perfil de Dirección.",
     "keywords": [
       "inventario",
       "baja material",
@@ -2645,24 +2676,24 @@ window.SENECA_BASE_ROUTES = [
       "conciliacion-bancaria"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "seguimiento-refuerzo-aneae",
-    "title": "Seguimiento del Programa de Refuerzo ANEAE (Educación Básica)",
+    "title": "Realizar el seguimiento y crear revisiones de un Programa de Refuerzo ANEAE",
     "category": "Convivencia y Orientación",
     "profile": "Tutoría",
     "platform": "Solo Web",
     "path": [
       "Alumnado",
-      "Alumnado",
       "Gestión de la orientación",
       "Organización de la respuesta educativa",
-      "Programa de atención a la diversidad ANEAE",
-      "Programa de refuerzo ANEAE Educación Básica"
+      "Programa de atención a la Diversidad",
+      "Programa de Refuerzo ANEAE Ed. Básica",
+      "Seguimiento"
     ],
-    "description": "Cumplimenta el seguimiento trimestral y final de curso de los programas de refuerzo específicos para alumnado ANEAE en Educación Básica.",
-    "tip": "¡Importante! Una vez cumplimentado el seguimiento del alumno/a, recuerda cerrar el candado para dejarlo validado y bloqueado.",
+    "description": "Acceder al programa de refuerzo del alumno o alumna, consultar sus apartados y registrar el seguimiento o crear una revisión cuando corresponda.",
+    "tip": "El tutorial de PRN en Séneca muestra expresamente las opciones «Seguimiento» y «Crear revisión» en el menú del programa. La denominación actual del programa se ha actualizado a Programa de Refuerzo del Aprendizaje; revisar la modalidad aplicable antes de usarlo.",
     "keywords": [
       "refuerzo aneae",
       "seguimiento aneae",
@@ -2713,20 +2744,19 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "valoracion-final-pe",
-    "title": "Valoración final de Programas Específicos (PT y AL) y subida firmada",
+    "title": "Registrar la valoración continua o final de un Programa Específico (PE)",
     "category": "Convivencia y Orientación",
     "profile": "Orientación / PT-AL",
     "platform": "Solo Web",
     "path": [
-      "Alumnado con NEAE",
-      "Gestión de la orientación",
-      "Medidas específicas",
-      "Programa específico",
-      "Valoración (continua/final)",
-      "Finalizar"
+      "Alumnado",
+      "Gestión de la Orientación",
+      "Medidas Específicas (alumnado NEAE)",
+      "Programa Específico",
+      "Valoración continua/final"
     ],
-    "description": "Realiza la valoración continua o final del Programa Específico, imprime el documento oficial y sube el PDF firmado por PT/AL y con VºBº de Dirección.",
-    "tip": "Una vez pulsado «Finalizar», pincha sobre la valoración para elegir «Imprimir documentos», recaba firmas (PT/AL y Dirección) y súbelo al apartado de seguimiento.",
+    "description": "Registrar la valoración del grado de consecución de los objetivos e indicadores de un Programa Específico, incluyendo la valoración final.",
+    "tip": "La guía de orientación de la Junta indica que, una vez bloqueado el Programa Específico, se activan en la rejilla multirregistro las opciones Seguimiento y Valoración Continua y Final. La valoración recoge el grado de consecución de objetivos e indicadores y debe adjuntarse como registro en los seguimientos. La guía es antigua y los nombres pueden haber variado.",
     "keywords": [
       "valoracion final",
       "programa especifico",
@@ -2747,17 +2777,18 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "informe-final-pt-al",
-    "title": "Elaborar Informe Final de PT o AL (para adjuntar al Punto de Recogida)",
+    "title": "Elaborar el Informe Final de PT o AL del alumnado atendido",
     "category": "Convivencia y Orientación",
     "profile": "Orientación / PT-AL",
     "platform": "Solo Web",
     "path": [
-      "Alumnado con NEAE",
-      "Gestión de la orientación",
-      "Informe final PT o AL"
+      "Alumnado",
+      "Alumnado",
+      "Gestión de la Orientación",
+      "Informe final PT/AL"
     ],
-    "description": "Genera el informe final individualizado de Pedagogía Terapéutica (PT) o Audición y Lenguaje (AL) para entregar a las familias junto al boletín de notas.",
-    "tip": "Ten listos los informes finales de PT y AL antes de la entrega de notas para poder subirlos al Punto de Recogida junto con el boletín del alumno/a.",
+    "description": "Crear un informe final de la intervención de Pedagogía Terapéutica o Audición y Lenguaje para el alumnado atendido.",
+    "tip": "La guía de orientación de la Delegación Territorial de Jaén identifica el perfil de Profesorado Especialista en Educación Especial (PT-AL), la opción Informe Final PT/AL y la acción Nuevo informe final. La ruta aparece como Alumnado > Alumnado > Gestión orientación > Informe final PT/AL. El acceso está limitado al perfil especialista correspondiente.",
     "keywords": [
       "informe pt",
       "informe al",
@@ -2778,20 +2809,19 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "cuestionario-aaccii-familias",
-    "title": "Generar Cuestionarios de Detección AACCII para familias (y Punto de Recogida)",
+    "title": "Generar los cuestionarios de detección de AACCII para las familias",
     "category": "Convivencia y Orientación",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
       "Documentos",
-      "Documentos que se pueden pedir",
       "Alumnado",
-      "Gestión de la orientación",
-      "Cuestionario de detección de AACCII",
-      "Cuestionario de detección de AACCII de la familia (Visado electrónico - punto de recogida)"
+      "Gestión de la Orientación",
+      "Cuestionario de Detección de AACCII",
+      "Cuestionario de detección de AACCII de la familia"
     ],
-    "description": "Genera y envía al Punto de Recogida los cuestionarios oficiales de detección de Altas Capacidades dirigidos a las familias de 5 años Infantil y 6º de Primaria.",
-    "tip": "Los cuestionarios cumplimentados en papel por las familias se entregan en Dirección para custodiarlos hasta septiembre y trasladarlos al orientador/a de referencia.",
+    "description": "Generar el PDF de los cuestionarios de detección de altas capacidades intelectuales destinados a las familias del alumnado incluido en el procedimiento.",
+    "tip": "La ruta está documentada por los equipos de orientación de la Junta. El documento se descarga desde Documentos; no es un formulario que la familia cumplimente directamente en Séneca. La guía consultada indica que se entrega a la familia en papel y se recoge posteriormente.",
     "keywords": [
       "cuestionario familias aaccii",
       "altas capacidades familias",
@@ -2810,7 +2840,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "informe-anual-vision-global",
-    "title": "Cumplimentar Informe Anual de Evaluación e Informe Final de Ciclo (Visión global LOMLOE)",
+    "title": "Consultar la Visión Global por Área/Materia del alumnado",
     "category": "Evaluación y Punto de Recogida",
     "profile": "Tutoría",
     "platform": "Solo Web",
@@ -2819,10 +2849,10 @@ window.SENECA_BASE_ROUTES = [
       "Evaluación",
       "Currículo por competencias R.G. LOMLOE",
       "Evaluación del alumnado",
-      "Visión global por área / materia"
+      "Visión global por área/materia"
     ],
-    "description": "El Informe Anual de Evaluación se nutre automáticamente de «Visión global por área / materia» (ya no se rellena en Alumnado > Informes > Informe personal).",
-    "tip": "En 5 años de Infantil hay que cumplimentar previamente «Perfil Competencial / Perfil de Salida» (seleccionando curso, unidad, competencia clave y entrando en Detalle de cada alumno). ¡Recuerda pulsar Aceptar!",
+    "description": "Obtener una vista global del progreso y las calificaciones del alumnado en un área o materia, a partir de los referentes y ponderaciones configurados.",
+    "tip": "La guía Hoja de ruta para la gestión en los centros educativos documenta esta ruta y explica que permite consultar una panorámica del progreso del alumnado en el área seleccionada. Se ajusta el título a la función demostrada: la fuente no confirma que desde esta pantalla se genere el Informe Anual de Evaluación ni el Informe Final de Ciclo.",
     "keywords": [
       "informe anual",
       "informe final de ciclo",
@@ -2845,7 +2875,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "informe-final-etapa-6ep",
-    "title": "Cumplimentar Informe Individualizado Final de Etapa (6º EP) / Informe Anual 5 años",
+    "title": "Cumplimentar el Informe Individualizado Final de Etapa de 6.º de Primaria",
     "category": "Evaluación y Punto de Recogida",
     "profile": "Tutoría",
     "platform": "Solo Web",
@@ -2853,10 +2883,11 @@ window.SENECA_BASE_ROUTES = [
       "Alumnado",
       "Informes",
       "Informe personal",
-      "Cumplimentar informe"
+      "Cumplimentar informe",
+      "Informe Final de Etapa"
     ],
-    "description": "Rellena el Informe Individualizado Final de Etapa de 6º de Primaria (y los informes personales habilitados) para incorporarlo al Punto de Recogida.",
-    "tip": "Truco: selecciona Curso, Unidad, Informe y pulsa Refrescar; en Apartado elige «Cualquiera». El botón Aceptar con icono de folio guarda los datos del alumno y pasa directamente al siguiente.",
+    "description": "Cumplimentar el informe personal final de etapa del alumnado de 6.º de Educación Primaria para el traspaso de información a la etapa de Secundaria.",
+    "tip": "La orientación educativa de la Delegación Territorial de Málaga documenta la ruta Alumnado > Informes > Informe personal > Cumplimentar informe y la selección posterior del curso, unidad e Informe Final de Etapa. La ruta y denominación proceden de una guía anterior; revisar posibles cambios de interfaz.",
     "keywords": [
       "informe final etapa",
       "informe individualizado",
@@ -2877,7 +2908,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "informes-oficiales-infantil",
-    "title": "Generar Informes Anuales, Individualizado de Ciclo y Resumen de Escolaridad (2º Ciclo Infantil)",
+    "title": "Generar el Resumen de Escolaridad del segundo ciclo de Educación Infantil",
     "category": "Evaluación y Punto de Recogida",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
@@ -2886,7 +2917,8 @@ window.SENECA_BASE_ROUTES = [
       "Alumnado",
       "Evaluación",
       "Documentos oficiales de evaluación",
-      "Expediente de 2º Ciclo de Ed. Infantil"
+      "Expediente de 2º ciclo de Ed. Infantil",
+      "Resumen de escolaridad en el 2º ciclo"
     ],
     "phases": [
       {
@@ -2926,8 +2958,8 @@ window.SENECA_BASE_ROUTES = [
         "note": "Selecciona Curso (5 años), Unidad, Firma (digital), Hojas disponibles (Todas) y Alumnos (Todos) > Aceptar."
       }
     ],
-    "description": "Genera con firma digital los tres documentos oficiales de evaluación de Educación Infantil (3, 4 y 5 años) al cierre de curso y de etapa.",
-    "tip": "Una vez generados en Documentos solicitados, envíalos a la Bandeja de firmas para que queden firmados y archivados automáticamente en el Repositorio Documental.",
+    "description": "Generar el documento oficial de Resumen de Escolaridad del segundo ciclo de Educación Infantil seleccionando curso y unidad.",
+    "tip": "La guía de organización del centro consultada detalla la ruta Documentos > Alumnado > Evaluación > Documentos oficiales de evaluación > Expediente de 2º ciclo de Ed. Infantil > Resumen de escolaridad en el 2º ciclo, y describe la selección de curso, unidad y alumnado. Se limita la ruta a este documento, que es el que la fuente concreta.",
     "keywords": [
       "infantil",
       "5 años",
@@ -3014,7 +3046,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "historial-academico-6ep",
-    "title": "Generar Historial Académico de 6º de Primaria (con fecha de entrega previa)",
+    "title": "Generar el Historial Académico de Educación Primaria",
     "category": "Evaluación y Punto de Recogida",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
@@ -3023,7 +3055,7 @@ window.SENECA_BASE_ROUTES = [
       "Alumnado",
       "Evaluación",
       "Documentos oficiales de evaluación",
-      "Documentos oficiales de Ed. Primaria",
+      "Documentos oficiales de Educación Primaria",
       "Historial Académico para Primaria"
     ],
     "phases": [
@@ -3050,8 +3082,8 @@ window.SENECA_BASE_ROUTES = [
         "note": "Elige Firma digital, Completo, pasa al alumnado de 6º a la derecha y pulsa Aceptar."
       }
     ],
-    "description": "Emite el Historial Académico oficial al finalizar Educación Primaria (6º EP) para su entrega a la familia y archivo en el centro.",
-    "tip": "Si generas el Historial sin haber rellenado antes la fecha de entrega en Datos complementarios del expediente, aparecerá incompleto.",
+    "description": "Solicitar el documento oficial de Historial Académico del alumnado de Educación Primaria.",
+    "tip": "La ruta del árbol de documentos oficiales de Educación Primaria está documentada en el manual de informe final de etapa de la Delegación Territorial de Málaga. Se ha eliminado del título la limitación exclusiva a 6.º, ya que el documento se identifica como Historial Académico para Primaria y la fuente no establece esa restricción.",
     "keywords": [
       "historial academico",
       "historial 6",
@@ -3132,7 +3164,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "faltas-dias-completos",
-    "title": "Revisar faltas de asistencia a días completos (antes de emitir boletines)",
+    "title": "Consultar y actualizar las faltas de asistencia a días completos de una unidad",
     "category": "Asistencia y Alumnado",
     "profile": "Tutoría",
     "platform": "Solo Web",
@@ -3142,8 +3174,8 @@ window.SENECA_BASE_ROUTES = [
       "Faltas de asistencia",
       "A días completos"
     ],
-    "description": "Comprueba de un vistazo todas las faltas registradas por días completos para verificar que se reflejarán correctamente al generar el boletín.",
-    "tip": "Haz esta comprobación un par de días antes de generar los boletines de evaluación para corregir posibles errores de justificación.",
+    "description": "Consultar y actualizar las faltas de asistencia de todo el alumnado de una unidad durante un periodo, incluida la justificación cuando corresponda.",
+    "tip": "La guía de formación de Séneca documenta la ruta Alumnado > Alumnado > Faltas de asistencia > Días completos y señala que la actualización está habilitada para tutores de la unidad. La justificación se realiza seleccionando al alumno y accediendo a sus faltas.",
     "keywords": [
       "dias completos",
       "revisar faltas",
@@ -3161,19 +3193,19 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "anadir-firmantes-dni",
-    "title": "Añadir otros firmantes por DNI a un acta o documento en Bandeja de firmas",
+    "title": "Añadir otros firmantes externos a un documento en la Bandeja de Firmas",
     "category": "Documentos y Firmas",
     "profile": "Tutoría",
     "platform": "Solo Web",
     "path": [
       "Utilidades",
       "Bandeja de firmas",
-      "Enviados a firmar (pendientes)",
-      "Detalle de la transacción",
-      "Otros firmantes (por DNI)"
+      "Añadir documento a firmar",
+      "Selección de firmantes",
+      "Otros firmantes"
     ],
-    "description": "Incorpora a Dirección, Jefatura de Estudios, PT, AL u Orientación como firmantes adicionales de un acta o documento ya enviado a firma.",
-    "tip": "Accede a «Enviados a firmar (pendientes)», pincha en el documento > «Detalle de la transacción» y utiliza la pestaña «Otros firmantes» buscando por su DNI.",
+    "description": "Añadir personas externas al centro como firmantes de un documento PDF que se incorpora a la Bandeja de Firmas.",
+    "tip": "El tutorial de firma digital de Séneca muestra el formulario Nuevo documento para firmar digitalmente, con las pestañas Personal del centro y Otros firmantes. La fuente confirma la incorporación de otros firmantes, pero no detalla el uso del DNI como identificador; por ello se elimina esa afirmación del título.",
     "keywords": [
       "otros firmantes",
       "añadir firmante",
@@ -3191,18 +3223,19 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "memoria-biblioteca",
-    "title": "Cumplimentar Memoria anual y acta de certificación de Biblioteca Escolar",
+    "title": "Cumplimentar la Memoria anual de Organización y Funcionamiento de la Biblioteca Escolar",
     "category": "Centro y Secretaría",
     "profile": "Coordinación",
     "platform": "Solo Web",
     "path": [
       "Centro",
       "Planes y Programas Educativos",
-      "Planes y Proyectos educativos",
-      "Organización y funcionamiento de la biblioteca"
+      "Vigente",
+      "Organización y funcionamiento de bibliotecas escolares",
+      "Memorias anuales"
     ],
-    "description": "Registra el formulario de evaluación final, memoria anual y acta de certificación del equipo de apoyo de la Biblioteca Escolar.",
-    "tip": "Accede con el perfil «Coordinador/a» (habitualmente del 15 de mayo al 30 de junio).",
+    "description": "Cumplimentar y validar la Memoria anual de la biblioteca escolar para el curso académico correspondiente.",
+    "tip": "La Consejería documenta esta ruta y especifica que la cumplimenta la persona responsable de la biblioteca con perfil Coordinador/a de Programa Educativo. La memoria debe validarse antes de tramitar el acta de certificación de la participación. La denominación del programa puede variar ligeramente según el curso.",
     "keywords": [
       "biblioteca",
       "memoria biblioteca",
@@ -3220,18 +3253,18 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "memoria-escuela-paz",
-    "title": "Memoria final Escuela Espacio de Paz (RAEEP) y solicitud Convivencia+",
+    "title": "Cumplimentar los datos asociados y la memoria de la Red Andaluza Escuela: Espacio de Paz",
     "category": "Centro y Secretaría",
     "profile": "Coordinación",
     "platform": "Solo Web",
     "path": [
       "Centro",
-      "Planes y Programas Educativos",
-      "Planes y Proyectos educativos",
-      "Red Andaluza Escuela: Espacio de Paz"
+      "Planes y Proyectos Educativos",
+      "Red Andaluza Escuela: Espacio de Paz",
+      "Datos asociados"
     ],
-    "description": "Cumplimenta la memoria final del curso del programa Escuela Espacio de Paz y tramita el reconocimiento de Centro Promotor de Convivencia Positiva (Convivencia+).",
-    "tip": "Accede con perfil «Coordinador/a» antes del 31 de mayo para presentar la memoria y la solicitud de reconocimiento Convivencia+.",
+    "description": "Acceder a los datos asociados de la Red Andaluza Escuela: Espacio de Paz para cumplimentar la memoria del programa cuando se habilite el periodo correspondiente.",
+    "tip": "El tutorial de la Delegación Territorial de Málaga documenta Centro > Planes y Proyectos Educativos > Red Andaluza Escuela: Espacio de Paz > Datos asociados. El acceso a la memoria está sujeto al calendario de habilitación del programa; no se ha incluido la solicitud Convivencia+ porque la fuente no confirma que se tramite desde esta misma pantalla.",
     "keywords": [
       "escuela espacio de paz",
       "raeep",
@@ -3256,11 +3289,11 @@ window.SENECA_BASE_ROUTES = [
     "path": [
       "Centro",
       "Planes y Programas Educativos",
-      "Transf. Digital Educativa",
+      "Transformación Digital Educativa",
       "Justificación de tareas CompDigEdu"
     ],
     "description": "Registra actividades mensuales/trimestrales TDE, revisa el test CDD del claustro y genera el informe trimestral y el acta final de Transformación Digital Educativa.",
-    "tip": "Accesible tanto con perfil «Coordinador/a» TDE como con perfil «Dirección» para generar el informe trimestral y las certificaciones antes del 30 de junio.",
+    "tip": "El manual de rutas documenta esta ruta para la justificación de tareas CompDigEdu. La cumplimentación corresponde a la persona responsable CompDigEdu con periodicidad mensual y a Dirección con periodicidad trimestral; la disponibilidad depende del perfil asignado.",
     "keywords": [
       "tde",
       "compdigedu",
@@ -3277,24 +3310,24 @@ window.SENECA_BASE_ROUTES = [
       "planes-programas"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "informe-plan-igualdad",
-    "title": "Cumplimentar Informe de valoración del Plan de Igualdad",
+    "title": "Cumplimentar el Informe de Valoración del Plan de Igualdad",
     "category": "Centro y Secretaría",
     "profile": "Coordinación",
     "platform": "Solo Web",
     "path": [
       "Centro",
-      "Planes y Programas Educativos",
-      "Planes y Proyectos educativos",
-      "Plan de Igualdad",
-      "Datos Asociados",
-      "Informe Valoración"
+      "Planes y Proyectos Educativos",
+      "Planes vigentes",
+      "Plan de Igualdad de Género en Educación",
+      "Datos asociados",
+      "Informe de Valoración"
     ],
-    "description": "Rellena la evaluación final y valoración anual de las actuaciones desarrolladas en el Plan de Igualdad de Género en Educación.",
-    "tip": "Entra con perfil «Coordinador/a» antes de finales de junio (normalmente antes del 21/06).",
+    "description": "Cumplimentar y guardar el Informe de Valoración del Plan de Igualdad del centro.",
+    "tip": "La guía de la Junta confirma el acceso con perfil de Coordinación de programa educativo. Desde Centro > Planes y Proyectos Educativos se selecciona el Plan de Igualdad vigente; su menú contextual permite entrar en Datos asociados > Informe de Valoración. La guía es antigua, por lo que puede haber cambios menores de interfaz.",
     "keywords": [
       "igualdad",
       "plan de igualdad",
@@ -3312,19 +3345,18 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "certificados-planes-programas",
-    "title": "Generar y firmar Certificados de participación en Planes y Programas",
+    "title": "Generar certificados de participación del profesorado en Programas Educativos",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
       "Documentos",
       "Centro",
-      "Planes y Proyectos educativos",
-      "Certificación de la participación por el centro",
-      "Certificación de la participación en Programa Educativo"
+      "Planes y Proyectos Educativos",
+      "Certificación de participación en Programa Educativo"
     ],
-    "description": "Emite y firma digitalmente los certificados oficiales del profesorado participante en Biblioteca, CIMA, Escuela Espacio de Paz, PRL, TDE, Prácticum, Igualdad, PROA/PREX y Plan de Apertura.",
-    "tip": "Selecciona el Proyecto y el Sector correspondiente para generar los certificados y envíalos a Bandeja de firmas antes del 30 de junio.",
+    "description": "Generar certificados de participación del profesorado inscrito en programas educativos, una vez cumplimentada la evaluación y superados los requisitos de certificación.",
+    "tip": "La Junta confirma esta ruta documental y advierte que los certificados solo se emiten si el profesorado participante fue inscrito previamente en Séneca y se han cumplido los requisitos de evaluación y seguimiento del programa.",
     "keywords": [
       "certificados planes",
       "certificacion participacion",
@@ -3348,7 +3380,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "cuestionario-satisfaccion-cep",
-    "title": "Cumplimentar Cuestionario de Satisfacción de Asesoramientos CEP",
+    "title": "Cumplimentar el cuestionario de satisfacción de los asesoramientos del CEP",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
@@ -3357,8 +3389,8 @@ window.SENECA_BASE_ROUTES = [
       "Cuestionarios",
       "Asesoramientos CEP"
     ],
-    "description": "Valora al final de curso el asesoramiento y apoyo recibido por el Centro del Profesorado (CEP) de referencia.",
-    "tip": "Suele cumplimentarse desde el perfil Dirección durante la primera quincena de junio.",
+    "description": "Cumplimentar, validar y bloquear el cuestionario de satisfacción sobre los asesoramientos recibidos del Centro del Profesorado.",
+    "tip": "El Manual de rutas de Séneca indica expresamente el perfil Dirección y la ruta Centro > Cuestionarios > Asesoramientos CEP. La Dirección establece qué persona responsable de formación cumplimenta el cuestionario; en secciones puede corresponder a la Jefatura de Estudios delegada.",
     "keywords": [
       "cuestionario cep",
       "satisfaccion cep",
@@ -3374,18 +3406,18 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "solicitud-uso-instalaciones",
-    "title": "Grabar solicitudes de uso de instalaciones del centro (Plan de apoyo a familias)",
+    "title": "Registrar la solicitud de autorización para usar instalaciones del centro fuera del horario escolar",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
       "Centro",
-      "Servicios ofertados",
+      "Servicios Ofertados",
       "Plan de apoyo a las familias",
       "Autorización de proyectos"
     ],
-    "description": "Registra las solicitudes de uso de instalaciones escolares para proyectos y actividades del curso siguiente.",
-    "tip": "Requisito imprescindible: debe estar aprobado previamente en Claustro y Consejo Escolar (plazo habitual antes del 20 de mayo).",
+    "description": "Registrar la solicitud del proyecto de utilización de instalaciones del centro fuera del horario escolar para su tramitación y autorización.",
+    "tip": "La ruta de grabación con perfil Dirección está documentada como Centro > Servicios Ofertados > Plan de apoyo a las familias > Autorización de proyectos. La guía advierte que no debe grabarse en Séneca hasta que el proyecto haya pasado por Consejo Escolar y la documentación esté completa. No se aplica a actividades ordinarias del Plan de Apertura ni a actividades puntuales excluidas del procedimiento.",
     "keywords": [
       "uso instalaciones",
       "autorizacion proyectos",
@@ -3403,19 +3435,19 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "solicitar-periodo-estival",
-    "title": "Solicitar Programa de Refuerzo Educativo en Periodo Estival (Julio)",
+    "title": "Solicitar la participación del centro en el Programa de Refuerzo Educativo en Periodo Estival",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
       "Centro",
-      "Servicios ofertados",
-      "Resto de servicios",
-      "Solicitud de servicios no PAC",
+      "Planes y Programas Educativos",
+      "Convocatoria específica",
+      "Solicitar",
       "Programa de Refuerzo Educativo en periodo estival"
     ],
-    "description": "Presenta la candidatura del centro para impartir el Programa de Refuerzo Educativo en verano (mes de julio).",
-    "tip": "Selecciona el año académico actual, marca «El centro solicita ser candidato a impartir el Programa de Refuerzo Estival» y pulsa Validar. Requiere aprobación previa en Claustro y Consejo Escolar.",
+    "description": "Tramitar la solicitud de participación del centro en el Programa de Refuerzo Educativo en periodo estival.",
+    "tip": "La ruta oficial publicada por la Consejería es Centro > Planes y Programas Educativos > Convocatoria específica > Solicitar > Programa de Refuerzo Educativo en periodo estival. Antes de formalizarla deben constar las actas de aprobación del Claustro y del Consejo Escolar. No confundir esta solicitud del centro con la gestión posterior de grupos, asistencia, informes y memoria final, que se realiza desde Servicios ofertados.",
     "keywords": [
       "periodo estival",
       "refuerzo estival",
@@ -3495,15 +3527,15 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "sscc-listados-certificados",
-    "title": "Generar Listados Provisionales/Definitivos de Admitidos SSCC y Certificados de publicación",
+    "title": "Generar el listado provisional de admitidos y suplentes de Servicios Complementarios",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
       "Documentos",
       "Centro",
-      "Servicios Complementarios Del Plan De Ayuda a Las Familias Andaluzas",
-      "Listado provisional / definitivo de alumnado (Admitidos y Suplentes)"
+      "Servicios Complementarios del Plan de Ayuda a las Familias Andaluzas",
+      "Listado provisional de alumnado (Admitidos y Suplentes)"
     ],
     "phases": [
       {
@@ -3527,8 +3559,8 @@ window.SENECA_BASE_ROUTES = [
         "note": "Genera junto con el listado definitivo su correspondiente «Certificado de publicación del listado definitivo»."
       }
     ],
-    "description": "Emite los listados oficiales de alumnado admitido y suplente en Aula Matinal, Comedor y Extraescolares y sus certificados legales de publicación.",
-    "tip": "Respeta siempre el plazo de 10 días de alegaciones entre la publicación del listado provisional y la emisión del listado definitivo.",
+    "description": "Generar el documento oficial con la relación provisional de alumnado admitido y suplente en los servicios complementarios del centro.",
+    "tip": "La memoria de la Comunidad de Prácticas SéneQAs muestra esta ruta documental y el Anexo III correspondiente al listado provisional de alumnado admitido y suplente. El documento se puede enviar a la Bandeja de Firmas de Dirección para su firma y publicación.",
     "keywords": [
       "listado admitidos",
       "suplentes comedor",
@@ -3547,7 +3579,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "horas-comedor-docentes",
-    "title": "Grabar y certificar horas de colaboración docente y equipo directivo en Comedor",
+    "title": "Consultar y certificar las horas de colaboración docente y coordinación en el comedor",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
@@ -3556,10 +3588,10 @@ window.SENECA_BASE_ROUTES = [
       "Servicios ofertados",
       "Servicios del centro",
       "Comedor",
-      "Empleados/as participantes en el servicio"
+      "Otros datos"
     ],
-    "description": "Registra las horas mensuales de atención al alumnado de comedor prestadas por el profesorado y por el equipo directivo para emitir su certificación digital.",
-    "tip": "Graba por separado seleccionando «Tipo de colaboración: como profesorado» y «como equipo directivo», pulsa Nuevo arriba a la derecha, busca al empleado e introduce las horas de cada mes.",
+    "description": "Consultar las horas autorizadas y registradas de colaboración docente y coordinación del equipo directivo en el servicio de comedor.",
+    "tip": "Las instrucciones de gestión de servicios complementarios señalan expresamente la ruta Servicios ofertados > Servicios del centro > Comedor > Otros datos para consultar las horas registradas y certificadas. La certificación debe ajustarse a las horas autorizadas por la Dirección General competente.",
     "keywords": [
       "horas comedor",
       "docentes comedor",
@@ -3577,7 +3609,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "certificacion-matricula-religion",
-    "title": "Generar Certificación de Matrícula (Infantil/Primaria) y Certificación de Religión",
+    "title": "Cumplimentar la certificación de Religión en centros de Infantil y Primaria",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
@@ -3607,8 +3639,8 @@ window.SENECA_BASE_ROUTES = [
         "note": "Entra en Detalle en cada religión solicitada en el centro, completa las unidades solicitadas y ajusta el nº de minutos por sesión si procede > Aceptar."
       }
     ],
-    "description": "Certifica el número de matrículas consolidadas para el próximo curso y las unidades/horas de enseñanza de Religión ante la Delegación.",
-    "tip": "Se realiza en junio tras cerrar el plazo de matriculación (habitualmente antes del 12 de junio).",
+    "description": "Cumplimentar los datos de las confesiones religiosas con alumnado matriculado y generar el documento de certificación de Religión para Infantil y Primaria.",
+    "tip": "Las instrucciones oficiales de la Dirección General de Planificación y Centros describen la nueva pantalla asociada al tipo de certificación «Religión en centros de infantil-primaria-semiD» dentro del módulo de certificaciones de matrículas del centro. Tras grabar los datos por confesión religiosa, se genera el documento que debe firmar digitalmente la Dirección.",
     "keywords": [
       "certificacion matricula",
       "religion",
@@ -3627,7 +3659,7 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "crear-unidades-asignar",
-    "title": "Crear unidades y asignar alumnado definitivamente a grupos (próximo curso)",
+    "title": "Crear unidades para el curso siguiente y asignar alumnado",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
@@ -3638,8 +3670,8 @@ window.SENECA_BASE_ROUTES = [
       "Cambiar al año siguiente",
       "Asignar alumnos/as a unidades"
     ],
-    "description": "Crea los grupos/unidades del próximo curso escolar y distribuye al alumnado matriculado de forma definitiva en cada clase.",
-    "tip": "Tras cambiar al año siguiente y elegir curso, marca «Cualquier unidad o sin asignar» > Validar, elige la unidad destino, selecciona al alumnado y pulsa «Asignar definitivamente».",
+    "description": "Preparar la estructura de unidades del curso siguiente y asignar el alumnado a los grupos correspondientes.",
+    "tip": "La memoria de la Comunidad de Prácticas SéneQAs describe el proceso de Unidades: Relación de unidades, Nueva/Crear unidad, configuración de capacidad prevista y tutoría, selección del curso y asignación del alumnado. Se ha conservado la operación de asignación, aunque la secuencia exacta puede variar según la fase de planificación del curso.",
     "keywords": [
       "crear unidades",
       "asignar alumnos",
@@ -3658,15 +3690,14 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "conciliacion-bancaria",
-    "title": "Hacer Conciliación Bancaria mensual (Anexo XII / XII bis)",
+    "title": "Registrar la conciliación bancaria (Anexo XII o XII bis)",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
-      "Gestión Económica",
-      "Generación de Anexos",
-      "Conciliación bancaria (Anexo XII/XII bis)",
-      "Nuevo"
+      "Gestión económica",
+      "Generación de anexos",
+      "Conciliación bancaria Anexo XII - XII bis"
     ],
     "phases": [
       {
@@ -3690,8 +3721,8 @@ window.SENECA_BASE_ROUTES = [
         "note": "Selecciona el mes correspondiente y pulsa Aceptar para emitir el documento oficial."
       }
     ],
-    "description": "Compara mensualmente (del 1 al 5 de cada mes) o de forma semestral los apuntes contables de Séneca con los movimientos bancarios reales.",
-    "tip": "Recuerda acceder con el perfil «Responsable Gestión Económica». Es obligatorio hacer al menos dos conciliaciones oficiales en el ejercicio (hasta 31 de marzo y 30 de septiembre).",
+    "description": "Registrar la conciliación bancaria del ejercicio económico, seleccionar el periodo, recalcular los saldos, introducir los datos de certificación y validar el resultado.",
+    "tip": "El manual de rutas describe el procedimiento desde el perfil Responsable de Gestión Económica: seleccionar el ejercicio, completar los datos de certificación y visto bueno, recalcular y validar cuando el saldo coincida con el banco. Después se solicita el Anexo XII desde Documentos que se pueden pedir > Gestión Económica > Anexos > Anexo XII.",
     "keywords": [
       "conciliacion",
       "conciliacion bancaria",
@@ -3710,13 +3741,13 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "arqueo-caja",
-    "title": "Realizar Arqueo de Caja mensual (Anexo XIII)",
+    "title": "Realizar el arqueo de caja mensual (Anexo XIII)",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
-      "Gestión Económica",
-      "Generación de Anexos",
+      "Gestión económica",
+      "Generación de anexos",
       "Arqueo de caja (Anexo XIII)",
       "Nuevo"
     ],
@@ -3742,8 +3773,8 @@ window.SENECA_BASE_ROUTES = [
         "note": "Emite el documento oficial para firma de Dirección y Secretaría."
       }
     ],
-    "description": "Documenta el control mensual de caja del centro educativo y genera el Acta oficial de Arqueo (Anexo XIII).",
-    "tip": "Se realiza del 1 al 5 de cada mes desde el perfil «Responsable Gestión Económica».",
+    "description": "Registrar el arqueo mensual comparando el saldo calculado en Séneca con el saldo según el registro de caja y el efectivo existente.",
+    "tip": "Las instrucciones de Séneca indican entrar en Generación de anexos > Arqueo de caja (Anexo XIII), pulsar Nuevo, seleccionar el mes, recalcular y completar los saldos. El documento se puede imprimir desde Documentos > Gestión Económica > Anexos > Anexo XIII.",
     "keywords": [
       "arqueo",
       "arqueo de caja",
@@ -3762,18 +3793,19 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "comunicaciones-faltas-ipasen",
-    "title": "Revisar comunicaciones de faltas y justificaciones enviadas desde iPasen",
+    "title": "Consultar comunicaciones y justificaciones de faltas enviadas por las familias",
     "category": "Asistencia y Alumnado",
     "profile": "Tutoría",
-    "platform": "Web + iSéneca",
+    "platform": "Solo Web",
     "path": [
       "Alumnado",
-      "Seguimiento académico",
+      "Alumnado",
       "Faltas de asistencia",
-      "Comunicaciones de faltas / Justificación de faltas"
+      "Comunicaciones de ausencias alumnado",
+      "Justificaciones de ausencias alumnado"
     ],
-    "description": "Permite consultar los avisos automáticos de ausencia remitidos a las familias y revisar, validar o rechazar las justificaciones enviadas por los tutores legales desde iPasen.",
-    "tip": "Las justificaciones enviadas desde iPasen aparecen marcadas como pendientes hasta que la tutoría las revisa y confirma.",
+    "description": "Consultar las comunicaciones de ausencia remitidas por las familias desde iPasen y revisar las justificaciones para actualizar el estado de las faltas.",
+    "tip": "El manual de rutas de Séneca identifica las opciones Comunicaciones de ausencias alumnado y Justificaciones de ausencias alumnado dentro de Faltas de asistencia. La comunicación familiar no convierte automáticamente la falta en justificada: corresponde al profesorado revisar y validar la justificación.",
     "keywords": [
       "comunicaciones de faltas",
       "avisos faltas",
@@ -3793,18 +3825,20 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "entrevistas-acuerdos-tutoria",
-    "title": "Registrar entrevistas con familias, asistentes y acuerdos de tutoría",
+    "title": "Programar visitas o citas de tutoría con las familias",
     "category": "Convivencia y Orientación",
     "profile": "Tutoría",
-    "platform": "Web + iSéneca",
+    "platform": "Solo Web",
     "path": [
       "Alumnado",
+      "Alumnado",
       "Seguimiento académico",
-      "Tutoría",
-      "Entrevistas / Visitas con familias"
+      "Mis alumnos y alumnas",
+      "Seleccionar alumno/a",
+      "Visitas programadas"
     ],
-    "description": "Anota la fecha, personas asistentes, temas tratados y acuerdos alcanzados en las reuniones individuales o grupales de tutoría con las familias.",
-    "tip": "Dejar constancia escrita de cada entrevista y sus acuerdos protege al profesorado y facilita el seguimiento compartido con el equipo docente y orientación.",
+    "description": "Programar una visita o cita con los tutores legales del alumno o alumna y consultar o modificar las visitas ya registradas.",
+    "tip": "El manual de usuario del perfil Profesorado confirma que la opción Visitas programadas permite programar una visita con los tutores legales, consultar su detalle, modificarla o borrarla. La fuente es antigua; el nombre de la pantalla puede haber cambiado.",
     "keywords": [
       "entrevistas familias",
       "acuerdos tutoria",
@@ -3881,17 +3915,16 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "evaluacion-diagnostico",
-    "title": "Gestionar pruebas y resultados de Evaluación de Diagnóstico (4º EP / 2º ESO)",
+    "title": "Gestionar las pantallas de centro de la Evaluación de Diagnóstico",
     "category": "Evaluación y Punto de Recogida",
     "profile": "Tutoría",
     "platform": "Solo Web",
     "path": [
-      "Alumnado",
-      "Evaluación",
-      "Pruebas de evaluación / Evaluación de Diagnóstico"
+      "Centro",
+      "Evaluación de diagnóstico"
     ],
-    "description": "Acceso al módulo de Evaluación de Diagnóstico para descargar materiales, introducir respuestas/cuestionarios de contexto y consultar los informes de resultados del centro y del alumnado.",
-    "tip": "Disponible para los cursos evaluados (4º de Primaria y 2º de ESO) en las ventanas oficiales habilitadas por la Consejería.",
+    "description": "Acceder a las pantallas de gestión de la Evaluación de Diagnóstico habilitadas para los equipos directivos, como alumnado con adaptaciones de acceso, solicitud de cambio de fecha e incidencias en la recepción de cuadernillos.",
+    "tip": "Las instrucciones oficiales de la Junta para la Evaluación de Diagnóstico 2023/24 documentan Centro > Evaluación de diagnóstico y enumeran las pantallas disponibles. La documentación 2025/26 confirma que el módulo sigue activo, aunque las opciones concretas pueden variar según la convocatoria.",
     "keywords": [
       "evaluacion de diagnostico",
       "pruebas diagnostico",
@@ -4279,14 +4312,15 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "elecciones-consejo-escolar",
-    "title": "Gestionar procesos electorales del Consejo Escolar (censos, candidaturas, escrutinio y actas)",
+    "title": "Gestionar el proceso electoral del Consejo Escolar en Séneca",
     "category": "Centro y Secretaría",
     "profile": "Dirección / Secretaría",
     "platform": "Solo Web",
     "path": [
       "Centro",
-      "Órganos colegiados",
-      "Procesos electorales (Consejo Escolar)"
+      "Organización del Centro",
+      "Órganos del centro",
+      "Consejo Escolar"
     ],
     "phases": [
       {
@@ -4310,8 +4344,8 @@ window.SENECA_BASE_ROUTES = [
         "note": "Introduce los votos de cada sector, genera las actas de escrutinio y proclamación de representantes electos y graba la sesión de constitución del nuevo Consejo Escolar."
       }
     ],
-    "description": "Módulo completo para organizar las elecciones y renovaciones bienales del Consejo Escolar: censos por sector, papeletas, candidaturas, escrutinio y actas oficiales.",
-    "tip": "Respeta escrupulosamente el calendario oficial publicado en BOJA cada dos cursos (habitualmente entre octubre y diciembre) y conserva las actas en el Repositorio Documental.",
+    "description": "Configurar y gestionar la convocatoria electoral del Consejo Escolar: calendario, cupos, censos, Junta Electoral, candidaturas, mesas y resultados.",
+    "tip": "El tutorial oficial de Gestión de Elecciones a Consejos Escolares en Séneca 2026 confirma esta ruta y detalla las opciones del proceso electoral. El procedimiento debe realizarse desde el perfil Dirección y las pantallas se habilitan progresivamente conforme se completan las fases.",
     "keywords": [
       "elecciones consejo escolar",
       "procesos electorales",
@@ -4332,16 +4366,16 @@ window.SENECA_BASE_ROUTES = [
   },
   {
     "id": "agenda-calendario-centro",
-    "title": "Consultar o configurar la Agenda y Calendario escolar del centro",
+    "title": "Consultar el calendario escolar desde la Agenda Personal de Séneca",
     "category": "Centro y Secretaría",
     "profile": "Profesorado",
-    "platform": "Web + iSéneca",
+    "platform": "Solo Web",
     "path": [
       "Utilidades",
-      "Agenda / Calendario del centro"
+      "Agenda personal"
     ],
-    "description": "Permite consultar y registrar fechas clave del curso: sesiones de evaluación, reuniones de ciclo o departamento, claustros, salidas complementarias y días festivos locales o no lectivos.",
-    "tip": "Los eventos y festivos locales grabados por Dirección en el calendario escolar se reflejan automáticamente en los módulos de faltas de asistencia y en iPasen.",
+    "description": "Consultar el calendario del curso y visualizar eventos por mes, semana o día.",
+    "tip": "La memoria de la Comunidad de Prácticas SéneQAs documenta la ruta Utilidades > Agenda personal y explica que permite consultar el calendario escolar y desglosarlo por mes, semana y día. Se acota el título a la consulta; no se afirma que sea un calendario general editable del centro.",
     "keywords": [
       "agenda centro",
       "calendario escolar",
