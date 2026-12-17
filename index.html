@@ -23,7 +23,7 @@
       location.replace('https://' + location.host + location.pathname + location.search + location.hash);
     }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=15" />
+  <link rel="stylesheet" href="./styles.css?v=16" />
   <link rel="stylesheet" href="./aulya-license.css?v=15" />
   <script>
     (function () {
@@ -114,8 +114,8 @@
           class="search-input"
           autocomplete="off"
           spellcheck="false"
-          placeholder="Buscar ruta... (ej. punto de recogida, boletines, faltas, ACS, permiso, CDD)"
-          aria-label="Buscar ruta en Séneca"
+          placeholder='Pregunta como hablas... ej. "Quiero cambiar el tutor de un alumno"'
+          aria-label="Buscar ruta en Séneca en lenguaje natural"
         />
         <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Borrar búsqueda">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
@@ -192,6 +192,8 @@
 
     <footer class="app-footer">
       <span>© 2026 <strong>Rafael Sánchez Guzmán</strong> · Todos los derechos reservados</span>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <button id="openContributeFooterBtn" type="button" class="footer-link">Proponer ruta o mejora</button>
       <span class="footer-dot" aria-hidden="true">·</span>
       <button id="openLegalBtn" type="button" class="footer-link">Aviso legal y autoría</button>
     </footer>
@@ -298,8 +300,8 @@
 
         <div class="form-grid form-grid-2">
           <div class="field">
-            <label for="edKeywords">Palabras clave <span class="field-hint">(comas)</span></label>
-            <input id="edKeywords" type="text" class="input" placeholder="boletines, notas, candado" />
+            <label for="edKeywords">Sinónimos y palabras clave <span class="field-hint">(comas)</span></label>
+            <input id="edKeywords" type="text" class="input" placeholder="boletines, notas, candado, padres" />
           </div>
           <div class="field">
             <label for="edTip">Consejo docente <span class="field-hint">(opcional)</span></label>
@@ -307,12 +309,112 @@
           </div>
         </div>
 
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="edVerifiedAt">Última verificación <span class="field-hint">(evita rutas obsoletas)</span></label>
+            <input id="edVerifiedAt" type="date" class="input" />
+          </div>
+          <div class="field">
+            <label>Capturas de pantalla <span class="field-hint">(opcional)</span></label>
+            <label class="upload-shot-btn" for="edScreenshotInput">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Adjuntar captura(s)</span>
+            </label>
+            <input id="edScreenshotInput" type="file" accept="image/*" multiple class="hidden" />
+          </div>
+        </div>
+
+        <div id="edScreenshotsList" class="ed-shots-list hidden"></div>
+
         <div class="detail-footer">
           <button id="cancelEditorBtn" type="button" class="btn btn-secondary">Cancelar</button>
           <button type="submit" class="btn btn-primary">Guardar cambios</button>
         </div>
       </form>
     </div>
+  </div>
+
+  <!-- Teacher Contribution Modal (Propose New Route or Report Change in Séneca) -->
+  <div id="contributeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="contributeTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div>
+          <span id="contributeSubtitle" style="font-size:12px;color:var(--ink-muted);">Aportaciones del profesorado</span>
+          <h2 id="contributeTitle" class="sheet-title">Proponer ruta o mejora</h2>
+        </div>
+        <button id="closeContributeBtn" type="button" class="sheet-close" aria-label="Cerrar aportación">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="contributeForm" class="sheet-body">
+        <div class="field">
+          <label>Tipo de aportación</label>
+          <div class="segmented" role="tablist">
+            <button id="contribNewBtn" type="button" class="seg-btn active" role="tab" aria-selected="true">Nueva ruta</button>
+            <button id="contribFixBtn" type="button" class="seg-btn" role="tab" aria-selected="false">Corregir existente</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="contribTitle">¿Qué tarea o trámite es?</label>
+          <input id="contribTitle" type="text" class="input" required placeholder="Ej. Cambiar el tutor asignado a una unidad" />
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="contribProfile">Perfil necesario</label>
+            <select id="contribProfile" class="select-full">
+              <option value="Profesorado">Profesorado</option>
+              <option value="Tutoría">Tutoría</option>
+              <option value="Orientación / PT-AL">Orientación / PT-AL</option>
+              <option value="Coordinación">Coordinación</option>
+              <option value="Dirección / Secretaría">Dirección / Secretaría</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contribEmail">Tu correo <span class="field-hint">(opcional)</span></label>
+            <input id="contribEmail" type="email" class="input" placeholder="nombre@g.educaand.es" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="contribPath">Ruta exacta en Séneca <span class="field-hint">(separa niveles con &gt;)</span></label>
+          <input id="contribPath" type="text" class="input" required placeholder="Alumnado > Alumnado > ..." />
+        </div>
+
+        <div class="field">
+          <label for="contribNotes">Detalles, sinónimos o qué ha cambiado en Séneca <span class="field-hint">(opcional)</span></label>
+          <textarea id="contribNotes" class="textarea" rows="3" placeholder="Indica si algún menú cambió de nombre, consejos útiles o palabras con las que lo buscarías..."></textarea>
+        </div>
+
+        <div class="detail-footer">
+          <button id="contribCopyBtn" type="button" class="btn btn-secondary">Copiar propuesta</button>
+          <button type="submit" class="btn btn-primary">Enviar aportación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fullscreen Screenshot Lightbox -->
+  <div id="lightboxModal" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Vista ampliada de captura">
+    <button id="closeLightboxBtn" type="button" class="lightbox-close" aria-label="Cerrar imagen">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
   </div>
 
   <!-- Catalog & Backup Sheet -->
@@ -348,6 +450,14 @@
         </div>
 
         <div class="action-list">
+          <button id="openContributeFromManageBtn" type="button" class="action-row">
+            <div>
+              <strong>Proponer nueva ruta o corregir un menú</strong>
+              <span>Aporta rutas a la base de conocimiento compartida de Séneca Clic</span>
+            </div>
+            <span class="badge-accent">Aportar</span>
+          </button>
+
           <button id="installPwaBtn" type="button" class="action-row hidden">
             <div>
               <strong>Instalar como aplicación</strong>
@@ -359,7 +469,7 @@
           <button id="exportJsonBtn" type="button" class="action-row">
             <div>
               <strong>Exportar copia de seguridad (.json)</strong>
-              <span>Descarga tus rutas añadidas, ediciones y favoritos</span>
+              <span>Descarga tus rutas añadidas, capturas, ediciones y favoritos</span>
             </div>
             <span class="tag">Exportar</span>
           </button>
@@ -441,9 +551,10 @@
     </div>
   </div>
 
-  <script src="./routes-data.js?v=14"></script>
-  <script src="./aulya-license-config.js?v=14"></script>
+  <script src="./routes-data.js?v=16"></script>
+  <script src="./semantic-search.js?v=16"></script>
+  <script src="./aulya-license-config.js?v=16"></script>
   <script src="./aulya-license.js?v=11"></script>
-  <script src="./app.js?v=13"></script>
+  <script src="./app.js?v=16"></script>
 </body>
 </html>

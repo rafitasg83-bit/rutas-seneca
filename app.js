@@ -73,10 +73,12 @@
     }
   ];
 
+  const DEFAULT_VERIFIED_AT = '2026-12-17';
+
   const QUICK_CHIPS = [
+    { label: 'Cambiar tutor de un alumno', query: 'Quiero cambiar el tutor de un alumno' },
     { label: 'Punto de recogida', query: 'punto de recogida' },
     { label: 'Final de curso', query: 'final de curso' },
-    { label: 'Subir boletines', query: 'boletines' },
     { label: 'Pasar lista', query: 'faltas' },
     { label: 'Pedir permiso', query: 'permiso' },
     { label: 'PT / AL / ACS', query: 'pt' }
@@ -85,6 +87,7 @@
   const STORAGE_FAVS = 'rutas_seneca_favs_v3';
   const STORAGE_CUSTOM = 'rutas_seneca_custom_v3';
   const STORAGE_OVERRIDES = 'rutas_seneca_overrides_v3';
+  const STORAGE_CONTRIBS = 'rutas_seneca_contributions_v1';
   const STORAGE_THEME = 'rutas_seneca_theme';
 
   let deferredInstallPrompt = null;
@@ -99,9 +102,13 @@
     favorites: loadJSON(STORAGE_FAVS, ['boletines-punto-recogida', 'faltas-asistencia', 'poner-notas', 'permisos-licencias']),
     customRoutes: loadJSON(STORAGE_CUSTOM, []),
     overrides: loadJSON(STORAGE_OVERRIDES, {}),
+    contributions: loadJSON(STORAGE_CONTRIBS, []),
     selectedRouteId: null,
     editingRouteId: null,
-    editorMode: 'single'
+    editorMode: 'single',
+    editorScreenshots: [],
+    contribMode: 'new',
+    contribRouteId: null
   };
 
   function isDesktop() {
@@ -121,6 +128,29 @@
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {}
+  }
+
+  function todayISO() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function getVerificationInfo(route) {
+    const raw = (route && route.verifiedAt) || DEFAULT_VERIFIED_AT;
+    const d = new Date(`${raw}T12:00:00`);
+    const valid = !Number.isNaN(d.getTime());
+    const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const label = valid ? `${months[d.getMonth()]} ${d.getFullYear()}` : raw;
+    const year = valid ? d.getFullYear() : 2026;
+    const month = valid ? d.getMonth() + 1 : 12;
+    const startYear = month >= 9 ? year : year - 1;
+    const course = `${startYear}/${String(startYear + 1).slice(-2)}`;
+    const ageDays = valid ? Math.floor((Date.now() - d.getTime()) / 86400000) : 0;
+    return {
+      iso: raw,
+      label,
+      course,
+      outdated: ageDays > 365
+    };
   }
 
   function getAllRoutes() {
@@ -147,45 +177,23 @@
       .replace(/"/g, '&quot;');
   }
 
-  function scoreRoute(route, rawQuery) {
-    const q = normalize(rawQuery);
-    if (!q) return 1;
-
-    const tokens = q.split(/\s+/).filter(Boolean);
-    const titleN = normalize(route.title);
-    const phasesText = (route.phases || []).map((p) => `${p.title} ${(p.path || []).join(' ')} ${p.note || ''}`).join(' ');
-    const pathN = normalize((route.path || []).join(' ') + ' ' + phasesText);
-    const kwN = normalize((route.keywords || []).join(' '));
-    const descN = normalize((route.description || '') + ' ' + (route.tip || ''));
-    const catN = normalize(`${route.category} ${route.profile} ${route.platform}`);
-    const fullHaystack = `${titleN} ${kwN} ${pathN} ${descN} ${catN}`;
-
-    let score = 0;
-    for (const token of tokens) {
-      let tokenScore = 0;
-      if (titleN.includes(token)) tokenScore += 12;
-      if (kwN.includes(token)) tokenScore += 11;
-      if (pathN.includes(token)) tokenScore += 8;
-      if (descN.includes(token)) tokenScore += 4;
-      if (catN.includes(token)) tokenScore += 3;
-      if (tokenScore === 0) {
-        if (token.length >= 4 && fullHaystack.includes(token.slice(0, -1))) tokenScore += 2;
-        else return 0;
-      }
-      score += tokenScore;
+  function evaluateRouteMeta(route, rawQuery) {
+    if (window.SenecaSemanticSearch && typeof window.SenecaSemanticSearch.evaluateRoute === 'function') {
+      return window.SenecaSemanticSearch.evaluateRoute(route, rawQuery);
     }
-
-    if (titleN.includes(q)) score += 22;
-    if (kwN.includes(q)) score += 16;
-    if (pathN.includes(q)) score += 10;
-    return score;
+    const q = normalize(rawQuery);
+    if (!q) return { score: 1, matchedTerms: [], viaSynonym: false, intentLabel: '' };
+    const hay = normalize(`${route.title} ${(route.path || []).join(' ')} ${(route.keywords || []).join(' ')} ${route.description || ''}`);
+    return { score: hay.includes(q) ? 10 : 0, matchedTerms: q.split(/\s+/), viaSynonym: false, intentLabel: '' };
   }
 
-  function highlightText(text, query) {
+  function highlightText(text, query, extraTerms = []) {
     const safe = escapeHTML(text);
-    const q = normalize(query);
-    if (!q) return safe;
-    const tokens = q.split(/\s+/).filter((t) => t.length >= 2);
+    const parsed = (window.SenecaSemanticSearch && window.SenecaSemanticSearch.parseQuery)
+      ? window.SenecaSemanticSearch.parseQuery(query)
+      : { concepts: normalize(query).split(/\s+/).filter(Boolean) };
+    const baseTokens = (parsed.concepts || []).filter((t) => t.length >= 3);
+    const tokens = Array.from(new Set([...baseTokens, ...(extraTerms || []).filter((t) => t && t.length >= 3)]));
     if (!tokens.length) return safe;
 
     const chars = Array.from(String(text || ''));
@@ -317,9 +325,12 @@
     }
   }
 
-  function getFilteredRoutes() {
-    return getAllRoutes()
-      .map((route) => ({ route, score: scoreRoute(route, state.query) }))
+  function getFilteredRoutesWithMeta() {
+    const results = getAllRoutes()
+      .map((route) => {
+        const meta = evaluateRouteMeta(route, state.query);
+        return { route, score: meta.score, meta };
+      })
       .filter(({ route, score }) => {
         if (score <= 0) return false;
         if (state.onlyFavorites && !state.favorites.includes(route.id)) return false;
@@ -336,8 +347,20 @@
         const bC = b.route.custom ? 1 : 0;
         if (aC !== bC) return bC - aC;
         return 0;
-      })
-      .map((x) => x.route);
+      });
+
+    if (state.query.trim() && results.length > 6) {
+      const topScore = results[0].score;
+      if (topScore >= 50) {
+        const minScore = topScore * 0.45;
+        return results.filter((item, idx) => idx < 5 || item.score >= minScore);
+      }
+    }
+    return results;
+  }
+
+  function getFilteredRoutes() {
+    return getFilteredRoutesWithMeta().map((x) => x.route);
   }
 
   function buildBreadcrumbsHTML(steps) {
@@ -352,10 +375,10 @@
       .join('');
   }
 
-  function formatInlinePathHTML(steps, q = '') {
+  function formatInlinePathHTML(steps, q = '', extraTerms = []) {
     if (!steps || !steps.length) return '';
     return steps
-      .map((s, i) => (i === steps.length - 1 ? `<strong>${highlightText(s, q)}</strong>` : highlightText(s, q)))
+      .map((s, i) => (i === steps.length - 1 ? `<strong>${highlightText(s, q, extraTerms)}</strong>` : highlightText(s, q, extraTerms)))
       .join(' › ');
   }
 
@@ -371,6 +394,48 @@
     return 'mini-pill';
   }
 
+  // Lightbox viewer for route screenshots
+  const lightboxModal = document.getElementById('lightboxModal');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+
+  function openLightbox(src, caption) {
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || 'Captura de pantalla de Séneca';
+    lightboxCaption.textContent = caption || '';
+    lightboxModal.classList.remove('hidden');
+  }
+
+  function closeLightbox() {
+    lightboxModal.classList.add('hidden');
+    lightboxImg.src = '';
+  }
+
+  document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+  lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) closeLightbox(); });
+
+  function markRouteVerifiedToday(route) {
+    if (!isAppUnlocked()) {
+      window.AulyaLicense && window.AulyaLicense.openAuthModal('Actualizar la fecha de verificación está disponible con la licencia activa.');
+      return;
+    }
+    const today = todayISO();
+    const customIdx = state.customRoutes.findIndex((r) => r.id === route.id);
+    if (customIdx !== -1) {
+      state.customRoutes[customIdx] = { ...state.customRoutes[customIdx], verifiedAt: today };
+      saveJSON(STORAGE_CUSTOM, state.customRoutes);
+    } else {
+      const existing = state.overrides[route.id] || {};
+      state.overrides[route.id] = { ...existing, verifiedAt: today };
+      saveJSON(STORAGE_OVERRIDES, state.overrides);
+    }
+    render();
+    if (!detailModal.classList.contains('hidden') && state.selectedRouteId === route.id) {
+      openMobileDetailSheet(route.id);
+    }
+    showToast('Marcada como verificada hoy');
+  }
+
   // =========================================================================
   // Shared Detail Renderer (works in BOTH Desktop Inspector & Mobile Sheet!)
   // =========================================================================
@@ -378,6 +443,10 @@
     const all = getAllRoutes();
     const isFav = state.favorites.includes(route.id);
     const hasPhases = Array.isArray(route.phases) && route.phases.length > 0;
+    const ver = getVerificationInfo(route);
+    const verBadgeHTML = ver.outdated
+      ? `<span class="tag tag-outdated" title="Última comprobación: ${escapeHTML(ver.iso)}">⚠ Revisar · ${escapeHTML(ver.label)}</span>`
+      : `<span class="tag tag-verified" title="Última comprobación: ${escapeHTML(ver.iso)}">✓ Verificada · ${escapeHTML(ver.label)}</span>`;
 
     container.innerHTML = '';
 
@@ -387,8 +456,9 @@
       head.innerHTML = `
         <div class="detail-head-badges">
           <span class="tag">${escapeHTML(route.category)}</span>
-          <span class="tag">${escapeHTML(route.profile)}</span>
+          <span class="tag">Perfil: ${escapeHTML(route.profile)}</span>
           <span class="${platformTagClass(route.platform)}">${escapeHTML(route.platform)}</span>
+          ${verBadgeHTML}
           ${route.custom ? '<span class="badge-accent">Personalizada</span>' : ''}
           ${route.edited ? '<span class="badge-edited">Editada</span>' : ''}
         </div>
@@ -400,8 +470,9 @@
       badges.className = 'detail-head-badges';
       badges.style.marginBottom = '0';
       badges.innerHTML = `
-        <span class="tag">${escapeHTML(route.profile)}</span>
+        <span class="tag">Perfil: ${escapeHTML(route.profile)}</span>
         <span class="${platformTagClass(route.platform)}">${escapeHTML(route.platform)}</span>
+        ${verBadgeHTML}
         ${route.custom ? '<span class="badge-accent">Personalizada</span>' : ''}
         ${route.edited ? '<span class="badge-edited">Editada</span>' : ''}
       `;
@@ -492,7 +563,7 @@
       pathBox.className = 'path-box';
       pathBox.innerHTML = `
         <div class="path-box-head">
-          <span class="section-label">Ruta en Séneca</span>
+          <span class="section-label">Ruta exacta en Séneca</span>
           <button type="button" data-copy-single class="ghost-btn">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -546,6 +617,35 @@
       container.appendChild(clWrap);
     }
 
+    // Visual Screenshots Gallery (with tap-to-zoom fullscreen lightbox)
+    const shots = Array.isArray(route.screenshots) ? route.screenshots.filter((s) => s && s.src) : [];
+    if (shots.length > 0) {
+      const shotWrap = document.createElement('div');
+      shotWrap.className = 'shots-section';
+      shotWrap.innerHTML = `
+        <div class="path-box-head" style="margin-bottom:0;">
+          <h3 class="section-label">Capturas de pantalla (${shots.length})</h3>
+          <button type="button" data-add-shot class="ghost-btn">+ Añadir</button>
+        </div>
+        <div class="shots-grid"></div>
+      `;
+      shotWrap.querySelector('[data-add-shot]').addEventListener('click', () => openEditorModal(route.id));
+      const grid = shotWrap.querySelector('.shots-grid');
+      shots.forEach((shot, i) => {
+        const cap = shot.caption || `Captura ${i + 1}`;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'shot-card';
+        card.innerHTML = `
+          <img src="${escapeHTML(shot.src)}" alt="${escapeHTML(cap)}" loading="lazy" />
+          <span class="shot-caption">${escapeHTML(cap)}</span>
+        `;
+        card.addEventListener('click', () => openLightbox(shot.src, cap));
+        grid.appendChild(card);
+      });
+      container.appendChild(shotWrap);
+    }
+
     if (route.tip) {
       const tip = document.createElement('div');
       tip.className = 'tip-box';
@@ -564,6 +664,23 @@
       `;
       container.appendChild(tip);
     }
+
+    // Verification & Teacher Feedback Strip
+    const verStrip = document.createElement('div');
+    verStrip.className = 'verify-strip';
+    verStrip.innerHTML = `
+      <span class="verify-strip-left">
+        <span class="verify-dot${ver.outdated ? ' is-old' : ''}" aria-hidden="true"></span>
+        <span>Comprobada: <strong style="color:var(--ink);">${escapeHTML(ver.label)}</strong> · Curso ${escapeHTML(ver.course)}</span>
+      </span>
+      <span style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+        <button type="button" data-verify-now class="ghost-btn">✓ Verificada hoy</button>
+        <button type="button" data-report-change class="ghost-btn" style="color:var(--accent);">¿Cambió en Séneca?</button>
+      </span>
+    `;
+    verStrip.querySelector('[data-verify-now]').addEventListener('click', () => markRouteVerifiedToday(route));
+    verStrip.querySelector('[data-report-change]').addEventListener('click', () => openContributeModal('fix', route));
+    container.appendChild(verStrip);
 
     const rels = (route.related || []).map((id) => all.find((r) => r.id === id)).filter(Boolean);
     if (rels.length) {
@@ -599,7 +716,7 @@
             <path d="M12 20h9"></path>
             <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
           </svg>
-          <span>Editar</span>
+          <span>${shots.length ? 'Editar' : 'Editar / + Captura'}</span>
         </button>
       </div>
       <div class="btn-group">
@@ -769,7 +886,8 @@
   }
 
   function renderWorkspace() {
-    const list = getFilteredRoutes();
+    const items = getFilteredRoutesWithMeta();
+    const list = items.map((x) => x.route);
     categorySelect.value = state.onlyFavorites ? 'Todas' : state.category;
     categorySelect.classList.toggle('hidden', state.onlyFavorites);
 
@@ -793,14 +911,16 @@
       listPane.innerHTML = `
         <div class="empty-state">
           <h2>Sin resultados</h2>
-          <p>${state.onlyFavorites ? 'No hay rutas guardadas con este filtro.' : 'Prueba con otras palabras o añade esta nueva ruta a tu catálogo.'}</p>
-          <div class="empty-actions">
+          <p>${state.onlyFavorites ? 'No hay rutas guardadas con este filtro.' : 'Prueba con otras palabras, propón esta ruta a la comunidad o añádela a tu catálogo.'}</p>
+          <div class="empty-actions" style="flex-wrap:wrap;">
             <button id="wsResetBtn" type="button" class="btn btn-secondary">Volver al inicio</button>
+            <button id="wsContribBtn" type="button" class="btn btn-secondary">Proponer esta ruta</button>
             <button id="wsAddBtn" type="button" class="btn btn-primary">+ Nueva ruta</button>
           </div>
         </div>
       `;
       listPane.querySelector('#wsResetBtn').addEventListener('click', goHome);
+      listPane.querySelector('#wsContribBtn').addEventListener('click', () => openContributeModal('new', null, state.query.trim()));
       listPane.querySelector('#wsAddBtn').addEventListener('click', () => openEditorModal(null));
 
       inspectorPane.innerHTML = `
@@ -809,18 +929,20 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <span style="font-size:13.5px;">Selecciona o crea una ruta para ver el paso a paso.</span>
+          <span style="font-size:13.5px;">Selecciona, propón o crea una ruta para ver el paso a paso.</span>
         </div>
       `;
       return;
     }
 
     const frag = document.createDocumentFragment();
-    list.forEach((route) => {
+    items.forEach(({ route, meta }) => {
       const isFav = state.favorites.includes(route.id);
       const isSelected = isDesktop() && route.id === state.selectedRouteId;
       const hasPhases = Array.isArray(route.phases) && route.phases.length > 0;
       const locked = isRouteLocked(route);
+      const extraTerms = (meta && meta.matchedTerms) || [];
+      const hasShots = Array.isArray(route.screenshots) && route.screenshots.length > 0;
 
       const row = document.createElement('div');
       row.className = `route-row${isSelected ? ' selected' : ''}`;
@@ -831,14 +953,16 @@
       row.innerHTML = `
         <div class="route-row-main">
           <div class="route-row-top">
-            <span class="route-row-title">${highlightText(route.title, state.query)}</span>
+            <span class="route-row-title">${highlightText(route.title, state.query, extraTerms)}</span>
           </div>
-          <div class="route-row-path">${locked ? '<span style="opacity:0.78;">🔒 Disponible con licencia de centro Aulya</span>' : formatInlinePathHTML(route.path, state.query)}</div>
+          <div class="route-row-path">${locked ? '<span style="opacity:0.78;">🔒 Disponible con licencia de centro Aulya</span>' : formatInlinePathHTML(route.path, state.query, extraTerms)}</div>
           <div class="route-row-meta">
             <span class="mini-pill">${escapeHTML(route.profile)}</span>
             <span class="${platformMiniClass(route.platform)}">${escapeHTML(route.platform)}</span>
+            ${state.query.trim() && meta && meta.intentLabel ? `<span class="mini-pill mini-pill-semantic">✦ ${escapeHTML(meta.intentLabel)}</span>` : (state.query.trim() && meta && meta.viaSynonym ? '<span class="mini-pill mini-pill-semantic">✦ Sinónimo</span>' : '')}
             ${locked ? '<span class="mini-pill mini-pill-lock">🔒 Licencia</span>' : ''}
             ${!locked && hasPhases ? `<span class="mini-pill mini-pill-accent">${route.phases.length} pasos</span>` : ''}
+            ${!locked && hasShots ? `<span class="mini-pill">🖼 ${route.screenshots.length}</span>` : ''}
             ${route.custom ? '<span class="mini-pill mini-pill-accent">Tuya</span>' : ''}
             ${route.edited ? '<span class="mini-pill mini-pill-warning">Editada</span>' : ''}
           </div>
@@ -992,6 +1116,76 @@
     edPhasesList.appendChild(row);
   }
 
+  const edScreenshotsList = document.getElementById('edScreenshotsList');
+  const edScreenshotInput = document.getElementById('edScreenshotInput');
+
+  function compressScreenshotFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const maxW = 1080;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          resolve(dataUrl);
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderEditorScreenshots() {
+    edScreenshotsList.innerHTML = '';
+    edScreenshotsList.classList.toggle('hidden', state.editorScreenshots.length === 0);
+    state.editorScreenshots.forEach((shot, idx) => {
+      const row = document.createElement('div');
+      row.className = 'ed-shot-item';
+      row.innerHTML = `
+        <img src="${escapeHTML(shot.src)}" alt="" />
+        <input type="text" class="input" placeholder="Pie de captura (ej. Paso 1 · Menú Alumnado)" value="${escapeHTML(shot.caption || '')}" />
+        <button type="button" class="ghost-btn" style="color:var(--danger);flex-shrink:0;" aria-label="Quitar captura">Quitar</button>
+      `;
+      row.querySelector('input').addEventListener('input', (e) => {
+        state.editorScreenshots[idx].caption = e.target.value;
+      });
+      row.querySelector('button').addEventListener('click', () => {
+        state.editorScreenshots.splice(idx, 1);
+        renderEditorScreenshots();
+      });
+      edScreenshotsList.appendChild(row);
+    });
+  }
+
+  edScreenshotInput.addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    for (const file of files) {
+      if (state.editorScreenshots.length >= 6) {
+        showToast('Máximo 6 capturas por ruta');
+        break;
+      }
+      try {
+        const src = await compressScreenshotFile(file);
+        state.editorScreenshots.push({ src, caption: `Paso ${state.editorScreenshots.length + 1}` });
+      } catch {
+        showToast('No se pudo procesar una imagen');
+      }
+    }
+    edScreenshotInput.value = '';
+    renderEditorScreenshots();
+  });
+
   function openEditorModal(routeId = null) {
     if (!isAppUnlocked()) {
       if (window.AulyaLicense) {
@@ -1001,6 +1195,7 @@
     }
     closeMobileDetailSheet();
     state.editingRouteId = routeId;
+    state.editorScreenshots = [];
     edPhasesList.innerHTML = '';
     document.getElementById('routeEditorForm').reset();
 
@@ -1016,6 +1211,10 @@
       document.getElementById('edDesc').value = route.description || '';
       document.getElementById('edKeywords').value = (route.keywords || []).join(', ');
       document.getElementById('edTip').value = route.tip || '';
+      document.getElementById('edVerifiedAt').value = route.verifiedAt || DEFAULT_VERIFIED_AT;
+      state.editorScreenshots = Array.isArray(route.screenshots)
+        ? route.screenshots.map((s) => ({ src: s.src, caption: s.caption || '' }))
+        : [];
 
       if (route.phases && route.phases.length) {
         setEditorMode('phases');
@@ -1029,10 +1228,12 @@
       document.getElementById('editorModalTitle').textContent = 'Añadir nueva ruta';
       document.getElementById('editorSubtitle').textContent = 'Se guarda al instante en tu dispositivo';
       setEditorMode('single');
+      document.getElementById('edVerifiedAt').value = todayISO();
       if (state.query.trim()) document.getElementById('edTitle').value = state.query.trim();
       if (state.category !== 'Todas') document.getElementById('edCategory').value = state.category;
     }
 
+    renderEditorScreenshots();
     editorModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
     setTimeout(() => document.getElementById('edTitle').focus(), 40);
@@ -1041,6 +1242,7 @@
   function closeEditorModal() {
     editorModal.classList.add('hidden');
     state.editingRouteId = null;
+    state.editorScreenshots = [];
     document.body.style.overflow = '';
   }
 
@@ -1056,6 +1258,7 @@
     const platform = document.getElementById('edPlatform').value;
     const description = document.getElementById('edDesc').value.trim();
     const tip = document.getElementById('edTip').value.trim();
+    const verifiedAt = document.getElementById('edVerifiedAt').value || todayISO();
     const keywords = document.getElementById('edKeywords').value
       .split(',')
       .map((k) => k.trim())
@@ -1088,6 +1291,10 @@
       }
     }
 
+    const screenshots = state.editorScreenshots
+      .filter((s) => s && s.src)
+      .map((s, idx) => ({ src: s.src, caption: (s.caption || '').trim() || `Paso ${idx + 1}` }));
+
     const payload = {
       title,
       category,
@@ -1097,6 +1304,8 @@
       ...(phases ? { phases } : { phases: undefined }),
       description,
       tip,
+      verifiedAt,
+      ...(screenshots.length ? { screenshots } : { screenshots: [] }),
       keywords: keywords.length ? keywords : [title, ...path]
     };
 
@@ -1133,6 +1342,123 @@
       render();
       showToast('Nueva ruta guardada');
     }
+  });
+
+  // =========================================================================
+  // Teacher Contributions Modal (Propose New Route or Report Change in Séneca)
+  // =========================================================================
+  const contributeModal = document.getElementById('contributeModal');
+  const contribNewBtn = document.getElementById('contribNewBtn');
+  const contribFixBtn = document.getElementById('contribFixBtn');
+
+  function setContribMode(mode) {
+    state.contribMode = mode;
+    const isFix = mode === 'fix';
+    contribNewBtn.classList.toggle('active', !isFix);
+    contribNewBtn.setAttribute('aria-selected', String(!isFix));
+    contribFixBtn.classList.toggle('active', isFix);
+    contribFixBtn.setAttribute('aria-selected', String(isFix));
+    document.getElementById('contributeTitle').textContent = isFix
+      ? 'Sugerir corrección en Séneca'
+      : 'Proponer nueva ruta';
+  }
+
+  function openContributeModal(mode = 'new', route = null, initialQuery = '') {
+    closeManageModal();
+    closeMobileDetailSheet();
+    document.getElementById('contributeForm').reset();
+    state.contribRouteId = route ? route.id : null;
+    setContribMode(mode);
+
+    const savedEmail = (window.AulyaLicense && window.AulyaLicense.getStatus().license?.email) || '';
+    if (savedEmail) document.getElementById('contribEmail').value = savedEmail;
+
+    if (route) {
+      document.getElementById('contribTitle').value = route.title || '';
+      document.getElementById('contribProfile').value = route.profile || 'Profesorado';
+      document.getElementById('contribPath').value = (route.path || []).join(' > ');
+      document.getElementById('contributeSubtitle').textContent = `Ruta #${route.id}`;
+    } else {
+      document.getElementById('contributeSubtitle').textContent = 'Aportaciones del profesorado · Base de conocimiento Aulya';
+      if (initialQuery) document.getElementById('contribTitle').value = initialQuery;
+    }
+
+    contributeModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('contribTitle').focus(), 40);
+  }
+
+  function closeContributeModal() {
+    contributeModal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  function buildContributionPayload() {
+    const title = document.getElementById('contribTitle').value.trim();
+    const profile = document.getElementById('contribProfile').value;
+    const email = document.getElementById('contribEmail').value.trim();
+    const pathArr = splitPathInput(document.getElementById('contribPath').value);
+    const notes = document.getElementById('contribNotes').value.trim();
+    const entry = {
+      type: state.contribMode === 'fix' ? 'correccion' : 'nueva_ruta',
+      routeId: state.contribRouteId || undefined,
+      title,
+      profile,
+      path: pathArr,
+      notes,
+      contributorEmail: email || undefined,
+      submittedAt: todayISO()
+    };
+    const text = [
+      `[${entry.type === 'correccion' ? 'CORRECCIÓN SÉNECA CLIC' : 'NUEVA RUTA SÉNECA CLIC'}]`,
+      `Tarea: ${entry.title}`,
+      `Perfil necesario: ${entry.profile}`,
+      `Ruta en Séneca: ${entry.path.join(' > ')}`,
+      entry.routeId ? `ID ruta existente: ${entry.routeId}` : null,
+      entry.notes ? `Detalles / cambios: ${entry.notes}` : null,
+      entry.contributorEmail ? `Propuesto por: ${entry.contributorEmail}` : null,
+      '',
+      '--- Bloque JSON para importar en Séneca Clic ---',
+      JSON.stringify(entry, null, 2)
+    ].filter((l) => l !== null).join('\n');
+    return { entry, text };
+  }
+
+  contribNewBtn.addEventListener('click', () => setContribMode('new'));
+  contribFixBtn.addEventListener('click', () => setContribMode('fix'));
+  document.getElementById('closeContributeBtn').addEventListener('click', closeContributeModal);
+  contributeModal.addEventListener('click', (e) => { if (e.target === contributeModal) closeContributeModal(); });
+  document.getElementById('openContributeFromManageBtn').addEventListener('click', () => openContributeModal('new'));
+  document.getElementById('openContributeFooterBtn').addEventListener('click', () => openContributeModal('new'));
+
+  document.getElementById('contribCopyBtn').addEventListener('click', () => {
+    const { entry, text } = buildContributionPayload();
+    if (!entry.title || !entry.path.length) {
+      showToast('Completa la tarea y la ruta con >');
+      return;
+    }
+    state.contributions.unshift(entry);
+    saveJSON(STORAGE_CONTRIBS, state.contributions.slice(0, 50));
+    copyText(text, 'Propuesta copiada para enviar');
+  });
+
+  document.getElementById('contributeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const { entry, text } = buildContributionPayload();
+    if (!entry.title || !entry.path.length) {
+      showToast('Completa la tarea y la ruta con >');
+      return;
+    }
+    state.contributions.unshift(entry);
+    saveJSON(STORAGE_CONTRIBS, state.contributions.slice(0, 50));
+    const to = (window.AULYA_LICENSE_CONFIG && window.AULYA_LICENSE_CONFIG.contributeEmail) || 'info@aulya.es';
+    const subject = encodeURIComponent(
+      `${entry.type === 'correccion' ? '[Corrección Séneca Clic]' : '[Nueva ruta Séneca Clic]'} ${entry.title}`
+    );
+    const body = encodeURIComponent(text);
+    closeContributeModal();
+    showToast('Aportación guardada · abriendo correo...');
+    window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
   });
 
   // =========================================================================
@@ -1347,8 +1673,10 @@
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
+      closeLightbox();
       closeMobileDetailSheet();
       closeEditorModal();
+      closeContributeModal();
       closeManageModal();
       closeLegalModal();
       searchInput.focus();
@@ -1357,7 +1685,9 @@
     }
 
     if (e.key === 'Escape') {
-      if (!editorModal.classList.contains('hidden')) closeEditorModal();
+      if (!lightboxModal.classList.contains('hidden')) closeLightbox();
+      else if (!contributeModal.classList.contains('hidden')) closeContributeModal();
+      else if (!editorModal.classList.contains('hidden')) closeEditorModal();
       else if (!detailModal.classList.contains('hidden')) closeMobileDetailSheet();
       else if (!manageModal.classList.contains('hidden')) closeManageModal();
       else if (!legalModal.classList.contains('hidden')) closeLegalModal();
@@ -1368,6 +1698,8 @@
     if (
       state.view === 'workspace' &&
       isDesktop() &&
+      lightboxModal.classList.contains('hidden') &&
+      contributeModal.classList.contains('hidden') &&
       editorModal.classList.contains('hidden') &&
       manageModal.classList.contains('hidden') &&
       legalModal.classList.contains('hidden') &&

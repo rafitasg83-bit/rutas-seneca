@@ -6,14 +6,12 @@ Buscador rápido, editable e instalable (PWA) del **Ecosistema Aulya** para enco
 
 ## Características
 
-- **131 rutas verificadas** (Evaluación, Punto de Recogida, Cuaderno de clase, LOMLOE, Asistencia, Convivencia, Orientación/PT-AL, Comunicaciones y PASEN, Permisos, Formación/CDD, Documentos y Firmas, FP/Empresa, Secretaría y Gestión Económica).
-- **Flujos multipaso interactivos** (por ejemplo: generar, visar con DIPA y publicar boletines en el Punto de Recogida).
-- **100% editable desde la propia app**:
-  - Crea rutas directas o procesos por fases con el botón **+ Nueva ruta**.
-  - Edita cualquier ruta existente (puedes restaurar la original cuando quieras).
-  - Exporta e importa copias en `.json` para guardar tus rutas o compartirlas con tu claustro.
-  - Copia el archivo `routes-data.js` actualizado en un clic si quieres fijar tus cambios para todos en este repositorio.
-- **PWA instalable y sin conexión**: funciona en iPhone, iPad, Android, Mac y Windows incluso sin internet.
+- **Base de conocimiento estructurada (131 rutas verificadas)** con sello de última comprobación para evitar rutas obsoletas.
+- **Buscador semántico en lenguaje natural** (*«Quiero cambiar el tutor de un alumno»*): diccionario de sinónimos docentes de Andalucía, lematización en español, tolerancia a erratas y detección de intención (100% determinista, sin alucinaciones).
+- **Ruta exacta + perfil necesario + flujos multipaso interactivos** con checklist paso a paso.
+- **Capturas de pantalla con zoom (lightbox)** adjuntables y comprimidas automáticamente desde móvil, iPad o PC.
+- **Aportaciones del profesorado**: cualquier docente puede proponer nuevas rutas o avisar si un menú ha cambiado en Séneca.
+- **Favoritos, 100% editable, exportación `.json` y PWA instalable sin conexión** adaptada a móvil, tablet y PC.
 
 ## Cómo añadir o editar rutas permanentemente para todos
 

@@ -20,5 +20,6 @@ window.AULYA_LICENSE_CONFIG = {
   },
   backendUrl: 'https://app.aulya.es',
   verifyEndpoint: '/api/suite/verify-access',
-  requestLicenseUrl: 'https://aulya.es/#contacto'
+  requestLicenseUrl: 'https://aulya.es/#contacto',
+  contributeEmail: 'info@aulya.es'
 };
