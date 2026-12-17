@@ -426,7 +426,7 @@
           </svg>
         </div>
         <h3>Ruta disponible con licencia Aulya</h3>
-        <p>Estás viendo el <strong>Modo Demo</strong> de Séneca Clic (9 rutas abiertas). Inicia sesión con tu cuenta <strong>@g.educaand.es</strong> o introduce el código de tu centro para desbloquear las 113 rutas completas y la edición personalizada.</p>
+        <p>Estás viendo el <strong>Modo Demo</strong> de Séneca Clic (9 rutas abiertas). Inicia sesión con tu cuenta <strong>@g.educaand.es</strong> o introduce el código de tu centro para desbloquear las ${BASE_ROUTES.length} rutas completas y la edición personalizada.</p>
         <div class="aulya-lock-actions">
           <button type="button" data-unlock-btn class="aulya-demo-btn-primary" style="height:36px;padding:0 16px;font-size:13px;">Acceder con @g.educaand.es / Código</button>
           <a href="https://aulya.es/#contacto" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration:none;height:36px;display:inline-flex;align-items:center;">Solicitar licencia →</a>
@@ -434,7 +434,7 @@
       `;
       lockBox.querySelector('[data-unlock-btn]').addEventListener('click', () => {
         if (window.AulyaLicense) {
-          window.AulyaLicense.openAuthModal(`Inicia sesión o activa tu código de centro para consultar la ruta «${route.title}» y las 113 rutas completas.`);
+          window.AulyaLicense.openAuthModal(`Inicia sesión o activa tu código de centro para consultar la ruta «${route.title}» y las ${BASE_ROUTES.length} rutas completas.`);
         }
       });
       container.appendChild(lockBox);

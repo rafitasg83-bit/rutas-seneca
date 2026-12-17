@@ -1,5 +1,5 @@
 // =========================================================================
-// Catálogo base de Séneca Clic (113 rutas verificadas)
+// Catálogo base de Séneca Clic (124 rutas verificadas)
 // © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 
@@ -3532,6 +3532,374 @@ window.SENECA_BASE_ROUTES = [
     "related": [
       "conciliacion-bancaria",
       "gestion-economica-facturas"
+    ]
+  },
+  {
+    "id": "comunicaciones-faltas-ipasen",
+    "title": "Revisar comunicaciones de faltas y justificaciones enviadas desde iPasen",
+    "category": "Asistencia y Alumnado",
+    "profile": "Tutoría",
+    "platform": "Web + iSéneca",
+    "path": [
+      "Alumnado",
+      "Seguimiento académico",
+      "Faltas de asistencia",
+      "Comunicaciones de faltas / Justificación de faltas"
+    ],
+    "description": "Permite consultar los avisos automáticos de ausencia remitidos a las familias y revisar, validar o rechazar las justificaciones enviadas por los tutores legales desde iPasen.",
+    "tip": "Las justificaciones enviadas desde iPasen aparecen marcadas como pendientes hasta que la tutoría las revisa y confirma.",
+    "keywords": [
+      "comunicaciones de faltas",
+      "avisos faltas",
+      "justificaciones ipasen",
+      "validar falta",
+      "avisos automaticos",
+      "familias faltas",
+      "ausencias ipasen"
+    ],
+    "related": [
+      "faltas-asistencia",
+      "justificar-faltas",
+      "resumen-faltas"
+    ]
+  },
+  {
+    "id": "entrevistas-acuerdos-tutoria",
+    "title": "Registrar entrevistas con familias, asistentes y acuerdos de tutoría",
+    "category": "Convivencia y Orientación",
+    "profile": "Tutoría",
+    "platform": "Web + iSéneca",
+    "path": [
+      "Alumnado",
+      "Seguimiento académico",
+      "Tutoría",
+      "Entrevistas / Visitas con familias"
+    ],
+    "description": "Anota la fecha, personas asistentes, temas tratados y acuerdos alcanzados en las reuniones individuales o grupales de tutoría con las familias.",
+    "tip": "Dejar constancia escrita de cada entrevista y sus acuerdos protege al profesorado y facilita el seguimiento compartido con el equipo docente y orientación.",
+    "keywords": [
+      "entrevistas familias",
+      "acuerdos tutoria",
+      "reunion tutoria",
+      "acta tutoria",
+      "asistentes reunion",
+      "seguimiento familias",
+      "entrevista individual",
+      "reunion grupal"
+    ],
+    "related": [
+      "citas-tutoria",
+      "observaciones-compartidas",
+      "compromisos-convivencia"
+    ]
+  },
+  {
+    "id": "notificaciones-medidas-convivencia",
+    "title": "Asignar medidas educativas/sanciones y notificar partes de convivencia a familias",
+    "category": "Convivencia y Orientación",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Alumnado",
+      "Gestión de la convivencia",
+      "Conductas contrarias / gravemente perjudiciales → Medidas educativas y Notificaciones"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Asignar medida correctora o sanción al parte registrado",
+        "path": [
+          "Alumnado",
+          "Alumnado",
+          "Gestión de la convivencia",
+          "Conductas contrarias / gravemente perjudiciales",
+          "Medidas educativas / Sanciones"
+        ],
+        "note": "Selecciona el incidente registrado, asigna la corrección según el Plan de Convivencia (tareas en aula de convivencia, suspensión de asistencia, etc.) y guarda el seguimiento."
+      },
+      {
+        "title": "Paso 2 · Generar documento oficial y notificar a la familia por iPasen",
+        "path": [
+          "Alumnado",
+          "Alumnado",
+          "Gestión de la convivencia",
+          "Notificaciones a familias / Comunicaciones iPasen"
+        ],
+        "note": "Emite el documento oficial de notificación del parte para firma/entrega o envíalo directamente a los tutores legales mediante iPasen."
+      }
+    ],
+    "description": "Gestiona las correcciones o medidas educativas derivadas de un parte de convivencia y genera la notificación oficial o aviso por iPasen a las familias.",
+    "tip": "Comprueba que las fechas de audiencia y cumplimiento de la medida quedan registradas correctamente conforme al ROF y al Plan de Convivencia del centro.",
+    "keywords": [
+      "medidas educativas",
+      "sanciones",
+      "notificacion parte",
+      "notificar familia parte",
+      "expulsion temporal",
+      "correcciones convivencia",
+      "ipasen parte",
+      "plan de convivencia"
+    ],
+    "related": [
+      "conductas-contrarias",
+      "conductas-graves",
+      "aula-convivencia",
+      "compromisos-convivencia"
+    ]
+  },
+  {
+    "id": "evaluacion-diagnostico",
+    "title": "Gestionar pruebas y resultados de Evaluación de Diagnóstico (4º EP / 2º ESO)",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Tutoría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Evaluación",
+      "Pruebas de evaluación / Evaluación de Diagnóstico"
+    ],
+    "description": "Acceso al módulo de Evaluación de Diagnóstico para descargar materiales, introducir respuestas/cuestionarios de contexto y consultar los informes de resultados del centro y del alumnado.",
+    "tip": "Disponible para los cursos evaluados (4º de Primaria y 2º de ESO) en las ventanas oficiales habilitadas por la Consejería.",
+    "keywords": [
+      "evaluacion de diagnostico",
+      "pruebas diagnostico",
+      "diagnostico 4 primaria",
+      "diagnostico 2 eso",
+      "cuestionarios contexto",
+      "resultados diagnostico",
+      "pruebas externas"
+    ],
+    "related": [
+      "perfil-competencial",
+      "indicadores-autoevaluacion"
+    ]
+  },
+  {
+    "id": "control-cierre-evaluaciones",
+    "title": "Controlar cierre de evaluaciones, notas pendientes y bloqueo de sesiones",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Evaluación",
+      "Convocatorias / Control de cierre de evaluaciones y Firma de actas"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Comprobar docentes con calificaciones pendientes",
+        "path": [
+          "Alumnado",
+          "Evaluación",
+          "Seguimiento de calificaciones / Alumnado sin calificar"
+        ],
+        "note": "Verifica qué materias o docentes tienen aún notas sin grabar antes de cerrar la convocatoria."
+      },
+      {
+        "title": "Paso 2 · Bloquear/desbloquear sesiones y firmar actas oficiales",
+        "path": [
+          "Alumnado",
+          "Evaluación",
+          "Sesiones de evaluación / Convocatorias de evaluación",
+          "Bloquear evaluación y Bandeja de firmas"
+        ],
+        "note": "Bloquea la convocatoria una vez celebradas las sesiones para evitar cambios accidentales y coordina la firma digital de las actas por el equipo directivo."
+      }
+    ],
+    "description": "Panel para Jefatura de Estudios y Dirección que permite detectar calificaciones pendientes, bloquear o reabrir sesiones de evaluación y supervisar la firma digital de actas.",
+    "tip": "Realiza siempre esta comprobación antes de abrir el candado del Punto de Recogida para evitar que salgan boletines con asignaturas en blanco.",
+    "keywords": [
+      "cierre evaluaciones",
+      "notas pendientes",
+      "bloquear evaluacion",
+      "desbloquear notas",
+      "sin calificar",
+      "jefatura evaluacion",
+      "control notas",
+      "firma actas direccion"
+    ],
+    "related": [
+      "fechas-publicacion-notas",
+      "sesiones-evaluacion",
+      "actillas-evaluacion",
+      "candado-punto-recogida"
+    ]
+  },
+  {
+    "id": "plan-centro-proyecto-educativo",
+    "title": "Consultar y actualizar el Plan de Centro (Proyecto Educativo, ROF, POAT y Memoria)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Plan de Centro",
+      "Proyecto Educativo / ROF / Proyecto de Gestión / Seguimiento y evaluación"
+    ],
+    "description": "Repositorio oficial del centro para consultar, subir y actualizar el Proyecto Educativo, el Reglamento de Organización y Funcionamiento (ROF), el Proyecto de Gestión, el POAT, el Plan de Convivencia y la Memoria de Autoevaluación.",
+    "tip": "Las modificaciones anuales del Plan de Centro aprobadas por Claustro y Consejo Escolar deben subirse y validarse antes del plazo de noviembre (y la Memoria de Autoevaluación en junio).",
+    "keywords": [
+      "plan de centro",
+      "proyecto educativo",
+      "rof",
+      "poat",
+      "proyecto de gestion",
+      "memoria autoevaluacion",
+      "plan de convivencia",
+      "documentos centro",
+      "seguimiento plan de centro"
+    ],
+    "related": [
+      "indicadores-autoevaluacion",
+      "organos-colegiados",
+      "repositorio-documental"
+    ]
+  },
+  {
+    "id": "elaboracion-gestion-horarios",
+    "title": "Elaborar, importar y validar los horarios del claustro y unidades",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Horarios",
+      "Elaboración / Gestión e importación de horarios"
+    ],
+    "description": "Módulo de Jefatura de Estudios para diseñar, editar, importar desde generadores externos (como Aulya o archivos XML compatibles) y validar los horarios lectivos y no lectivos de todo el profesorado y grupos.",
+    "tip": "Antes de importar horarios en septiembre, comprueba que las unidades, el cupo de profesorado y la asignación de materias estén completamente grabados en Séneca.",
+    "keywords": [
+      "elaborar horarios",
+      "gestion horarios",
+      "importar horarios",
+      "horario claustro",
+      "horario unidades",
+      "validar horario",
+      "jefatura horarios",
+      "xml horarios",
+      "aulya horarios"
+    ],
+    "related": [
+      "horario-personal",
+      "asignacion-tutorias-cargos",
+      "crear-unidades-asignar"
+    ]
+  },
+  {
+    "id": "guardias-sustituciones-profesorado",
+    "title": "Gestionar cuadrante de guardias, ausencias diarias y sustituciones internas",
+    "category": "Personal y Formación",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Guardias y sustituciones",
+      "Cuadrante de guardias / Ausencias del profesorado"
+    ],
+    "description": "Registra las ausencias diarias del profesorado del centro, consulta el cuadrante de guardias por tramo horario y asigna docentes de guardia o sustituciones internas.",
+    "tip": "Para permisos oficiales que requieran documentación (Anexo I, baja médica o asuntos propios) tramítalos también en Personal → Ausencias.",
+    "keywords": [
+      "guardias",
+      "cuadrante guardias",
+      "sustituciones",
+      "ausencias profesorado",
+      "cubrir guardia",
+      "bajas profesorado",
+      "jefatura guardias",
+      "sustituciones internas"
+    ],
+    "related": [
+      "resolver-permisos-direccion",
+      "permisos-licencias",
+      "horario-personal"
+    ]
+  },
+  {
+    "id": "asignacion-tutorias-cargos",
+    "title": "Asignar tutorías, coordinaciones, cargos directivos y materias al claustro",
+    "category": "Personal y Formación",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Personal",
+      "Personal del centro",
+      "Cargos directivos / Tutorías / Asignación de materias y unidades"
+    ],
+    "description": "Permite al Equipo Directivo asignar tutorías de grupo, coordinaciones de ciclo o departamento, jefaturas y el reparto de áreas o materias a cada docente del claustro.",
+    "tip": "Una asignación correcta de tutorías y materias es imprescindible para que cada docente vea sus grupos, pueda pasar lista, abrir su Cuaderno de clase y firmar actas.",
+    "keywords": [
+      "asignar tutorias",
+      "plantilla",
+      "cargos directivos",
+      "coordinaciones ciclo",
+      "jefaturas departamento",
+      "asignacion materias",
+      "reparto grupos",
+      "claustro seneca"
+    ],
+    "related": [
+      "elaboracion-gestion-horarios",
+      "grupos-alumnos",
+      "crear-unidades-asignar"
+    ]
+  },
+  {
+    "id": "cambio-unidad-optatividad",
+    "title": "Realizar cambio de unidad del alumnado y configurar materias optativas",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Matriculación",
+      "Relación de matrículas → Cambio de unidad / Materias optativas"
+    ],
+    "description": "Gestiona altas, bajas, traslados internos de grupo o clase y la configuración de materias optativas o Religión/Atención Educativa dentro de la matrícula de cada alumno.",
+    "tip": "Al cambiar a un alumno de unidad con el curso iniciado, revisa si ya tenía calificaciones o faltas grabadas en la unidad anterior para evitar desajustes en los boletines.",
+    "keywords": [
+      "cambio de unidad",
+      "cambiar clase alumno",
+      "optatividad",
+      "materias optativas",
+      "alta matricula",
+      "baja matricula",
+      "reparto grupos",
+      "censo alumnado"
+    ],
+    "related": [
+      "admision-matriculacion",
+      "crear-unidades-asignar",
+      "certificacion-matricula-religion"
+    ]
+  },
+  {
+    "id": "certificados-informes-inspeccion",
+    "title": "Emitir certificados de matrícula, estadísticas de absentismo e informes para Inspección",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Alumnado / Centro → Certificados de matrícula, Absentismo e Informes estadísticos"
+    ],
+    "description": "Extracción masiva de listados oficiales en PDF y Excel: certificados de matrícula, estadísticas de absentismo escolar, censos y datos consolidados solicitados por Secretaría o Inspección Educativa.",
+    "tip": "Todos los informes generados se procesan en segundo plano y quedan listos para descargar o enviar a Bandeja de firmas en Documentos → Documentos solicitados.",
+    "keywords": [
+      "generador informes",
+      "certificado matricula",
+      "estadisticas absentismo",
+      "inspeccion educativa",
+      "listados excel",
+      "listados pdf",
+      "documentos oficiales",
+      "datos consolidados"
+    ],
+    "related": [
+      "pedir-documentos",
+      "documentos-solicitados",
+      "resumen-faltas",
+      "indicadores-autoevaluacion"
     ]
   }
 ];
