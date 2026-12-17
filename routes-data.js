@@ -1,5 +1,5 @@
 // =========================================================================
-// Catálogo base de Séneca Clic (281 rutas verificadas)
+// Catálogo base de Séneca Clic (331 rutas verificadas)
 // © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 
@@ -8282,6 +8282,1477 @@ window.SENECA_BASE_ROUTES = [
       "formacion-cep",
       "formacion-grupos",
       "formacion-historial"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "lomloe-elaboradores-programaciones",
+    "title": "Asignar permisos para elaborar Programaciones Didácticas LOMLOE",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Evaluación",
+      "Currículo por competencias R.G. LOMLOE",
+      "Configuración",
+      "Elaboradores de programaciones didácticas"
+    ],
+    "description": "Autorizar a jefaturas de departamento, coordinaciones de ciclo o profesorado del claustro para editar y validar las Programaciones Didácticas LOMLOE en Séneca.",
+    "tip": "Ruta confirmada en la documentación formativa CEP de Andalucía sobre Currículo por Competencias LOMLOE. Sin esta asignación previa desde el perfil Dirección, los docentes solo podrán consultar las programaciones en modo lectura.",
+    "keywords": [
+      "elaboradores programaciones didacticas",
+      "permisos programaciones lomloe",
+      "no puedo editar programacion didactica",
+      "dar permiso programacion seneca",
+      "configuracion curriculo lomloe",
+      "jefe departamento programaciones"
+    ],
+    "related": [
+      "programaciones-lomloe",
+      "sda-lomloe",
+      "lomloe-trazabilidad-tecnicas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "lomloe-trazabilidad-tecnicas",
+    "title": "Configurar la trazabilidad y técnicas de evaluación del centro en LOMLOE",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Evaluación",
+      "Currículo por competencias R.G. LOMLOE",
+      "Situaciones de aprendizaje",
+      "Trazabilidad"
+    ],
+    "description": "Consultar y vincular la trazabilidad curricular entre competencias específicas, criterios de evaluación, saberes básicos y técnicas e instrumentos de evaluación en las Situaciones de Aprendizaje.",
+    "tip": "Ruta confirmada en los cursos oficiales CEP de Currículo por Competencias LOMLOE. Permite verificar que todos los criterios de la materia quedan cubiertos a lo largo del curso.",
+    "keywords": [
+      "trazabilidad lomloe",
+      "tecnicas de evaluacion seneca",
+      "trazabilidad situaciones de aprendizaje",
+      "comprobar criterios evaluados lomloe",
+      "instrumentos evaluacion curriculo",
+      "saberes basicos criterios"
+    ],
+    "related": [
+      "sda-lomloe",
+      "programaciones-lomloe",
+      "lomloe-elaboradores-programaciones"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "cuaderno-modelo-calificacion",
+    "title": "Configurar el Modelo de Calificación (Aritmética, Ponderada o Continua) en el Cuaderno",
+    "category": "Cuaderno de Clase",
+    "profile": "Profesorado",
+    "platform": "Séneca Web · iSéneca",
+    "path": [
+      "Alumnado",
+      "Cuaderno de clase",
+      "Parámetros",
+      "Modelo de calificación"
+    ],
+    "description": "Elegir cómo calcula automáticamente Séneca la calificación de cada criterio de evaluación: media aritmética de todas las actividades, ponderada o evaluación continua (última calificación).",
+    "tip": "Ruta confirmada en la Guía oficial del Cuaderno de Séneca. Conviene revisarlo al inicio de curso antes de trasladar la nota propuesta a las evaluaciones oficiales.",
+    "keywords": [
+      "modelo de calificacion cuaderno",
+      "evaluacion continua cuaderno seneca",
+      "media aritmetica criterios",
+      "media ponderada cuaderno",
+      "como calcula la nota el cuaderno",
+      "parametros cuaderno calificacion"
+    ],
+    "related": [
+      "cuaderno-config",
+      "cuaderno-trasladar-notas",
+      "cuaderno-calificar"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "evaluacion-diagnostico-actas-neae",
+    "title": "Subir actas de medidas y adaptaciones NEAE para la Evaluación de Diagnóstico",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Evaluación de diagnóstico",
+      "Actas"
+    ],
+    "description": "Adjuntar en Séneca las actas justificativas de las medidas de acceso, adaptaciones o exenciones aplicadas al alumnado NEAE participante en las pruebas de Evaluación de Diagnóstico.",
+    "tip": "Ruta confirmada en las Instrucciones de la Consejería sobre Evaluación de Diagnóstico (Portal de Evaluación Educativa). Debe realizarse junto al registro en Alumnado con adaptaciones de acceso.",
+    "keywords": [
+      "actas evaluacion diagnostico",
+      "subir acta neae diagnostico",
+      "justificar adaptaciones prueba diagnostico",
+      "evaluacion diagnostico 4 primaria 2 eso",
+      "actas medidas evaluacion diagnostico"
+    ],
+    "related": [
+      "evaluacion-diagnostico",
+      "evaluacion-diagnostico-adaptaciones",
+      "evaluacion-diagnostico-cambio-fecha"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "evaluacion-diagnostico-cambio-fecha",
+    "title": "Solicitar cambio de fecha de las pruebas de Evaluación de Diagnóstico",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Evaluación de diagnóstico",
+      "Solicitud de cambio de fecha"
+    ],
+    "description": "Solicitar autorización para modificar el día de aplicación de las pruebas de Evaluación de Diagnóstico (4.º de Primaria o 2.º de ESO) por coincidencia con festivo local o causa justificada.",
+    "tip": "Ruta confirmada en el Portal de Evaluación Educativa de la Junta de Andalucía. Requiere indicar el motivo oficial y respetar las fechas alternativas habilitadas por la Consejería.",
+    "keywords": [
+      "cambio de fecha evaluacion diagnostico",
+      "cambiar dia pruebas diagnostico",
+      "festivo local evaluacion diagnostico",
+      "aplazar prueba diagnostico",
+      "solicitud fecha diagnostico"
+    ],
+    "related": [
+      "evaluacion-diagnostico",
+      "evaluacion-diagnostico-actas-neae",
+      "evaluacion-diagnostico-cuadernillos-adaptados"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "evaluacion-diagnostico-cuadernillos-adaptados",
+    "title": "Descargar cuadernillos adaptados y audios de la Evaluación de Diagnóstico",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Utilidades",
+      "Repositorio documental",
+      "Evaluación de diagnóstico"
+    ],
+    "description": "Descargar los cuadernillos oficiales, archivos de audio de comprensión oral, transcripciones para discapacidad auditiva, PDFs editables y ampliaciones tipográficas de la Evaluación de Diagnóstico.",
+    "tip": "Ruta confirmada en el Portal de Evaluación Educativa. Los materiales se habilitan en el Repositorio Documental días antes de la aplicación de las pruebas para su custodia confidencial.",
+    "keywords": [
+      "descargar cuadernillos evaluacion diagnostico",
+      "audios evaluacion diagnostico",
+      "cuadernillos adaptados acs diagnostico",
+      "pdf editable diagnostico",
+      "repositorio evaluacion diagnostico",
+      "pruebas diagnostico descargar"
+    ],
+    "related": [
+      "evaluacion-diagnostico",
+      "evaluacion-diagnostico-adaptaciones",
+      "repositorio-documental"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "admision-anexo-ix-grabar",
+    "title": "Grabar solicitud de admisión fuera de plazo durante el curso (Anexo IX)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Admisión",
+      "Admisión (Anexo IX)"
+    ],
+    "description": "Registrar solicitudes extraordinarias de escolarización o cambio de centro una vez iniciado el curso escolar (Anexo IX) y adjuntar la documentación acreditativa (empadronamiento, libro de familia, etc.).",
+    "tip": "Ruta confirmada en Webcretaría y manuales de Escolarización. El impreso en blanco se obtiene en Documentos > Alumnado > Admisión > Impreso de solicitud de plaza en el procedimiento extraordinario (Anexo IX). De marzo a septiembre requiere autorización de la Oficina de Escolarización.",
+    "keywords": [
+      "anexo ix admision",
+      "admision fuera de plazo",
+      "escolarizacion durante el curso",
+      "nuevo alumno curso empezado",
+      "cambio de colegio a mitad de curso",
+      "solicitud extraordinaria admision",
+      "grabar anexo 9"
+    ],
+    "related": [
+      "admision-matriculacion",
+      "matricula-solicitar-traslado-andalucia",
+      "admision-adscripcion-ies-anexos"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "admision-adscripcion-ies-anexos",
+    "title": "Generar y comunicar a las familias la adscripción al IES del alumnado de 6.º (Anexos A, I y II)",
+    "category": "Comunicaciones y PASEN",
+    "profile": "Dirección / Secretaría",
+    "platform": "Séneca Web · iPasen",
+    "path": [
+      "Documentos",
+      "Alumnado",
+      "Admisión",
+      "Enseñanzas de 2.º ciclo de Ed. Infantil a Bachillerato",
+      "Comunicación PASEN de la adscripción autorizada (Anexo I o II)"
+    ],
+    "description": "Emitir y enviar por iPasen o en papel la convocatoria (Anexo A) y la comunicación oficial del instituto adscrito (Anexo I adscripción única o Anexo II múltiple) al alumnado que termina etapa.",
+    "tip": "Ruta confirmada en la Orden de 20 de febrero de 2020 y Webcretaría. Se tramita en la segunda quincena de febrero; el envío vía PASEN requiere firma digital de Dirección para dejar constancia de recepción.",
+    "keywords": [
+      "adscripcion al ies",
+      "anexo i adscripcion",
+      "anexo ii adscripcion multiple",
+      "anexo a convocatoria adscripcion",
+      "comunicar instituto adscrito 6 primaria",
+      "paso al instituto familias pasen"
+    ],
+    "related": [
+      "admision-anexo-ix-grabar",
+      "transito-centros",
+      "avisos-pasen"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "admision-infantil-0-3-reservas",
+    "title": "Gestionar reservas de plaza y plazas escolares en Primer Ciclo de Educación Infantil (0-3 años)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Admisión",
+      "Relación de reservas de plazas"
+    ],
+    "description": "Consultar las plazas ofertadas, grabar y validar las solicitudes de reserva de plaza del alumnado ya matriculado en Escuelas Infantiles y Centros de Educación Infantil de primer ciclo (0-3 años).",
+    "tip": "Ruta confirmada en el Manual oficial de Reserva de Plazas y Admisión del Primer Ciclo de Ed. Infantil. La planificación de puestos escolares del centro se consulta en Alumnado > Admisión > Plazas escolares del centro infantil.",
+    "keywords": [
+      "reserva de plaza infantil 0-3",
+      "primer ciclo educacion infantil admision",
+      "escuela infantil plazas escolares",
+      "guarderia junta andalucia seneca",
+      "relacion de reservas de plazas"
+    ],
+    "related": [
+      "admision-matriculacion",
+      "admision-anexo-ix-grabar",
+      "crear-unidades-asignar"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "matricula-eliminar-pendientes-superadas",
+    "title": "Eliminar materias pendientes ya superadas mediante cambios masivos en matrículas",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Matriculación",
+      "Relación de matrículas",
+      "Cambios masivos en las matrículas",
+      "Eliminar materias pendientes ya superadas"
+    ],
+    "description": "Corregir el error por el cual aparecen asignaturas del curso anterior como pendientes de calificación al promocionar antes de cerrar la evaluación ordinaria en junio.",
+    "tip": "Ruta confirmada en Webcretaría. Selecciona \"Sido presentadas en\" > elige el curso > Cambios masivos en las matrículas > elige la unidad y aplica \"Eliminar materias pendientes ya superadas\".",
+    "keywords": [
+      "eliminar materias pendientes ya superadas",
+      "cambios masivos matriculas",
+      "salen todas las asignaturas pendientes",
+      "error materias pendientes 1 evaluacion",
+      "quitar asignaturas pendientes superadas"
+    ],
+    "related": [
+      "pendientes-extraordinaria",
+      "admision-matriculacion",
+      "cambio-unidad-optatividad"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "matricula-solicitar-traslado-andalucia",
+    "title": "Solicitar el traslado de matrícula de un alumno desde otro centro de Andalucía",
+    "category": "Asistencia y Alumnado",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Matriculación",
+      "Relación de matrículas",
+      "Nueva matrícula",
+      "Solicitar el Traslado de Matrícula"
+    ],
+    "description": "Pedir formalmente el traslado del expediente y matrícula de un alumno procedente de otro centro andaluz una vez admitido su Anexo IX o solicitud de plaza.",
+    "tip": "Ruta confirmada en Webcretaría. Cuando el centro de origen confirme el traslado, entra en las materias de la matrícula del curso actual para verificar inglés, religión/valores o segundo idioma.",
+    "keywords": [
+      "solicitar traslado de matricula",
+      "pedir traslado alumno otro colegio",
+      "traer alumno de otro centro andalucia",
+      "nueva matricula traslado",
+      "traslado expediente entrada"
+    ],
+    "related": [
+      "matricula-confirmar-traslado-andalucia",
+      "admision-anexo-ix-grabar",
+      "admision-matriculacion"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "matricula-confirmar-traslado-andalucia",
+    "title": "Confirmar el traslado de matrícula de un alumno que se marcha a otro centro andaluz",
+    "category": "Asistencia y Alumnado",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Matriculación",
+      "Relación de expedientes",
+      "Ha solicitado su traslado a otro centro",
+      "Confirmar traslado"
+    ],
+    "description": "Aceptar y hacer efectivo el traslado de matrícula solicitado por el nuevo centro andaluz al que se cambia un alumno o alumna del colegio o instituto.",
+    "tip": "Ruta confirmada en Webcretaría. ANTES de confirmar, cumplimenta el Informe Personal por Traslado y el Anexo IV de gratuidad de libros; DESPUÉS, deja en blanco su Unidad en Detalle de matrícula para que no salga en las actas de notas.",
+    "keywords": [
+      "confirmar traslado de matricula",
+      "alumno se va a otro colegio",
+      "aceptar traslado expediente andalucia",
+      "dar de baja alumno traslado",
+      "desasignar unidad alumno trasladado"
+    ],
+    "related": [
+      "informe-traslado",
+      "matricula-solicitar-traslado-andalucia",
+      "matricula-traslado-fuera-andalucia"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "matricula-traslado-fuera-andalucia",
+    "title": "Tramitar el traslado de expediente y matrícula de un alumno fuera de Andalucía",
+    "category": "Asistencia y Alumnado",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Matriculación",
+      "Relación de expedientes",
+      "Cursa",
+      "Trasladar matrícula a un centro externo"
+    ],
+    "description": "Registrar la baja por traslado de un alumno o alumna que cambia de residencia y se matricula en un centro educativo de otra Comunidad Autónoma o del extranjero.",
+    "tip": "Ruta confirmada en Webcretaría. Tras ejecutar \"Trasladar matrícula a un centro externo\", accede a Relación de matrículas > Detalle de matrícula y deja el campo Unidad en blanco para evitar que figure en evaluaciones.",
+    "keywords": [
+      "traslado fuera de andalucia",
+      "trasladar matricula centro externo",
+      "alumno se muda otra comunidad autonoma",
+      "baja alumno se va extranjero",
+      "traslado expediente fuera andalucia"
+    ],
+    "related": [
+      "matricula-confirmar-traslado-andalucia",
+      "informe-traslado",
+      "admision-matriculacion"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "matricula-cambio-aula-especifica-fbo",
+    "title": "Activar F.B.O. y tramitar el cambio de modalidad a Aula Específica",
+    "category": "Convivencia y Orientación",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Planes de estudios",
+      "Cursos impartidos en el centro",
+      "Activar F.B.O. > Alumnado > Unidades > Anular matrícula ordinaria y matricular en F.B.O."
+    ],
+    "description": "Activar el curso de Formación Básica Obligatoria (F.B.O.) correspondiente a la edad del alumno, añadirlo a la unidad de Aula Específica, anular (sin borrar) su matrícula ordinaria y matricularlo en F.B.O.",
+    "tip": "Ruta confirmada en Webcretaría. IMPORTANTE: anula la matrícula de Primaria/ESO sin borrarla; además, el cambio da de baja automáticamente los Servicios Complementarios (comedor/aula matinal), por lo que deberás reactivarlos si los usa.",
+    "keywords": [
+      "matricular en aula especifica",
+      "cambio modalidad aula especifica",
+      "activar fbo formacion basica obligatoria",
+      "anular matricula primaria aula especifica",
+      "modalidad c escolarizacion neae"
+    ],
+    "related": [
+      "evaluacion-psicopedagogica-dictamen",
+      "censo-neae",
+      "admision-matriculacion"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "sscc-bonificaciones-incidencias",
+    "title": "Consultar incidencias en bonificaciones provisionales de Servicios Complementarios",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Servicios Complementarios del Plan de Ayuda a las Familias Andaluzas",
+      "Listado de personas solicitantes con alguna incidencia (NO PUBLICABLE)"
+    ],
+    "description": "Revisar qué familias presentan discrepancias fiscales o de datos en el cálculo de bonificaciones de Comedor, Aula Matinal o Extraescolares (que quedarían al 0 % si no subsanan).",
+    "tip": "Ruta confirmada en Webcretaría. Este listado es de uso interno (NO PUBLICABLE) y sirve para contactar con las familias durante el plazo de alegaciones de octubre.",
+    "keywords": [
+      "incidencias bonificaciones comedor",
+      "bonificacion 0 por ciento error",
+      "bonificaciones provisionales servicios complementarios",
+      "listado incidencias bonificaciones no publicable",
+      "alegaciones bonificacion comedor aula matinal"
+    ],
+    "related": [
+      "servicios-complementarios",
+      "sscc-solicitudes-conjuntas",
+      "sscc-listados-certificados"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-establecer-anio-ejercicio",
+    "title": "Establecer o cambiar el año del ejercicio económico activo en Séneca",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Establecer año del ejercicio económico"
+    ],
+    "description": "Seleccionar el ejercicio económico sobre el que se va a trabajar (del 1 de octubre al 30 de septiembre) para abrir el nuevo curso contable o consultar y cerrar el ejercicio anterior.",
+    "tip": "Ruta confirmada en Webcretaría. El campo \"Ejercicio económico activo\" aparece bloqueado en el resto de pantallas y solo puede modificarse desde esta opción.",
+    "keywords": [
+      "establecer anio ejercicio economico",
+      "cambiar ejercicio economico seneca",
+      "pasar al nuevo ejercicio contable",
+      "1 de octubre gestion economica",
+      "ejercicio economico activo"
+    ],
+    "related": [
+      "ge-asiento-apertura-ejercicio",
+      "ge-copiar-informacion-ejercicio-anterior",
+      "gestion-economica-facturas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-asiento-apertura-ejercicio",
+    "title": "Realizar el Asiento de Apertura del nuevo ejercicio económico (1 de octubre)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Apertura del ejercicio económico",
+      "Asiento de apertura"
+    ],
+    "description": "Grabar los saldos iniciales de banco, caja y remanentes (gastos corrientes e inversiones) al inicio del nuevo ejercicio económico y trasladar automáticamente los asientos no materializados.",
+    "tip": "Ruta confirmada en Webcretaría. La suma de remanentes (Consejería, Recursos Propios y Otras Entidades) debe coincidir con el saldo de banco más caja. Si se hace antes de cerrar el Anexo XI, se actualizará automáticamente al firmarlo.",
+    "keywords": [
+      "asiento de apertura ejercicio economico",
+      "abrir ejercicio economico 1 octubre",
+      "remanentes inicio ejercicio",
+      "saldos iniciales gestion economica",
+      "apertura contabilidad seneca"
+    ],
+    "related": [
+      "ge-establecer-anio-ejercicio",
+      "ge-copiar-informacion-ejercicio-anterior",
+      "ge-anexo-xi-cierre-ejercicio"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-copiar-informacion-ejercicio-anterior",
+    "title": "Copiar subcuentas, presupuestos y facturas pendientes del ejercicio económico anterior",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Apertura del ejercicio económico",
+      "Información del ejercicio anterior"
+    ],
+    "description": "Importar al nuevo ejercicio la estructura de subcuentas, proveedores, presupuestos, plantillas de asientos predefinidos, centros de gasto, cuadernos Q34/Q19 y facturas pendientes de pago.",
+    "tip": "Ruta confirmada en Webcretaría. Permite incluso replicar el presupuesto del curso pasado aplicando un porcentaje estimado de incremento y vincular facturas pendientes para pagarlas en el nuevo ejercicio.",
+    "keywords": [
+      "copiar informacion ejercicio anterior",
+      "importar subcuentas ejercicio anterior",
+      "arrastrar facturas sin pagar nuevo ejercicio",
+      "copiar presupuesto curso pasado",
+      "copiar cuadernos q34 q19"
+    ],
+    "related": [
+      "ge-asiento-apertura-ejercicio",
+      "ge-presupuesto-anexo-i-ii",
+      "gestion-economica-subcuentas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-presupuesto-anexo-i-ii",
+    "title": "Elaborar y generar los Presupuestos de Ingresos (Anexo I) y Gastos (Anexo II)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Presupuesto",
+      "Por subcuenta",
+      "Documentos > Gestión económica > Anexos > Presupuesto de Ingresos (Anexo I) / Gastos (Anexo II)"
+    ],
+    "description": "Planificar la previsión equilibrada de ingresos y gastos por subcuentas (hasta 4.º o 5.º nivel) y generar los Anexos I y II para su aprobación en Consejo Escolar antes del 31 de octubre y posterior ajuste.",
+    "tip": "Ruta confirmada en la Orden de 10 de mayo de 2006 y Webcretaría. La diferencia \"Total Ingresos + Remanentes - Gastos\" debe quedar en 0,00 € antes de validar. Una vez firmados por los dos claveros se archivan solos en el Repositorio Documental.",
+    "keywords": [
+      "presupuesto de ingresos anexo i",
+      "presupuesto de gastos anexo ii",
+      "elaborar presupuesto centro seneca",
+      "ajuste presupuestario consejo escolar",
+      "diferencia cero presupuesto",
+      "anexo 1 y anexo 2 gestion economica"
+    ],
+    "related": [
+      "ge-copiar-informacion-ejercicio-anterior",
+      "ge-estado-cuentas-limite-inventario-caja",
+      "ge-anexo-x-estado-cuentas-rendidas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-estado-cuentas-limite-inventario-caja",
+    "title": "Consultar saldo de caja y límite del 10 % en material inventariable (Estado de cuentas)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Actividad económica",
+      "Estado de cuentas",
+      "Al nivel de subcuentas"
+    ],
+    "description": "Comprobar en tiempo real el saldo disponible por subcuenta, verificar que el efectivo en caja (Grupo: Cuentas financieras) no supera el límite legal de 600 € y vigilar el tope del 10 % en adquisiciones inventariables.",
+    "tip": "Ruta confirmada en Webcretaría. Recuerda que está prohibido el saldo negativo en caja y que los libros de biblioteca (Anexo IX) no computan en el límite del 10 % de material inventariable.",
+    "keywords": [
+      "estado de cuentas subcuentas",
+      "limite 10 por ciento material inventariable",
+      "cuanto dinero hay en caja seneca",
+      "saldo caja 600 euros",
+      "comprobar presupuesto gastado subcuenta",
+      "cuentas financieras gestion economica"
+    ],
+    "related": [
+      "arqueo-caja",
+      "ge-presupuesto-anexo-i-ii",
+      "ge-anexo-viii-ix-inventario-biblioteca"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-anexo-iv-vii-registros-ingresos-gastos",
+    "title": "Generar los libros de Registro de Ingresos (Anexo IV) y Registro de Gastos (Anexo VII)",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Gestión económica",
+      "Anexos",
+      "Registro de Ingresos (Anexo IV) / Registro de Gastos (Anexo VII)"
+    ],
+    "description": "Obtener los libros contables cronológicos con todos los ingresos recibidos (libramientos GIRO, recursos propios, otras entidades) y los gastos desglosados por base imponible, IVA y subcuenta.",
+    "tip": "Ruta confirmada en Webcretaría. Son documentos consultivos de cierre y custodia en el centro (no se envían a Delegación ni se guardan automáticamente en el Repositorio Documental).",
+    "keywords": [
+      "anexo iv registro de ingresos",
+      "anexo vii registro de gastos",
+      "anexo 4 ingresos seneca",
+      "anexo 7 gastos seneca",
+      "libro contable ingresos gastos centro",
+      "dossier cierre contabilidad"
+    ],
+    "related": [
+      "ge-anexo-v-vi-movimientos-banco-caja",
+      "ge-anexo-x-estado-cuentas-rendidas",
+      "gestion-economica-facturas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-anexo-v-vi-movimientos-banco-caja",
+    "title": "Generar los registros de Movimientos en Cuenta Corriente (Anexo V) y Caja (Anexo VI)",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Gestión económica",
+      "Anexos",
+      "Registro de Movimientos en Cuenta Corriente (Anexo V) / Caja (Anexo VI)"
+    ],
+    "description": "Imprimir o exportar el registro cronológico de entradas y salidas de la cuenta corriente bancaria del centro (Anexo V) y de los movimientos en efectivo de caja (Anexo VI).",
+    "tip": "Ruta confirmada en Webcretaría. Sus saldos al 30 de septiembre deben cuadrar con las actas de Conciliación Bancaria (Anexo XII) y Arqueo de Caja (Anexo XIII) y pasan al asiento de apertura siguiente.",
+    "keywords": [
+      "anexo v cuenta corriente",
+      "anexo vi movimientos de caja",
+      "anexo 5 banco seneca",
+      "anexo 6 caja efectivo seneca",
+      "libro banco y caja centro",
+      "movimientos cuenta bancaria centro"
+    ],
+    "related": [
+      "conciliacion-bancaria",
+      "arqueo-caja",
+      "ge-anexo-iv-vii-registros-ingresos-gastos"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-anexo-viii-ix-inventario-biblioteca",
+    "title": "Generar los registros de Inventario Altas/Bajas (Anexos VIII y VIII bis) y Biblioteca (Anexo IX)",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Gestión económica",
+      "Anexos",
+      "Registro de Inventario (Anexos VIII, VIII bis y IX)"
+    ],
+    "description": "Emitir los libros oficiales de patrimonio del centro: altas de bienes inventariables (Anexo VIII), bajas de inventario (Anexo VIII bis) y registro de inventario de biblioteca (Anexo IX).",
+    "tip": "Ruta confirmada en Webcretaría (Instrucción 1/2021). Es obligatorio inventariar todo equipamiento tecnológico (salvo ratones, teclados y USB), todo bien ≥ 300,50 € IVA incluido y los libros asentados en la subcuenta LIBROS.",
+    "keywords": [
+      "anexo viii inventario altas",
+      "anexo viii bis bajas inventario",
+      "anexo ix inventario biblioteca",
+      "anexo 8 y 9 gestion economica",
+      "vincular factura inventario 300 euros",
+      "registro patrimonio centro"
+    ],
+    "related": [
+      "conciliacion-inventario",
+      "ge-estado-cuentas-limite-inventario-caja",
+      "biblioweb-catalogo"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-asientos-desglose-erroneos",
+    "title": "Detectar errores contables antes del cierre (Asientos con desglose erróneo)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Gestión económica",
+      "Asientos con desglose erróneos"
+    ],
+    "description": "Ejecutar el informe de control contable que detecta asientos o facturas cuyo importe no ha sido repartido completamente entre las subcuentas de gasto antes de emitir el Anexo X.",
+    "tip": "Ruta confirmada en Webcretaría. Conviene lanzarlo antes de llevar el Anexo X al Consejo Escolar para evitar descuadres al intentar cerrar el Anexo XI.",
+    "keywords": [
+      "asientos con desglose erroneo",
+      "errores contabilidad seneca",
+      "comprobar asientos antes cierre",
+      "descuadre anexo x",
+      "error subcuenta factura seneca"
+    ],
+    "related": [
+      "ge-anexo-x-estado-cuentas-rendidas",
+      "ge-anexo-xi-cierre-ejercicio",
+      "gestion-economica-facturas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-anexo-x-estado-cuentas-rendidas",
+    "title": "Generar el Anexo X (Estado de cuentas rendidas por el centro para el Consejo Escolar)",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Gestión económica",
+      "Anexos",
+      "Anexo X"
+    ],
+    "description": "Obtener la rendición de cuentas anual del ejercicio cerrado a 30 de septiembre (remanentes, ingresos, gastos y saldos finales) para presentar al Consejo Escolar antes del 31 de octubre.",
+    "tip": "Ruta confirmada en Webcretaría. Sale con marca BORRADOR hasta que se genera y cierra el Anexo XI; después se regenera sin marca de agua y se firma digitalmente por Secretaría y Dirección, quedando archivado en el Repositorio Documental.",
+    "keywords": [
+      "anexo x estado de cuentas",
+      "anexo 10 rendicion de cuentas",
+      "cuentas consejo escolar octubre",
+      "quitar marca borrador anexo x",
+      "resumen anual ingresos gastos centro"
+    ],
+    "related": [
+      "ge-anexo-xi-cierre-ejercicio",
+      "ge-asientos-desglose-erroneos",
+      "ge-presupuesto-anexo-i-ii"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-anexo-xi-cierre-ejercicio",
+    "title": "Generar y firmar el Anexo XI / XI Bis para cerrar el ejercicio económico",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Generación de Anexos",
+      "Generación Anexo XI"
+    ],
+    "description": "Certificar la aprobación del estado de cuentas por el Consejo Escolar (fecha de sesión, miembros constituidos, actuales, asistentes y votos) y cerrar oficialmente el ejercicio económico en Séneca.",
+    "tip": "Ruta confirmada en Webcretaría. Recuerda seleccionar el ejercicio económico que se cierra y grabar la fecha real del Consejo Escolar (≥ 1 de octubre). Mientras esté en borrador, pendiente de firma o validación se puede borrar y rehacer sin llamar a CAUCE.",
+    "keywords": [
+      "generacion anexo xi",
+      "anexo 11 cierre ejercicio economico",
+      "anexo xi bis",
+      "cerrar ejercicio economico seneca",
+      "certificado aprobacion cuentas consejo escolar",
+      "firmar anexo 11 claveros"
+    ],
+    "related": [
+      "ge-anexo-x-estado-cuentas-rendidas",
+      "ge-anexo-xi-especifico-justificaciones",
+      "ge-asiento-apertura-ejercicio"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-anexo-xi-especifico-justificaciones",
+    "title": "Generar el Anexo XI / XI Bis Específico de justificaciones de fondos finalistas",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Gestión Económica",
+      "Justificaciones específicas",
+      "Anexo XI / XI Bis Específico"
+    ],
+    "description": "Emitir y enviar a firma digital el certificado de justificación económica específica de programas con financiación finalista (gastos de ciclos formativos FP, Pacto de Estado, ACREDITA, ZTS, etc.).",
+    "tip": "Ruta confirmada en Webcretaría. A diferencia del resto de anexos contables, el Anexo XI/XI Bis Específico no está en Anexos generales sino dentro de Justificaciones específicas.",
+    "keywords": [
+      "anexo xi especifico",
+      "anexo 11 bis especifico",
+      "justificacion especifica fondos finalistas",
+      "justificacion pacto de estado seneca",
+      "justificacion gastos ciclos formativos",
+      "justificacion programa zts acredita"
+    ],
+    "related": [
+      "ge-anexo-xi-cierre-ejercicio",
+      "gestion-economica-adi-ecodigedu",
+      "ge-anexo-x-estado-cuentas-rendidas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-cuentas-corrientes-comunidad",
+    "title": "Grabar y copiar cuentas corrientes de personal, alumnado y familias para dietas o becas",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Actividad económica",
+      "Generación de Ficheros",
+      "Ficheros Bancarios",
+      "Gestión de Cuentas Corrientes"
+    ],
+    "description": "Registrar los IBAN de personal del centro, alumnado o tutores legales para agilizar asientos de dietas, desplazamientos, pagos Erasmus, becas AITE o anticipos de caja, y copiarlos al nuevo ejercicio.",
+    "tip": "Ruta confirmada en Webcretaría. Esta pantalla no se usa para proveedores comerciales (cuyo IBAN va en la ficha de Proveedores); permite copiar todas las cuentas bancarias del ejercicio anterior en un clic.",
+    "keywords": [
+      "gestion de cuentas corrientes",
+      "iban profesores dietas seneca",
+      "cuentas bancarias alumnado erasmus",
+      "copiar cuentas corrientes ejercicio anterior",
+      "pagos miembros comunidad educativa"
+    ],
+    "related": [
+      "ge-cuaderno-transferencias-q34",
+      "ge-copiar-informacion-ejercicio-anterior",
+      "proveedores-contratacion-pedidos"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-cuaderno-transferencias-q34",
+    "title": "Crear, añadir facturas y enviar al banco un Cuaderno de Transferencias Q34 (Editrán / Manual)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Actividad económica",
+      "Generación de Ficheros",
+      "Ficheros Bancarios",
+      "Órdenes de pago Q34"
+    ],
+    "description": "Agrupar facturas pendientes en una remesa bancaria Q34, enviarla automáticamente al banco vía Editrán (tras la firma de los dos claveros) o descargar el fichero manual y confirmar el abono masivo.",
+    "tip": "Ruta confirmada en Webcretaría. Al pulsar Confirmación del abono, Séneca marca como pagadas automáticamente todas las facturas incluidas. Si no usas Editrán, descarga también el PDF en Documentos > Gestión económica > Ficheros bancarios > Órdenes de pago (Q34).",
+    "keywords": [
+      "cuaderno transferencias q34",
+      "ordenes de pago q34",
+      "remesa facturas banco editran",
+      "pagar varias facturas a la vez seneca",
+      "confirmar abono q34",
+      "fichero bancario transferencias"
+    ],
+    "related": [
+      "ge-cuentas-corrientes-comunidad",
+      "gestion-economica-facturas",
+      "conciliacion-bancaria"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-fichero-aeat-modelo-190",
+    "title": "Generar, cerrar y registrar el fichero AEAT Modelo 190 (Retenciones de IRPF)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Actividad económica",
+      "Generación de ficheros",
+      "Ficheros AEAT",
+      "Retenciones de IRPF (190)"
+    ],
+    "description": "Crear el lote anual (año natural enero-diciembre) de perceptores con retención de IRPF, cerrar el candado y generar el documento para firma y registro telemático automático antes del 15 de enero.",
+    "tip": "Ruta confirmada en Webcretaría. Tras cerrar el candado, el documento a firmar se genera en Documentos > Gestión económica > Ficheros AEAT > Retenciones IRPF (190). El centro nunca lo presenta en Hacienda; lo tramita la Consejería.",
+    "keywords": [
+      "modelo 190 irpf seneca",
+      "retenciones irpf fichero aeat",
+      "declaracion anual irpf centro enero",
+      "cerrar candado modelo 190",
+      "ficheros aeat 190"
+    ],
+    "related": [
+      "ge-fichero-aeat-modelo-347",
+      "gestion-economica-facturas",
+      "bandeja-firmas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ge-fichero-aeat-modelo-347",
+    "title": "Generar, cerrar y registrar el fichero AEAT Modelo 347 (Pagos a Proveedores)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Actividad económica",
+      "Generación de ficheros",
+      "Ficheros AEAT",
+      "Pagos a Proveedores (347)"
+    ],
+    "description": "Cargar los pagos a proveedores realizados durante el año natural anterior (enero a diciembre), revisar importes trimestrales, cerrar el candado y firmar electrónicamente antes del 31 de enero.",
+    "tip": "Ruta confirmada en Webcretaría. Es obligatorio para todos los centros públicos. Una vez cerrado el candado, genera y firma el PDF en Documentos > Gestión económica > Ficheros AEAT > Pagos a Proveedores (347) y comprueba que aparece el Código de registro telemático.",
+    "keywords": [
+      "modelo 347 pagos proveedores seneca",
+      "fichero aeat 347",
+      "operaciones terceras personas centro",
+      "presentar 347 enero secretaria",
+      "cerrar candado modelo 347"
+    ],
+    "related": [
+      "ge-fichero-aeat-modelo-190",
+      "proveedores-contratacion-pedidos",
+      "bandeja-firmas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "moodle-solicitar-espacio-centro",
+    "title": "Activar el espacio Moodle Centros del centro educativo (Dirección)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Moodle Centros",
+      "Solicitar espacio Moodle"
+    ],
+    "description": "Solicitar cada curso escolar la creación y activación de la plataforma Moodle Centros del colegio o instituto para habilitar la Sala de Profesorado, el Punto de Encuentro y la creación de aulas.",
+    "tip": "Ruta confirmada en la Guía Básica oficial EDEA Moodle Centros (apdo. 2.1). Debe realizarlo un miembro del equipo directivo al inicio de curso con sus credenciales IdEA.",
+    "keywords": [
+      "activar moodle centros colegio",
+      "solicitar espacio moodle centro",
+      "habilitar moodle principio de curso",
+      "no aparece mi centro en moodle",
+      "moodle centros direccion"
+    ],
+    "related": [
+      "moodle-centros",
+      "moodle-asignar-rol-gestor",
+      "moodle-solicitar-espacio-personal"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "moodle-solicitar-espacio-personal",
+    "title": "Activar el espacio personal docente en Moodle Centros",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Moodle Centros",
+      "Solicitar espacio personal"
+    ],
+    "description": "Habilitar tu espacio de pruebas y repositorio personal en Moodle Centros para diseñar actividades, guardar bancos de preguntas y preparar aulas antes de llevarlas al alumnado.",
+    "tip": "Ruta confirmada en la Guía Básica oficial EDEA Moodle Centros (apdo. 2.1). Además, durante el primer trimestre suele mantenerse abierta la URL del curso anterior (centrosXX) para descargar copias de seguridad.",
+    "keywords": [
+      "solicitar espacio personal moodle",
+      "activar aula personal docente moodle",
+      "moodle personal pruebas",
+      "entrar moodle curso anterior",
+      "habilitar mi moodle centros"
+    ],
+    "related": [
+      "moodle-solicitar-espacio-centro",
+      "moodle-copia-seguridad-curso",
+      "moodle-centros"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "moodle-asignar-rol-gestor",
+    "title": "Asignar el rol Gestor o Creador de cursos en Moodle Centros",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Moodle Centros",
+      "Categoría del centro",
+      "Más",
+      "Permisos",
+      "Asignar Roles",
+      "Gestor"
+    ],
+    "description": "Conceder permisos de Gestor en Moodle Centros a la coordinación TDE o a docentes del equipo para que puedan crear cursos manuales, gestionar libros digitales y configurar el bloque de reservas MRBS.",
+    "tip": "Ruta confirmada en la Guía Básica oficial EDEA Moodle Centros Rol Gestor (apdo. 4). Por defecto solo el equipo directivo entra con rol Gestor al inicio de cada curso.",
+    "keywords": [
+      "asignar rol gestor moodle",
+      "dar permisos gestor moodle centros",
+      "hacer administrador moodle coordinador tde",
+      "creador de cursos moodle",
+      "permisos categoria centro moodle"
+    ],
+    "related": [
+      "moodle-solicitar-espacio-centro",
+      "moodle-mrbs-configurar-salas",
+      "moodle-libros-digitales-gestor"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "moodle-copia-seguridad-curso",
+    "title": "Realizar una copia de seguridad (.mbz) de un aula virtual en Moodle Centros",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Moodle Centros",
+      "Curso",
+      "Más",
+      "Reutilización de curso",
+      "Copia de seguridad"
+    ],
+    "description": "Exportar y descargar el archivo .mbz con los temas, tareas, cuestionarios y calificador de tu aula virtual antes del reinicio anual de Moodle Centros para reutilizarlo el próximo curso.",
+    "tip": "Ruta confirmada en la Guía Básica oficial EDEA Moodle Centros (apdo. 8). Para conservar intacta la configuración del calificador haz una copia completa pulsando \"Saltar al último paso\" (límite máximo: 2 GB).",
+    "keywords": [
+      "copia de seguridad moodle",
+      "descargar curso moodle mbz",
+      "guardar aula virtual para el ano que viene",
+      "reutilizacion de curso moodle",
+      "backup moodle centros"
+    ],
+    "related": [
+      "moodle-restaurar-importar-curso",
+      "moodle-solicitar-espacio-personal",
+      "moodle-centros"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "moodle-restaurar-importar-curso",
+    "title": "Restaurar una copia de seguridad o importar contenidos en un aula de Moodle Centros",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Moodle Centros",
+      "Curso",
+      "Más",
+      "Reutilización de curso",
+      "Restaurar / Importar"
+    ],
+    "description": "Subir un archivo .mbz a un aula virtual nueva creada con Gestión de Aulas (fusionando sin datos de usuarios) o importar actividades y calificador desde otro curso donde tengas permiso de edición.",
+    "tip": "Ruta confirmada en la Guía Básica oficial EDEA Moodle Centros (apdo. 9). Elige siempre \"Restaurar en este curso\" (sobre el aula ya creada con Gestión de Aulas) para mantener la sincronización de alumnado y notas con Séneca.",
+    "keywords": [
+      "restaurar curso moodle",
+      "subir archivo mbz moodle centros",
+      "importar contenidos otro curso moodle",
+      "recuperar curso del ano pasado moodle",
+      "importar calificador moodle"
+    ],
+    "related": [
+      "moodle-copia-seguridad-curso",
+      "moodle-activar-aula",
+      "moodle-exportar-notas-seneca"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "moodle-dividir-curso-grupos",
+    "title": "Configurar Grupos separados o dividir un curso en varias aulas de Moodle Centros",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Moodle Centros",
+      "Curso",
+      "Configuración",
+      "Grupos",
+      "Grupos separados"
+    ],
+    "description": "Trabajar con varias unidades del mismo nivel (por ejemplo 1.º A y 1.º B) dentro de un único curso sincronizado con Séneca separando entregas, foros y calificaciones por grupo.",
+    "tip": "Ruta confirmada en la Guía Básica oficial EDEA Moodle Centros (apdo. 4.1). Se recomienda usar Grupos separados en el aula de Gestión de Aulas; si un gestor crea cursos manuales por separado, se pierde la sincronización automática y la exportación de notas a Séneca.",
+    "keywords": [
+      "dividir curso varios grupos moodle",
+      "grupos separados moodle centros",
+      "separar 1 a y 1 b en moodle",
+      "dos clases mismo curso moodle",
+      "configurar grupos aula virtual"
+    ],
+    "related": [
+      "moodle-centros",
+      "moodle-sincronizacion",
+      "moodle-exportar-notas-seneca"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "moodle-mrbs-configurar-salas",
+    "title": "Configurar áreas, salas y periodos en el bloque Reserva de Salas (MRBS) de Moodle Centros",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Moodle Centros",
+      "Sala de profesorado",
+      "Bloque Reserva de Salas (MRBS)",
+      "Administrador",
+      "Áreas / Salas / Períodos"
+    ],
+    "description": "Dar de alta edificios o categorías (Áreas), aulas específicas, bibliotecas o carros de Chromebooks (Salas) y definir los tramos horarios del centro para que el claustro pueda reservarlos online.",
+    "tip": "Ruta confirmada en la Guía Básica oficial EDEA Moodle Centros Rol Gestor (apdo. 11.1). Solo usuarios con rol Gestor ven el panel Administrador del bloque MRBS en la Sala de Profesorado.",
+    "keywords": [
+      "configurar mrbs moodle",
+      "crear salas reserva moodle centros",
+      "dar de alta carros chromebooks mrbs",
+      "bloque reserva de salas administrador",
+      "configurar tramos horarios mrbs"
+    ],
+    "related": [
+      "moodle-mrbs-reservar-espacio",
+      "moodle-asignar-rol-gestor",
+      "espacios-consulta"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "moodle-mrbs-reservar-espacio",
+    "title": "Reservar un aula, carro de portátiles o espacio común en Moodle Centros (MRBS)",
+    "category": "Centro y Secretaría",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Moodle Centros",
+      "Sala de profesorado",
+      "Bloque Reserva de Salas (MRBS)",
+      "Seleccionar área y fecha",
+      "Pulsar ⊕"
+    ],
+    "description": "Reservar el aula de informática, salón de actos, biblioteca, carro de tablets o cualquier recurso compartido del centro para una o varias horas, incluso con repetición semanal.",
+    "tip": "Ruta confirmada en la Guía Básica oficial EDEA Moodle Centros Rol Docente (apdo. 10.1). Elige el Área y el día en el calendario, pulsa el icono ⊕ en la franja libre y completa descripción y duración.",
+    "keywords": [
+      "reservar aula informatica moodle",
+      "reservar carro portatiles mrbs",
+      "reserva de salas sala profesorado",
+      "reservar biblioteca salon actos",
+      "mrbs moodle centros"
+    ],
+    "related": [
+      "moodle-mrbs-configurar-salas",
+      "espacios-consulta",
+      "moodle-centros"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "moodle-libros-digitales-gestor",
+    "title": "Actualizar catálogo editorial e importar licencias CSV de libros digitales en Moodle Centros",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Moodle Centros",
+      "Área personal",
+      "Bloque Gestión de Libros Digitales",
+      "Comprobar catálogo / Importar credenciales"
+    ],
+    "description": "Sincronizar manualmente el catálogo Marsupial de cada editorial, cargar de forma masiva las licencias digitales mediante archivo CSV y asignar o editar claves en Gestionar credenciales.",
+    "tip": "Ruta confirmada en la Guía Básica oficial EDEA Moodle Centros Rol Gestor (apdo. 12). Evita que cada alumno tenga que teclear su licencia individualmente al entrar a los contenidos editoriales.",
+    "keywords": [
+      "gestion de libros digitales moodle",
+      "importar licencias libros csv moodle",
+      "actualizar catalogo editorial marsupial",
+      "gestionar credenciales libros digitales",
+      "cargar claves editoriales moodle"
+    ],
+    "related": [
+      "moodle-libros-digitales-docente",
+      "moodle-asignar-rol-gestor",
+      "cheque-libro"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "moodle-libros-digitales-docente",
+    "title": "Añadir libros digitales editoriales (Mis libros) y Contenido Remoto a un curso Moodle",
+    "category": "Cuaderno de Clase",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Moodle Centros",
+      "Área personal",
+      "Bloque Mis Libros > Añadir",
+      "Curso > Añadir actividad o recurso > Contenido Remoto"
+    ],
+    "description": "Vincular tu licencia editorial por ISBN en el bloque Mis Libros e insertar unidades o actividades interactivas de la editorial dentro de tus aulas virtuales usando el recurso Contenido Remoto.",
+    "tip": "Ruta confirmada en la Guía Básica oficial EDEA Moodle Centros Rol Docente (apdo. 6.12). Si el bloque Mis Libros no aparece en el lateral derecho, activa Edición y pulsa Agregar un Bloque > Mis Libros.",
+    "keywords": [
+      "anadir libro digital moodle",
+      "bloque mis libros moodle",
+      "contenido remoto editorial moodle",
+      "meter licencia isbn libro moodle",
+      "actividades libro editorial aula virtual"
+    ],
+    "related": [
+      "moodle-libros-digitales-gestor",
+      "moodle-centros",
+      "moodle-exportar-notas-seneca"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "moodle-webex-videoconferencia",
+    "title": "Crear una sala de videoconferencia Webex educativa desde Moodle Centros",
+    "category": "Comunicaciones y PASEN",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Moodle Centros",
+      "Curso",
+      "Activar edición",
+      "Añadir actividad o recurso",
+      "Herramienta externa (Webex) > New Meeting"
+    ],
+    "description": "Habilitar tu licencia corporativa Webex (IdEA@educaand.es sin la \"g\") y programar sesiones de videoconferencia o tutorías online dentro de un curso, la Sala de Profesorado o el Punto de Encuentro.",
+    "tip": "Ruta confirmada en la Guía Básica oficial EDEA Moodle Centros Rol Docente (apdo. 7.1). Webex viene preinstalado en Sala de Profesorado y Punto de Encuentro; en el resto de aulas se añade como Herramienta externa.",
+    "keywords": [
+      "videoconferencia webex moodle",
+      "crear reunion webex educaand",
+      "sala videoconferencia tutoria online",
+      "herramienta externa webex moodle",
+      "licencia webex junta andalucia"
+    ],
+    "related": [
+      "moodle-centros",
+      "citas-tutoria",
+      "correo-educaand"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "auxiliares-conversacion-incorporacion",
+    "title": "Grabar la incorporación y fecha de llegada de Auxiliares de Conversación en Séneca",
+    "category": "Personal y Formación",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Personal",
+      "Incorporaciones",
+      "Seleccionar Auxiliar de Conversación",
+      "Sí (fecha de llegada)"
+    ],
+    "description": "Registrar oficialmente en Séneca la fecha efectiva de incorporación de la persona Auxiliar de Conversación al centro para activar su alta administrativa y tramitación de pagos.",
+    "tip": "Ruta confirmada en las FAQs oficiales de Auxiliares de Conversación (Portal de Programas Internacionales). Es un trámite imprescindible el mismo día en que la persona auxiliar se presenta en el centro.",
+    "keywords": [
+      "incorporacion auxiliar de conversacion",
+      "fecha llegada auxiliar conversacion seneca",
+      "dar de alta auxiliar conversacion",
+      "personal incorporaciones auxiliar",
+      "bilinguismo auxiliar conversacion"
+    ],
+    "related": [
+      "auxiliares-conversacion-cargar-cupo",
+      "bilingue-memoria-anual",
+      "personal-datos-contacto"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "auxiliares-conversacion-cargar-cupo",
+    "title": "Consultar financiación y cargar Auxiliares de Conversación en el centro",
+    "category": "Personal y Formación",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Personal",
+      "Personal del centro",
+      "Auxiliares de Conversación",
+      "Adjudicación Provisional",
+      "Cargar Auxiliares"
+    ],
+    "description": "Comprobar la adjudicación provisional y el cupo de financiación asignado al centro para Auxiliares de Conversación y cargarlos en el listado de personal del curso.",
+    "tip": "Ruta confirmada en las FAQs oficiales de Auxiliares de Conversación (Programas Internacionales). Para abonarles desde Gestión Económica crea la subcuenta en Gastos diversos > Transferencias a familias e instituciones sin ánimo de lucro.",
+    "keywords": [
+      "cargar auxiliares de conversacion",
+      "adjudicacion provisional auxiliares",
+      "cupo financiacion auxiliares conversacion",
+      "subcuenta pago auxiliar conversacion",
+      "ver auxiliar asignado al centro"
+    ],
+    "related": [
+      "auxiliares-conversacion-incorporacion",
+      "gestion-economica-subcuentas",
+      "bilingue-memoria-anual"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "biblioweb-lector-reservas-desideratas",
+    "title": "Gestionar préstamos propios, reservas y desideratas en BiblioWeb desde Séneca o PASEN",
+    "category": "Comunicaciones y PASEN",
+    "profile": "Profesorado",
+    "platform": "Séneca Web · iPasen",
+    "path": [
+      "BiblioWeb Séneca (Séneca Profesorado / PASEN Alumnado y Familias)",
+      "Biblioteca",
+      "Reservas / Desideratas / Mis préstamos"
+    ],
+    "description": "Consultar tus préstamos activos e historial lector, reservar ejemplares del catálogo escolar, valorar libros y proponer nuevas adquisiciones (desideratas) a la biblioteca del centro.",
+    "tip": "Ruta confirmada en el Portal oficial de Lectura y Bibliotecas Escolares (Junta de Andalucía). El equipo directivo asigna además los perfiles Bibliotecario/a y Ayudante bibliotecario/a en Personal > Personal del centro > Asignación de perfiles.",
+    "keywords": [
+      "desideratas biblioweb",
+      "reservar libro biblioteca pasen",
+      "mis prestamos biblioweb seneca",
+      "portal publico biblioteca escolar",
+      "perfil bibliotecario ayudante bibliotecario"
+    ],
+    "related": [
+      "biblioweb-catalogo",
+      "biblioweb-prestamo",
+      "biblioweb-lectores"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ipasen-recuperar-clave-idea-alumnado",
+    "title": "Recuperar la contraseña IdEA del alumnado para Moodle Centros desde iPasen",
+    "category": "Comunicaciones y PASEN",
+    "profile": "Tutoría",
+    "platform": "Séneca Web · iPasen",
+    "path": [
+      "iPasen",
+      "Comunicaciones",
+      "Mensaje Administrador PASEN (Usuarios y contraseñas del alumnado)",
+      "Restablecer contraseña"
+    ],
+    "description": "Indicar a las familias cómo consultar el usuario IdEA de sus hijos/as en el mensaje automático fijado por el Administrador PASEN o restablecer la clave olvidada para acceder a Moodle Centros.",
+    "tip": "Ruta confirmada en el Manual oficial de Credenciales del alumnado en PASEN/iPasen. La clave IdEA del alumnado sirve tanto para iPasen alumnado como para Moodle Centros y el correo @g.educaand.es.",
+    "keywords": [
+      "recuperar contrasena idea alumno",
+      "clave moodle alumno ipasen",
+      "donde ver usuario idea hijo pasen",
+      "administrador pasen usuarios y contrasenas",
+      "alumno no puede entrar moodle centros"
+    ],
+    "related": [
+      "credenciales-pasen",
+      "usuarios-pasen-clave",
+      "moodle-revisar-enrolamiento"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "portal-docente-solicitud-sexenios",
+    "title": "Pedir y solicitar el reconocimiento de sexenios en Portal Docente",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Portal Docente",
+    "path": [
+      "Portal Docente",
+      "Trámites",
+      "Solicitud de sexenios"
+    ],
+    "description": "Tramitar telemáticamente el reconocimiento y cobro del complemento de formación permanente (sexenios) en el Portal Docente tras cumplir 6 años de servicio y las 60 horas de formación homologada requeridas.",
+    "tip": "Ruta confirmada en el Portal del Profesorado de la Junta de Andalucía. Requiere identificación con certificado digital, Cl@ve o usuario IdEA + DIPA, y comprueba antes tus horas en Personal > Actividad formativa.",
+    "keywords": [
+      "pedir sexenio en portal docente",
+      "solicitar sexenio andalucia",
+      "pedir sexenios portal docente",
+      "complemento formacion permanente 60 horas",
+      "reconocimiento sexenio profesorado",
+      "tramite sexenios junta andalucia"
+    ],
+    "related": [
+      "portal-docente",
+      "formacion-historial",
+      "tarjeta-dipa"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "portal-docente-jubilacion-voluntaria",
+    "title": "Tramitar la solicitud de jubilación voluntaria anticipada (Clases Pasivas)",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Portal Docente",
+    "path": [
+      "Portal Docente",
+      "Trámites",
+      "Jubilación voluntaria"
+    ],
+    "description": "Presentar de forma electrónica la solicitud de jubilación voluntaria anticipada del personal funcionario docente (régimen de Clases Pasivas) dentro del plazo oficial establecido cada curso.",
+    "tip": "Ruta confirmada en el Portal del Profesorado de la Junta de Andalucía. El plazo ordinario suele abrirse entre enero y febrero para jubilarse a 31 de agosto del curso escolar en vigor.",
+    "keywords": [
+      "jubilacion voluntaria docente andalucia",
+      "pedir jubilacion anticipada clases pasivas",
+      "solicitud jubilacion portal docente",
+      "jubilarse a los 60 maestro profesor",
+      "tramite jubilacion voluntaria"
+    ],
+    "related": [
+      "portal-docente",
+      "portal-docente-solicitud-sexenios",
+      "datos-personales"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "secretaria-virtual-beca-adriano",
+    "title": "Solicitar o presentar alegaciones a la Beca Adriano (Bachillerato y FP)",
+    "category": "Asistencia y Alumnado",
+    "profile": "Tutoría",
+    "platform": "Solo Web",
+    "path": [
+      "Secretaría Virtual de los Centros Educativos",
+      "Solicitudes",
+      "Beca Adriano"
+    ],
+    "description": "Cumplimentar la solicitud, consultar el estado o presentar alegaciones y recursos de la Beca Adriano dirigida a alumnado de Bachillerato, FP de Grado Medio/Superior o Enseñanzas Artísticas que no alcanza la nota de la beca general.",
+    "tip": "Ruta confirmada en el Portal de Becas y Ayudas de la Consejería de Desarrollo Educativo. Se tramita online con clave iANDe, certificado digital o Cl@ve en la Secretaría Virtual.",
+    "keywords": [
+      "beca adriano andalucia",
+      "solicitar beca adriano secretaria virtual",
+      "alegaciones beca adriano",
+      "ayuda bachillerato grado medio superior",
+      "consultar estado beca adriano"
+    ],
+    "related": [
+      "secretaria-virtual-beca-6000",
+      "secretaria-virtual-ayuda-transporte",
+      "clave-iande"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "secretaria-virtual-acredita",
+    "title": "Inscribirse o presentar alegaciones en el procedimiento ACREDITA (FP)",
+    "category": "FP y Empresa",
+    "profile": "Orientación / PT-AL",
+    "platform": "Solo Web",
+    "path": [
+      "Secretaría Virtual de los Centros Educativos",
+      "Solicitudes",
+      "ACREDITA"
+    ],
+    "description": "Orientar e inscribir a personas adultas en el procedimiento permanente de evaluación y acreditación de competencias profesionales adquiridas por experiencia laboral o formación no formal (Andalucía Acredita).",
+    "tip": "Ruta confirmada en la Secretaría Virtual de los Centros Educativos (procedimiento permanente abierto todo el año). Permite también presentar documentación de subsanación y alegaciones.",
+    "keywords": [
+      "procedimiento acredita andalucia",
+      "acreditar competencias profesionales experiencia laboral",
+      "inscripcion acredita secretaria virtual",
+      "alegaciones acredita fp",
+      "convalidar experiencia laboral fp"
+    ],
+    "related": [
+      "fp-curriculo-competencias",
+      "fp-dual-proyectos",
+      "consejo-orientador"
     ],
     "status": "verified",
     "verifiedAt": "2026-12-17"
