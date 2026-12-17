@@ -5,7 +5,7 @@
 window.AULYA_LICENSE_CONFIG = {
   appId: 'seneca',
   appName: 'Séneca Clic',
-  iconUrl: './icons/icon-192.png',
+  iconUrl: './icons/icon-192.png?v=12',
   demoModeEnabled: true,
   demoBannerText: '9 de 113 rutas disponibles gratis · Desbloquea el catálogo completo con tu cuenta @g.educaand.es',
   demoModalHeadline: 'Desbloquea las 113 rutas de Séneca Clic',

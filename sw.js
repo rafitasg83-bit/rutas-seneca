@@ -1,4 +1,4 @@
-const CACHE_NAME = 'seneca-clic-v11';
+const CACHE_NAME = 'seneca-clic-v12';
 const ASSETS = [
   './',
   './index.html',
@@ -8,10 +8,10 @@ const ASSETS = [
   './aulya-license.js?v=11',
   './routes-data.js?v=11',
   './app.js?v=11',
-  './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './manifest.webmanifest?v=12',
+  './icons/icon-192.png?v=12',
+  './icons/icon-512.png?v=12',
+  './icons/apple-touch-icon.png?v=12'
 ];
 
 self.addEventListener('install', (event) => {
