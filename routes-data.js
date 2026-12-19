@@ -1,5 +1,5 @@
 // =========================================================================
-// Catálogo base de Séneca Clic (331 rutas verificadas)
+// Catálogo base de Séneca Clic (344 rutas verificadas)
 // © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 
@@ -9756,5 +9756,393 @@ window.SENECA_BASE_ROUTES = [
     ],
     "status": "verified",
     "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "biblioweb-tipos-fondos",
+    "title": "Consultar y gestionar los tipos de fondos de la biblioteca",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Biblioteca",
+      "Gestión del catálogo",
+      "Tipos de fondos"
+    ],
+    "description": "Consulta, filtra, añade y modifica los tipos utilizados para clasificar los fondos bibliográficos de la biblioteca.",
+    "tip": "Ruta expresamente indicada en el Manual de Gestión de Bibliotecas Escolares de Séneca, versión 1.4, apartado 3.2.1, página 17. El manual describe la consulta y gestión de los tipos de fondos. La disponibilidad depende del perfil bibliotecario asignado.",
+    "keywords": [
+      "biblioteca",
+      "tipos de fondos",
+      "catalogación",
+      "clasificación bibliográfica"
+    ],
+    "related": [
+      "biblioweb-catalogo-ejemplares",
+      "biblioweb-catalogo"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "sources": [
+      "https://www.ipepsevilla.es/pub/guiaprofesorado/Manual_gestion_bibliotecas_escolares_V4.pdf"
+    ]
+  },
+  {
+    "id": "biblioweb-catalogo-ejemplares",
+    "title": "Consultar el catálogo de ejemplares de la biblioteca",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Biblioteca",
+      "Gestión del catálogo",
+      "Catálogo"
+    ],
+    "description": "Consulta y filtra los ejemplares registrados en la biblioteca por código, título, ISBN, autor, tipo, estado, ubicación y disponibilidad.",
+    "tip": "Ruta expresamente indicada en el Manual de Gestión de Bibliotecas Escolares de Séneca, versión 1.4, apartado 4.1, página 36. La pantalla Catálogo muestra el listado de ejemplares y sus filtros. La disponibilidad depende del perfil bibliotecario asignado.",
+    "keywords": [
+      "biblioteca",
+      "catálogo",
+      "ejemplares",
+      "buscar libros",
+      "ISBN",
+      "disponibilidad"
+    ],
+    "related": [
+      "biblioweb-tipos-fondos",
+      "biblioweb-gestion-prestamos",
+      "biblioweb-catalogo"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "sources": [
+      "https://www.ipepsevilla.es/pub/guiaprofesorado/Manual_gestion_bibliotecas_escolares_V4.pdf"
+    ]
+  },
+  {
+    "id": "biblioweb-gestion-prestamos",
+    "title": "Consultar y gestionar los préstamos de la biblioteca",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Biblioteca",
+      "Gestión de préstamos"
+    ],
+    "description": "Accede al listado de préstamos activos, aplica filtros y consulta el detalle y el estado de cada préstamo. La pantalla permite incluir el histórico.",
+    "tip": "Ruta expresamente indicada en el Manual de Gestión de Bibliotecas Escolares de Séneca, versión 1.4, apartado 6.2, página 75. El manual describe el listado de préstamos y sus filtros. La disponibilidad depende del perfil bibliotecario asignado.",
+    "keywords": [
+      "biblioteca",
+      "préstamos",
+      "devoluciones",
+      "préstamos activos",
+      "histórico"
+    ],
+    "related": [
+      "biblioweb-prestamo",
+      "biblioweb-devolucion",
+      "biblioweb-gestion-reservas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "sources": [
+      "https://www.ipepsevilla.es/pub/guiaprofesorado/Manual_gestion_bibliotecas_escolares_V4.pdf"
+    ]
+  },
+  {
+    "id": "biblioweb-gestion-reservas",
+    "title": "Consultar y gestionar las reservas de la biblioteca",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Biblioteca",
+      "Gestión de reservas"
+    ],
+    "description": "Consulta las reservas activas, filtra por fecha, ejemplar o lector y accede al detalle y estado de cada reserva.",
+    "tip": "Ruta expresamente indicada en el Manual de Gestión de Bibliotecas Escolares de Séneca, versión 1.4, apartado 7.2, página 88. El manual describe el listado de reservas y sus filtros. La disponibilidad depende del perfil bibliotecario asignado.",
+    "keywords": [
+      "biblioteca",
+      "reservas",
+      "reservar libros",
+      "gestión de reservas"
+    ],
+    "related": [
+      "biblioweb-gestion-prestamos",
+      "biblioweb-mis-reservas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "sources": [
+      "https://www.ipepsevilla.es/pub/guiaprofesorado/Manual_gestion_bibliotecas_escolares_V4.pdf"
+    ]
+  },
+  {
+    "id": "biblioweb-gestion-desideratas",
+    "title": "Consultar y gestionar las desideratas de la biblioteca",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Biblioteca",
+      "Gestión de desideratas"
+    ],
+    "description": "Consulta las solicitudes de compra realizadas por los lectores, filtra por fecha, estado, título o ISBN y accede a su detalle.",
+    "tip": "Ruta expresamente indicada en el Manual de Gestión de Bibliotecas Escolares de Séneca, versión 1.4, apartado 8.1, página 97. El manual describe la consulta, filtrado y gestión de desideratas. La disponibilidad depende del perfil bibliotecario asignado.",
+    "keywords": [
+      "biblioteca",
+      "desideratas",
+      "solicitudes de compra",
+      "propuestas de libros"
+    ],
+    "related": [
+      "biblioweb-mis-desideratas",
+      "biblioweb-catalogo-ejemplares"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "sources": [
+      "https://www.ipepsevilla.es/pub/guiaprofesorado/Manual_gestion_bibliotecas_escolares_V4.pdf"
+    ]
+  },
+  {
+    "id": "biblioweb-mis-prestamos",
+    "title": "Consultar mi historial de préstamos de biblioteca",
+    "category": "Centro y Secretaría",
+    "profile": "Profesorado",
+    "platform": "Séneca Web · iPasen",
+    "path": [
+      "Biblioteca",
+      "Mis préstamos"
+    ],
+    "description": "Consulta el listado de préstamos propios realizados en la biblioteca.",
+    "tip": "Ruta expresamente indicada en el Manual de Gestión de Bibliotecas Escolares de Séneca, versión 1.4, apartado 14.3, página 149. El manual identifica esta opción para los perfiles Profesorado y Lector/a. En Pasen existe una opción equivalente para alumnado y tutores legales.",
+    "keywords": [
+      "biblioteca",
+      "mis préstamos",
+      "historial de préstamos",
+      "libros prestados"
+    ],
+    "related": [
+      "biblioweb-mis-reservas",
+      "biblioweb-mis-desideratas",
+      "biblioweb-lector-reservas-desideratas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "sources": [
+      "https://www.ipepsevilla.es/pub/guiaprofesorado/Manual_gestion_bibliotecas_escolares_V4.pdf"
+    ]
+  },
+  {
+    "id": "biblioweb-mis-reservas",
+    "title": "Consultar y gestionar mis reservas de biblioteca",
+    "category": "Centro y Secretaría",
+    "profile": "Profesorado",
+    "platform": "Séneca Web · iPasen",
+    "path": [
+      "Biblioteca",
+      "Mis reservas"
+    ],
+    "description": "Consulta el historial de reservas propias y filtra las reservas registradas.",
+    "tip": "Ruta expresamente indicada en el Manual de Gestión de Bibliotecas Escolares de Séneca, versión 1.4, apartado 14.2, página 144. El manual identifica esta opción para los perfiles Profesorado y Lector/a. En Pasen existe una opción equivalente para alumnado y tutores legales.",
+    "keywords": [
+      "biblioteca",
+      "mis reservas",
+      "historial de reservas",
+      "reserva de libros"
+    ],
+    "related": [
+      "biblioweb-mis-prestamos",
+      "biblioweb-gestion-reservas",
+      "biblioweb-lector-reservas-desideratas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "sources": [
+      "https://www.ipepsevilla.es/pub/guiaprofesorado/Manual_gestion_bibliotecas_escolares_V4.pdf"
+    ]
+  },
+  {
+    "id": "biblioweb-mis-desideratas",
+    "title": "Consultar y gestionar mis desideratas de biblioteca",
+    "category": "Centro y Secretaría",
+    "profile": "Profesorado",
+    "platform": "Séneca Web · iPasen",
+    "path": [
+      "Biblioteca",
+      "Mis desideratas"
+    ],
+    "description": "Consulta y gestiona las propias solicitudes de compra de libros o fondos realizadas a la biblioteca.",
+    "tip": "Ruta expresamente indicada en el Manual de Gestión de Bibliotecas Escolares de Séneca, versión 1.4, apartado 14.5, página 154. El manual identifica esta opción para los perfiles Profesorado y Lector/a. En Pasen existe una opción equivalente para alumnado y tutores legales.",
+    "keywords": [
+      "biblioteca",
+      "mis desideratas",
+      "solicitudes de compra",
+      "proponer libros"
+    ],
+    "related": [
+      "biblioweb-gestion-desideratas",
+      "biblioweb-mis-prestamos",
+      "biblioweb-lector-reservas-desideratas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "sources": [
+      "https://www.ipepsevilla.es/pub/guiaprofesorado/Manual_gestion_bibliotecas_escolares_V4.pdf"
+    ]
+  },
+  {
+    "id": "biblioweb-traspasos-enviados",
+    "title": "Consultar solicitudes de traspaso interbibliotecario enviadas",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Biblioteca",
+      "Traspasos interbibliotecarios",
+      "Solicitudes enviadas"
+    ],
+    "description": "Consulta los traspasos interbibliotecarios de ejemplares solicitados a otras bibliotecas.",
+    "tip": "Ruta expresamente indicada en el Manual de Gestión de Bibliotecas Escolares de Séneca, versión 1.4, apartado 12.2, página 117. El manual identifica la consulta de solicitudes enviadas. La disponibilidad depende del perfil bibliotecario y del ámbito de visión asignado.",
+    "keywords": [
+      "biblioteca",
+      "traspaso interbibliotecario",
+      "solicitudes enviadas",
+      "préstamo entre bibliotecas"
+    ],
+    "related": [
+      "biblioweb-traspasos-recibidos",
+      "biblioweb-catalogo-ejemplares"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "sources": [
+      "https://www.ipepsevilla.es/pub/guiaprofesorado/Manual_gestion_bibliotecas_escolares_V4.pdf"
+    ]
+  },
+  {
+    "id": "biblioweb-traspasos-recibidos",
+    "title": "Consultar solicitudes de traspaso interbibliotecario recibidas",
+    "category": "Centro y Secretaría",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Biblioteca",
+      "Traspasos interbibliotecarios",
+      "Solicitudes recibidas"
+    ],
+    "description": "Consulta los traspasos interbibliotecarios de ejemplares recibidos de otras bibliotecas.",
+    "tip": "Ruta expresamente indicada en el Manual de Gestión de Bibliotecas Escolares de Séneca, versión 1.4, apartado 12.3, página 118. El manual identifica la consulta de solicitudes recibidas. La disponibilidad depende del perfil bibliotecario y del ámbito de visión asignado.",
+    "keywords": [
+      "biblioteca",
+      "traspaso interbibliotecario",
+      "solicitudes recibidas",
+      "préstamo entre bibliotecas"
+    ],
+    "related": [
+      "biblioweb-traspasos-enviados",
+      "biblioweb-catalogo-ejemplares"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "sources": [
+      "https://www.ipepsevilla.es/pub/guiaprofesorado/Manual_gestion_bibliotecas_escolares_V4.pdf"
+    ]
+  },
+  {
+    "id": "fp-vision-global-modulo",
+    "title": "Consultar la visión global de evaluación de un módulo profesional",
+    "category": "FP y Empresa",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Evaluación",
+      "Currículo por competencias FP",
+      "Evaluación del alumnado",
+      "Visión global por módulo"
+    ],
+    "description": "Consulta la valoración global, la nota propuesta y las calificaciones de los resultados de aprendizaje y criterios de un módulo profesional. Permite revisar la propuesta de evaluación y, según permisos y configuración, trasladarla a la evaluación.",
+    "tip": "Ruta descrita expresamente en el material «Cuaderno de clase y herramientas de Séneca para la evaluación en FP» (IES Luis Vélez de Guevara, junio de 2023), páginas 18 y 26. La guía muestra la pantalla y sus filtros. Es una verificación documental; debe comprobarse la disponibilidad actual y el perfil en la instalación del centro.",
+    "keywords": [
+      "fp",
+      "evaluación fp",
+      "módulo profesional",
+      "visión global módulo",
+      "nota propuesta",
+      "resultados aprendizaje"
+    ],
+    "related": [
+      "fp-vision-global-ra",
+      "fp-curriculo-competencias"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "sources": [
+      "https://blogsaverroes.juntadeandalucia.es/iesluisvelezdeguevara/files/2023/06/Apuntes-cuaderno-S%C3%A9neca-FP.pdf"
+    ]
+  },
+  {
+    "id": "fp-vision-global-ra",
+    "title": "Consultar la visión global por resultado de aprendizaje (FP)",
+    "category": "FP y Empresa",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Evaluación",
+      "Currículo por competencias FP",
+      "Evaluación del alumnado",
+      "Visión global por resultado de aprendizaje"
+    ],
+    "description": "Consulta la evaluación del alumnado desglosada por resultados de aprendizaje, con la valoración global y la propuesta de evaluación del módulo.",
+    "tip": "La ruta «Evaluación > Currículo por competencias FP > Evaluación del alumnado > Visión global por RA» aparece expresamente en el material «Cuaderno de clase y herramientas de Séneca para la evaluación en FP» (junio de 2023), página 26, junto con la descripción de la pantalla. Es verificación documental, no una prueba de acceso en directo; confirmar permisos y vigencia en el centro.",
+    "keywords": [
+      "fp",
+      "resultado aprendizaje",
+      "ra",
+      "evaluación por ra",
+      "nota por resultado aprendizaje"
+    ],
+    "related": [
+      "fp-vision-global-modulo",
+      "fp-curriculo-competencias"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "sources": [
+      "https://blogsaverroes.juntadeandalucia.es/iesluisvelezdeguevara/files/2023/06/Apuntes-cuaderno-S%C3%A9neca-FP.pdf"
+    ]
+  },
+  {
+    "id": "utilidades-gestionar-accesos-directos",
+    "title": "Configurar y ordenar los accesos directos del usuario",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Utilidades",
+      "Configuración del usuario",
+      "Accesos directos del usuario"
+    ],
+    "description": "Gestiona el panel de accesos directos personales: añade opciones del menú de Séneca, selecciona su icono y establece el orden de presentación.",
+    "tip": "La ruta «Utilidades > Configuración del usuario > Accesos directos del usuario» aparece identificada en la guía rápida del IES Odiel (febrero de 2026). La guía de Hoja de ruta de Séneca (1 de noviembre de 2024) documenta el acceso mediante el icono del rayo, la configuración con el engranaje, la opción «Nuevo», la selección del menú, el icono y el orden. Verificación documental; la visibilidad puede variar por perfil o versión.",
+    "keywords": [
+      "accesos directos",
+      "favoritos",
+      "rayo",
+      "configurar menú",
+      "atajos",
+      "personalizar seneca"
+    ],
+    "related": [
+      "perfil-defecto",
+      "datos-personales",
+      "documentos-favoritos"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "sources": [
+      "https://blogsaverroes.juntadeandalucia.es/iesodiel/files/2026/02/Guia-de-uso-PDI-IES-Odiel.pdf",
+      "https://blogsaverroes.juntadeandalucia.es/hojaderuta/2024/11/01/los-accesos-directos-en-seneca/"
+    ]
   }
 ];
