@@ -514,3 +514,298 @@
 .aulya-auth-footer a:hover {
   text-decoration: underline;
 }
+
+/* Trial / Exhausted Banner Variants */
+.aulya-demo-bar.is-trial {
+  background: linear-gradient(90deg, #06244e 0%, #0b3a6c 64%, #0c5968 100%);
+  border-color: rgba(46, 230, 155, 0.36);
+}
+
+.aulya-demo-bar.is-exhausted {
+  background: linear-gradient(90deg, #3c1421 0%, #5c1e2e 55%, #06244e 100%);
+  border-color: rgba(251, 191, 36, 0.42);
+}
+
+.aulya-demo-bar.is-exhausted .aulya-demo-pill {
+  background: rgba(251, 191, 36, 0.20);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.aulya-trial-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.aulya-trial-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.aulya-trial-dot.is-left {
+  background: #2ee69b;
+  box-shadow: 0 0 6px rgba(46, 230, 155, 0.6);
+}
+
+/* Modal Tabs */
+.aulya-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(6, 36, 78, 0.06);
+  border: 1px solid rgba(6, 36, 78, 0.08);
+}
+
+[data-theme="dark"] .aulya-auth-tabs {
+  background: rgba(148, 197, 255, 0.08);
+  border-color: rgba(148, 197, 255, 0.14);
+}
+
+.aulya-auth-tab {
+  height: 34px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #465e7a;
+  font-family: "Outfit", -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-theme="dark"] .aulya-auth-tab {
+  color: #9bb6d6;
+}
+
+.aulya-auth-tab.is-active {
+  background: #ffffff;
+  color: #06244e;
+  box-shadow: 0 2px 8px rgba(6, 36, 78, 0.12);
+}
+
+[data-theme="dark"] .aulya-auth-tab.is-active {
+  background: #0d3a78;
+  color: #ffffff;
+}
+
+.aulya-auth-pane[hidden] {
+  display: none !important;
+}
+
+.aulya-auth-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* Connected User Pill inside Modal */
+.aulya-user-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(0, 201, 167, 0.10);
+  border: 1px solid rgba(0, 201, 167, 0.25);
+  font-size: 12.5px;
+}
+
+.aulya-user-pill strong {
+  display: block;
+  font-size: 13px;
+  color: #06244e;
+}
+
+[data-theme="dark"] .aulya-user-pill strong {
+  color: #f0f6ff;
+}
+
+.aulya-user-pill span {
+  font-size: 11.5px;
+  color: #465e7a;
+}
+
+[data-theme="dark"] .aulya-user-pill span {
+  color: #9bb6d6;
+}
+
+.aulya-user-pill-switch {
+  border: 1px solid rgba(6, 36, 78, 0.16);
+  background: #ffffff;
+  color: #06244e;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .aulya-user-pill-switch {
+  background: #0f2547;
+  color: #e8f3ff;
+  border-color: rgba(148, 197, 255, 0.22);
+}
+
+/* Integrated License Request Form */
+.aulya-req-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+@media (max-width: 480px) {
+  .aulya-req-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aulya-auth-textarea {
+  width: 100%;
+  min-height: 68px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(6, 36, 78, 0.16);
+  background: #f8fbff;
+  color: #071e3d;
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+  outline: none;
+}
+
+@media (min-width: 640px) {
+  .aulya-auth-textarea { font-size: 13.5px; }
+}
+
+[data-theme="dark"] .aulya-auth-textarea {
+  background: #0f2547;
+  border-color: rgba(148, 197, 255, 0.22);
+  color: #f0f6ff;
+}
+
+.aulya-auth-textarea:focus {
+  border-color: #00b89c;
+  box-shadow: 0 0 0 3px rgba(0, 201, 167, 0.16);
+}
+
+.aulya-app-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.aulya-app-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(6, 36, 78, 0.14);
+  background: #f8fbff;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #071e3d;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+[data-theme="dark"] .aulya-app-chip {
+  background: #0f2547;
+  border-color: rgba(148, 197, 255, 0.18);
+  color: #e8f3ff;
+}
+
+.aulya-app-chip input {
+  accent-color: #00b89c;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+.aulya-app-chip:has(input:checked) {
+  border-color: #00b89c;
+  background: rgba(0, 201, 167, 0.12);
+}
+
+.aulya-req-success {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(13, 150, 104, 0.10);
+  border: 1px solid rgba(13, 150, 104, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.48;
+}
+
+.aulya-req-success strong {
+  color: #0a7a54;
+  font-size: 14px;
+}
+
+[data-theme="dark"] .aulya-req-success strong {
+  color: #5cf5b4;
+}
+
+.aulya-auth-details summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: #526a85;
+  text-align: center;
+  list-style: none;
+  padding: 4px 0;
+}
+
+.aulya-auth-details summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-theme="dark"] .aulya-auth-details summary {
+  color: #9bb6d6;
+}
+
+.aulya-lock-card.is-trial-prompt {
+  background: linear-gradient(135deg, #f2fbf9 0%, #e6f4ff 100%);
+  border-color: rgba(0, 184, 156, 0.34);
+}
+
+[data-theme="dark"] .aulya-lock-card.is-trial-prompt {
+  background: linear-gradient(135deg, #0b2447 0%, #0b3a55 100%);
+  border-color: rgba(46, 230, 155, 0.32);
+}
+
+.aulya-lock-card.is-exhausted {
+  background: linear-gradient(135deg, #fff9f0 0%, #fef2f2 100%);
+  border-color: rgba(217, 119, 6, 0.32);
+}
+
+[data-theme="dark"] .aulya-lock-card.is-exhausted {
+  background: linear-gradient(135deg, #271525 0%, #0b2447 100%);
+  border-color: rgba(251, 191, 36, 0.34);
+}
+
+.mini-pill-trial {
+  background: rgba(0, 184, 156, 0.14);
+  color: #0a7a54;
+  border: 1px solid rgba(0, 184, 156, 0.28);
+}
+
+[data-theme="dark"] .mini-pill-trial {
+  background: rgba(46, 230, 155, 0.16);
+  color: #5cf5b4;
+  border-color: rgba(46, 230, 155, 0.28);
+}
+

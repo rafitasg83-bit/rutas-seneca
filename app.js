@@ -4,25 +4,28 @@
 // =========================================================================
 (function () {
   const BASE_ROUTES = Array.isArray(window.SENECA_BASE_ROUTES) ? window.SENECA_BASE_ROUTES : [];
-  const DEMO_ROUTE_IDS = new Set([
-    'boletines-punto-recogida',
-    'poner-notas',
-    'faltas-asistencia',
-    'permisos-licencias',
-    'cuaderno-config',
-    'conductas-contrarias',
-    'enviar-mensaje',
-    'bandeja-firmas',
-    'moodle-centros'
-  ]);
-
   function isAppUnlocked() {
     return Boolean(window.AulyaLicense && window.AulyaLicense.isUnlocked());
   }
 
+  function getLicenseMode() {
+    return (window.AulyaLicense && typeof window.AulyaLicense.getAccessMode === 'function')
+      ? window.AulyaLicense.getAccessMode()
+      : (isAppUnlocked() ? 'licensed' : 'anonymous');
+  }
+
+  function getTrialInfo() {
+    return (window.AulyaLicense && typeof window.AulyaLicense.getTrialInfo === 'function')
+      ? window.AulyaLicense.getTrialInfo()
+      : { mode: getLicenseMode(), remaining: 0, max: 5, used: 0, unlockedRouteIds: [], email: '' };
+  }
+
   function isRouteLocked(route) {
     if (!route) return false;
-    return !isAppUnlocked() && !DEMO_ROUTE_IDS.has(route.id);
+    if (window.AulyaLicense && typeof window.AulyaLicense.isRouteAccessible === 'function') {
+      return !window.AulyaLicense.isRouteAccessible(route.id);
+    }
+    return !isAppUnlocked();
   }
 
   const CATEGORY_META = [
@@ -553,27 +556,107 @@
     }
 
     if (isRouteLocked(route)) {
+      const mode = getLicenseMode();
+      const info = getTrialInfo();
       const lockBox = document.createElement('div');
-      lockBox.className = 'aulya-lock-card';
-      lockBox.innerHTML = `
-        <div class="aulya-lock-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-        </div>
-        <h3>Ruta disponible con licencia Aulya</h3>
-        <p>Estás viendo el <strong>Modo Demo</strong> de Séneca Clic (9 rutas abiertas). Inicia sesión con tu cuenta <strong>@g.educaand.es</strong> o introduce el código de tu centro para desbloquear las ${BASE_ROUTES.length} rutas completas y la edición personalizada.</p>
-        <div class="aulya-lock-actions">
-          <button type="button" data-unlock-btn class="aulya-demo-btn-primary" style="height:36px;padding:0 16px;font-size:13px;">Acceder con @g.educaand.es / Código</button>
-          <a href="https://aulya.es/#contacto" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration:none;height:36px;display:inline-flex;align-items:center;">Solicitar licencia →</a>
-        </div>
-      `;
-      lockBox.querySelector('[data-unlock-btn]').addEventListener('click', () => {
-        if (window.AulyaLicense) {
-          window.AulyaLicense.openAuthModal(`Inicia sesión o activa tu código de centro para consultar la ruta «${route.title}» y las ${BASE_ROUTES.length} rutas completas.`);
-        }
-      });
+
+      if (mode === 'trial' && info.remaining > 0) {
+        lockBox.className = 'aulya-lock-card is-trial-prompt';
+        lockBox.innerHTML = `
+          <div class="aulya-lock-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <h3>Consultar esta ruta (te quedan ${info.remaining} de ${info.max} búsquedas gratis)</h3>
+          <p>Al abrir esta ficha se descontará <strong>1 búsqueda gratuita</strong> de tu cuenta <strong>${escapeHTML(info.email)}</strong>. Una vez desbloqueada, podrás volver a verla sin volver a gastar búsquedas.</p>
+          <p data-trial-error class="aulya-auth-status" style="width:100%;text-align:left;"></p>
+          <div class="aulya-lock-actions">
+            <button type="button" data-consume-btn class="aulya-demo-btn-primary" style="height:36px;padding:0 16px;font-size:13px;">Ver ruta exacta (usar 1 búsqueda)</button>
+            <button type="button" data-request-btn class="btn btn-secondary" style="height:36px;">Solicitar licencia ilimitada</button>
+          </div>
+        `;
+        const consumeBtn = lockBox.querySelector('[data-consume-btn]');
+        const errEl = lockBox.querySelector('[data-trial-error]');
+        consumeBtn.addEventListener('click', async () => {
+          consumeBtn.disabled = true;
+          consumeBtn.textContent = 'Desbloqueando ruta...';
+          errEl.className = 'aulya-auth-status';
+          errEl.textContent = '';
+          try {
+            const res = await window.AulyaLicense.consumeSearch(route.id);
+            if (res && res.allowed) {
+              if (!res.alreadyUnlocked && typeof res.remainingSearches === 'number') {
+                showToast(res.remainingSearches > 0
+                  ? `Ruta desbloqueada · Te quedan ${res.remainingSearches} de ${info.max} búsquedas gratis`
+                  : 'Última búsqueda gratuita utilizada (0/5 restantes)');
+              }
+              renderAll();
+              if (!isDesktop()) openMobileDetailSheet(route.id);
+            }
+          } catch (err) {
+            errEl.textContent = (err && err.message) || 'No se pudo consultar esta ruta.';
+            errEl.className = 'aulya-auth-status is-error';
+            consumeBtn.disabled = false;
+            consumeBtn.textContent = 'Ver ruta exacta (usar 1 búsqueda)';
+          }
+        });
+        lockBox.querySelector('[data-request-btn]').addEventListener('click', () => {
+          if (window.AulyaLicense) window.AulyaLicense.openRequestModal('');
+        });
+      } else if (mode === 'trial_exhausted') {
+        lockBox.className = 'aulya-lock-card is-exhausted';
+        lockBox.innerHTML = `
+          <div class="aulya-lock-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h3>Has completado tus ${info.max} búsquedas gratuitas</h3>
+          <p>Tu cuenta <strong>${escapeHTML(info.email)}</strong> ya ha utilizado la prueba de ${info.max} búsquedas en Séneca Clic. Solicita tu código de licencia para consultar las ${BASE_ROUTES.length} rutas sin límites.</p>
+          <div class="aulya-lock-actions">
+            <button type="button" data-request-btn class="aulya-demo-btn-primary" style="height:36px;padding:0 16px;font-size:13px;">Solicitar código de licencia</button>
+            <button type="button" data-unlock-btn class="btn btn-secondary" style="height:36px;">Ya tengo mi código</button>
+          </div>
+        `;
+        lockBox.querySelector('[data-request-btn]').addEventListener('click', () => {
+          if (window.AulyaLicense) {
+            window.AulyaLicense.openRequestModal(`Has agotado tus ${info.max} búsquedas gratuitas con ${info.email}. Rellena este formulario y te enviaremos tu código de licencia.`);
+          }
+        });
+        lockBox.querySelector('[data-unlock-btn]').addEventListener('click', () => {
+          if (window.AulyaLicense) {
+            window.AulyaLicense.openAuthModal(`Introduce el código de licencia para desbloquear «${route.title}» y las ${BASE_ROUTES.length} rutas sin límites.`);
+          }
+        });
+      } else {
+        lockBox.className = 'aulya-lock-card';
+        lockBox.innerHTML = `
+          <div class="aulya-lock-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h3>Prueba Séneca Clic gratis con tu cuenta @g.educaand.es</h3>
+          <p>Inicia sesión con tu correo corporativo <strong>@g.educaand.es</strong> para disfrutar de <strong>5 búsquedas gratuitas</strong> entre las ${BASE_ROUTES.length} rutas verificadas. Si tu centro ya tiene licencia, accedes sin límites automáticamente.</p>
+          <div class="aulya-lock-actions">
+            <button type="button" data-unlock-btn class="aulya-demo-btn-primary" style="height:36px;padding:0 16px;font-size:13px;">Entrar con @g.educaand.es</button>
+            <button type="button" data-request-btn class="btn btn-secondary" style="height:36px;">Solicitar licencia</button>
+          </div>
+        `;
+        lockBox.querySelector('[data-unlock-btn]').addEventListener('click', () => {
+          if (window.AulyaLicense) {
+            window.AulyaLicense.openAuthModal(`Inicia sesión con tu cuenta @g.educaand.es para consultar «${route.title}» con tus 5 búsquedas gratuitas o activa tu código de licencia.`);
+          }
+        });
+        lockBox.querySelector('[data-request-btn]').addEventListener('click', () => {
+          if (window.AulyaLicense) window.AulyaLicense.openRequestModal('');
+        });
+      }
+
       container.appendChild(lockBox);
       return;
     }
@@ -1011,9 +1094,26 @@
       const isSelected = isDesktop() && route.id === state.selectedRouteId;
       const hasPhases = Array.isArray(route.phases) && route.phases.length > 0;
       const locked = isRouteLocked(route);
+      const licMode = getLicenseMode();
+      const trialInfo = getTrialInfo();
+      const isTrialUnlocked = !locked && (licMode === 'trial' || licMode === 'trial_exhausted');
       const extraTerms = (meta && meta.matchedTerms) || [];
       const hasShots = Array.isArray(route.screenshots) && route.screenshots.length > 0;
       const ver = getVerificationInfo(route);
+
+      const lockedLine = licMode === 'trial'
+        ? `<span style="opacity:0.84;">🔍 Pulsar para ver ruta exacta (te quedan ${trialInfo.remaining}/${trialInfo.max} búsquedas gratis)</span>`
+        : (licMode === 'trial_exhausted'
+          ? '<span style="opacity:0.84;">🔒 Prueba agotada (0/5) · Solicita tu código de licencia</span>'
+          : '<span style="opacity:0.84;">🔒 Inicia sesión con @g.educaand.es · 5 búsquedas gratis</span>');
+
+      const lockPill = locked
+        ? (licMode === 'trial'
+          ? '<span class="mini-pill mini-pill-trial">1 búsqueda</span>'
+          : (licMode === 'trial_exhausted'
+            ? '<span class="mini-pill mini-pill-lock">🔒 Licencia</span>'
+            : '<span class="mini-pill mini-pill-lock">🔒 5 gratis</span>'))
+        : (isTrialUnlocked ? '<span class="mini-pill mini-pill-trial">✓ Consultada</span>' : '');
 
       const row = document.createElement('div');
       row.className = `route-row${isSelected ? ' selected' : ''}`;
@@ -1026,13 +1126,13 @@
           <div class="route-row-top">
             <span class="route-row-title">${highlightText(route.title, state.query, extraTerms)}</span>
           </div>
-          <div class="route-row-path">${locked ? '<span style="opacity:0.78;">🔒 Disponible con licencia de centro Aulya</span>' : formatInlinePathHTML(route.path, state.query, extraTerms)}</div>
+          <div class="route-row-path">${locked ? lockedLine : formatInlinePathHTML(route.path, state.query, extraTerms)}</div>
           <div class="route-row-meta">
             <span class="mini-pill">${escapeHTML(route.profile)}</span>
             <span class="${platformMiniClass(route.platform)}">${escapeHTML(route.platform)}</span>
             ${ver.miniHTML}
             ${state.query.trim() && meta && meta.intentLabel ? `<span class="mini-pill mini-pill-semantic">✦ ${escapeHTML(meta.intentLabel)}</span>` : (state.query.trim() && meta && meta.viaSynonym ? '<span class="mini-pill mini-pill-semantic">✦ Sinónimo</span>' : '')}
-            ${locked ? '<span class="mini-pill mini-pill-lock">🔒 Licencia</span>' : ''}
+            ${lockPill}
             ${!locked && hasPhases ? `<span class="mini-pill mini-pill-accent">${route.phases.length} pasos</span>` : ''}
             ${!locked && hasShots ? `<span class="mini-pill">🖼 ${route.screenshots.length}</span>` : ''}
             ${route.custom ? '<span class="mini-pill mini-pill-accent">Tuya</span>' : ''}
@@ -1059,7 +1159,21 @@
         const act = e.target.closest('[data-action]');
         if (act) {
           e.stopPropagation();
-          if (act.dataset.action === 'copy') { if (locked) { window.AulyaLicense && window.AulyaLicense.openAuthModal('Inicia sesión con tu cuenta @g.educaand.es o código de centro para copiar esta ruta.'); } else { copyText(formatRouteCopyText(route)); } }
+          if (act.dataset.action === 'copy') {
+            if (locked) {
+              if (licMode === 'trial') {
+                state.selectedRouteId = route.id;
+                if (isDesktop()) renderWorkspaceSelectionOnly(route);
+                else openMobileDetailSheet(route.id);
+              } else if (licMode === 'trial_exhausted') {
+                window.AulyaLicense && window.AulyaLicense.openRequestModal('Has agotado tus 5 búsquedas gratuitas. Solicita tu código de licencia para copiar y consultar sin límites.');
+              } else {
+                window.AulyaLicense && window.AulyaLicense.openAuthModal('Inicia sesión con tu cuenta @g.educaand.es para disfrutar de 5 búsquedas gratuitas o introduce tu código de centro.');
+              }
+            } else {
+              copyText(formatRouteCopyText(route));
+            }
+          }
           if (act.dataset.action === 'fav') toggleFavorite(route.id);
           return;
         }

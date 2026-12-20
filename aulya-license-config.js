@@ -7,9 +7,12 @@ window.AULYA_LICENSE_CONFIG = {
   appName: 'Séneca Clic',
   iconUrl: './icons/icon-192.png?v=12',
   demoModeEnabled: true,
-  demoBannerText: '9 de 357 rutas disponibles gratis · Desbloquea el catálogo completo con tu cuenta @g.educaand.es',
-  demoModalHeadline: 'Desbloquea las 357 rutas de Séneca Clic',
-  demoModalSubtitle: 'Inicia sesión con tu cuenta @g.educaand.es (o correo verificado). Los centros con licencia vitalicia o suscripción activa entran automáticamente.',
+  trialMode: 'searches',
+  maxTrialSearches: 5,
+  allowedTrialDomains: ['g.educaand.es'],
+  demoBannerText: 'Inicia sesión con tu cuenta @g.educaand.es para disfrutar de 5 búsquedas gratuitas en las 357 rutas',
+  demoModalHeadline: 'Accede a las 357 rutas de Séneca Clic',
+  demoModalSubtitle: 'Entra con tu cuenta corporativa @g.educaand.es. Si tu centro ya tiene licencia, accedes sin límites; si no, dispones de 5 búsquedas gratuitas (una única vez por correo).',
   firebaseConfig: {
     apiKey: 'AIzaSyBTXFRS3GKCYjlvCU2SjVcSpj8StiU0azQ',
     authDomain: 'gen-lang-client-0691891216.firebaseapp.com',
@@ -20,6 +23,8 @@ window.AULYA_LICENSE_CONFIG = {
   },
   backendUrl: 'https://app.aulya.es',
   verifyEndpoint: '/api/suite/verify-access',
+  consumeSearchEndpoint: '/api/suite/seneca-consume-search',
+  requestLicenseEndpoint: '/api/suite/request-license',
   requestLicenseUrl: 'https://aulya.es/#contacto',
   contributeEmail: 'info@aulya.es'
 };
