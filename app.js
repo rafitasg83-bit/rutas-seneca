@@ -79,15 +79,40 @@
   const DEFAULT_VERIFIED_AT = '2026-12-17';
 
   const QUICK_CHIPS = [
-    { label: 'Cambiar tutor de un alumno', query: 'Quiero cambiar el tutor de un alumno' },
-    { label: 'Punto de recogida', query: 'punto de recogida' },
-    { label: 'Final de curso', query: 'final de curso' },
-    { label: 'Pasar lista', query: 'faltas' },
-    { label: 'Pedir permiso', query: 'permiso' },
-    { label: 'PT / AL / ACS', query: 'pt' }
+    {
+      label: 'Cambiar tutor',
+      query: 'Quiero cambiar el tutor de un alumno',
+      icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>'
+    },
+    {
+      label: 'Punto de recogida',
+      query: 'punto de recogida',
+      icon: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>'
+    },
+    {
+      label: 'Final de curso',
+      query: 'final de curso',
+      icon: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>'
+    },
+    {
+      label: 'Pasar lista',
+      query: 'faltas',
+      icon: '<polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>'
+    },
+    {
+      label: 'Pedir permiso',
+      query: 'permiso',
+      icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>'
+    },
+    {
+      label: 'PT / AL / ACS',
+      query: 'pt',
+      icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>'
+    }
   ];
 
   const STORAGE_FAVS = 'rutas_seneca_favs_v3';
+  const STORAGE_RECENTS = 'rutas_seneca_recents_v1';
   const STORAGE_CUSTOM = 'rutas_seneca_custom_v3';
   const STORAGE_OVERRIDES = 'rutas_seneca_overrides_v3';
   const STORAGE_CONTRIBS = 'rutas_seneca_contributions_v1';
@@ -103,7 +128,9 @@
     platform: 'all',
     status: 'all',
     onlyFavorites: false,
+    onlyRecents: false,
     favorites: loadJSON(STORAGE_FAVS, ['boletines-punto-recogida', 'faltas-asistencia', 'poner-notas', 'permisos-licencias']),
+    recents: loadJSON(STORAGE_RECENTS, ['boletines-punto-recogida', 'faltas-asistencia', 'poner-notas']),
     customRoutes: loadJSON(STORAGE_CUSTOM, []),
     overrides: loadJSON(STORAGE_OVERRIDES, {}),
     contributions: loadJSON(STORAGE_CONTRIBS, []),
@@ -386,7 +413,8 @@
       .filter(({ route, score }) => {
         if (score <= 0) return false;
         if (state.onlyFavorites && !state.favorites.includes(route.id)) return false;
-        if (!state.onlyFavorites && state.category !== 'Todas' && route.category !== state.category) return false;
+        if (state.onlyRecents && !state.recents.includes(route.id)) return false;
+        if (!state.onlyFavorites && !state.onlyRecents && state.category !== 'Todas' && route.category !== state.category) return false;
         if (state.profile !== 'all' && route.profile !== state.profile) return false;
         if (state.platform === 'iSéneca' && !(route.platform || '').includes('iSéneca')) return false;
         if (state.platform === 'Solo Web' && ((route.platform || '').includes('iSéneca') || route.platform === 'Portal Docente')) return false;
@@ -396,6 +424,9 @@
       })
       .sort((a, b) => {
         if (state.query.trim()) return b.score - a.score;
+        if (state.onlyRecents) {
+          return state.recents.indexOf(a.route.id) - state.recents.indexOf(b.route.id);
+        }
         const aC = a.route.custom ? 1 : 0;
         const bC = b.route.custom ? 1 : 0;
         if (aC !== bC) return bC - aC;
@@ -930,10 +961,17 @@
     document.body.style.overflow = '';
   }
 
+  function recordRecentRoute(routeId) {
+    if (!routeId) return;
+    state.recents = [routeId, ...state.recents.filter((id) => id !== routeId)].slice(0, 16);
+    saveJSON(STORAGE_RECENTS, state.recents);
+  }
+
   function selectAndShowRoute(routeId, forceSheet = false) {
     const route = getAllRoutes().find((r) => r.id === routeId);
     if (!route) return;
     state.selectedRouteId = route.id;
+    recordRecentRoute(route.id);
 
     if (forceSheet || !isDesktop()) {
       openMobileDetailSheet(route.id);
@@ -944,6 +982,7 @@
     if (state.view === 'home' || !getFilteredRoutes().some((r) => r.id === route.id)) {
       state.view = 'workspace';
       state.onlyFavorites = false;
+      state.onlyRecents = false;
       state.query = '';
       searchInput.value = '';
       state.category = route.category;
@@ -964,11 +1003,15 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'quick-chip';
-      btn.textContent = chip.label;
+      btn.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${chip.icon || ''}</svg>
+        <span>${escapeHTML(chip.label)}</span>
+      `;
       btn.addEventListener('click', () => {
         state.query = chip.query;
         state.view = 'workspace';
         state.onlyFavorites = false;
+        state.onlyRecents = false;
         state.category = 'Todas';
         state.selectedRouteId = null;
         searchInput.value = chip.query;
@@ -976,6 +1019,22 @@
       });
       quickSuggestions.appendChild(btn);
     });
+
+    // Mobile "..." explore-all pill matching Mockup 2
+    const moreBtn = document.createElement('button');
+    moreBtn.type = 'button';
+    moreBtn.className = 'quick-chip quick-chip-more';
+    moreBtn.setAttribute('aria-label', 'Ver todas las rutas');
+    moreBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg>';
+    moreBtn.addEventListener('click', () => {
+      state.view = 'workspace';
+      state.onlyFavorites = false;
+      state.onlyRecents = false;
+      state.category = 'Todas';
+      state.selectedRouteId = null;
+      render();
+    });
+    quickSuggestions.appendChild(moreBtn);
   }
 
   function populateCategorySelect() {
@@ -983,11 +1042,15 @@
       CATEGORY_META.map((c) => `<option value="${escapeHTML(c.name)}">${escapeHTML(c.name)}</option>`).join('');
   }
 
+  function getCategoryMeta(catName) {
+    return CATEGORY_META.find((c) => c.name === catName) || CATEGORY_META[0];
+  }
+
   function renderHomeHub() {
     const all = getAllRoutes();
     totalCatalogCount.textContent = `${all.length} rutas`;
 
-    // Pinned / Saved routes (max 4 compact tiles)
+    // Mobile Horizontal Pastel Carousel Cards + Pagination Dots
     const favRoutes = state.favorites
       .map((id) => all.find((r) => r.id === id))
       .filter(Boolean)
@@ -995,19 +1058,39 @@
 
     pinnedSection.classList.toggle('hidden', favRoutes.length === 0);
     pinnedGrid.innerHTML = '';
-    favRoutes.forEach((route) => {
+    const pinnedDots = document.getElementById('pinnedDots');
+    if (pinnedDots) pinnedDots.innerHTML = '';
+
+    favRoutes.forEach((route, idx) => {
+      const catMeta = getCategoryMeta(route.category);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'pinned-tile';
       btn.innerHTML = `
-        <span class="pinned-title">${escapeHTML(route.title)}</span>
-        <span class="pinned-path">${escapeHTML((route.path || []).join(' › '))}</span>
+        <span class="pinned-card-top">
+          <span class="pinned-card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${catMeta.icon}</svg>
+          </span>
+          <span class="pinned-card-arrow" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+        </span>
+        <span class="pinned-card-copy">
+          <span class="pinned-title">${escapeHTML(route.title)}</span>
+          <span class="pinned-path">${escapeHTML(catMeta.short || route.category)}</span>
+        </span>
       `;
       btn.addEventListener('click', () => selectAndShowRoute(route.id, false));
       pinnedGrid.appendChild(btn);
+
+      if (pinnedDots) {
+        const dot = document.createElement('span');
+        dot.className = 'pinned-dot' + (idx === 0 ? ' is-active' : '');
+        pinnedDots.appendChild(dot);
+      }
     });
 
-    // 3x3 Category Directory
+    // Category Directory (Desktop 3-col cards with "N gestiones" pill + Mobile sleek rows)
     categoryDirectory.innerHTML = '';
     CATEGORY_META.forEach((cat) => {
       const count = all.filter((r) => r.category === cat.name).length;
@@ -1016,20 +1099,21 @@
       btn.className = 'cat-tile';
       btn.innerHTML = `
         <span class="cat-tile-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${cat.icon}</svg>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${cat.icon}</svg>
         </span>
         <span class="cat-tile-body">
           <span class="cat-tile-name">${escapeHTML(cat.name)}</span>
           <span class="cat-tile-desc">${escapeHTML(cat.short)}</span>
+          <span class="cat-tile-pill"><strong>${count}</strong> gestiones</span>
         </span>
-        <span class="cat-tile-meta">
-          <span>${count}</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        <span class="cat-tile-chevron" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </span>
       `;
       btn.addEventListener('click', () => {
         state.view = 'workspace';
         state.onlyFavorites = false;
+        state.onlyRecents = false;
         state.category = cat.name;
         state.selectedRouteId = null;
         render();
@@ -1041,10 +1125,12 @@
   function renderWorkspace() {
     const items = getFilteredRoutesWithMeta();
     const list = items.map((x) => x.route);
-    categorySelect.value = state.onlyFavorites ? 'Todas' : state.category;
-    categorySelect.classList.toggle('hidden', state.onlyFavorites);
+    const isSpecialFilter = state.onlyFavorites || state.onlyRecents;
+    categorySelect.value = isSpecialFilter ? 'Todas' : state.category;
+    categorySelect.classList.toggle('hidden', isSpecialFilter);
 
-    if (state.onlyFavorites) workspaceTitle.textContent = 'Guardadas';
+    if (state.onlyFavorites) workspaceTitle.textContent = 'Favoritas';
+    else if (state.onlyRecents) workspaceTitle.textContent = 'Recientes';
     else if (state.query.trim()) workspaceTitle.textContent = `«${state.query.trim()}»`;
     else if (state.category !== 'Todas') workspaceTitle.textContent = state.category;
     else workspaceTitle.textContent = 'Todas las rutas';
@@ -1248,6 +1334,7 @@
     state.platform = 'all';
     state.status = 'all';
     state.onlyFavorites = false;
+    state.onlyRecents = false;
     state.selectedRouteId = null;
     searchInput.value = '';
     profileSelect.value = 'all';
@@ -1905,6 +1992,7 @@
   categorySelect.addEventListener('change', (e) => {
     state.category = e.target.value;
     state.onlyFavorites = false;
+    state.onlyRecents = false;
     state.selectedRouteId = null;
     render();
   });
@@ -1933,6 +2021,7 @@
     } else {
       state.view = 'workspace';
       state.onlyFavorites = true;
+      state.onlyRecents = false;
       state.query = '';
       searchInput.value = '';
       state.selectedRouteId = null;
@@ -1943,6 +2032,7 @@
   document.getElementById('openAllFavsLink').addEventListener('click', () => {
     state.view = 'workspace';
     state.onlyFavorites = true;
+    state.onlyRecents = false;
     state.selectedRouteId = null;
     render();
   });
@@ -1950,6 +2040,7 @@
   document.getElementById('browseAllLink').addEventListener('click', () => {
     state.view = 'workspace';
     state.onlyFavorites = false;
+    state.onlyRecents = false;
     state.category = 'Todas';
     state.selectedRouteId = null;
     render();
@@ -1958,57 +2049,141 @@
   document.getElementById('brandReset').addEventListener('click', goHome);
   document.getElementById('backHomeBtn').addEventListener('click', goHome);
 
+  // Search pill CTA button ("Buscar" on desktop, arrow circle on mobile)
+  const searchSubmitBtn = document.getElementById('searchSubmitBtn');
+  if (searchSubmitBtn) {
+    searchSubmitBtn.addEventListener('click', () => {
+      const q = searchInput.value.trim();
+      if (!q) {
+        searchInput.focus();
+        return;
+      }
+      state.query = q;
+      state.view = 'workspace';
+      state.onlyFavorites = false;
+      state.onlyRecents = false;
+      state.selectedRouteId = null;
+      render();
+    });
+  }
+
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && searchInput.value.trim()) {
+      e.preventDefault();
+      state.query = searchInput.value.trim();
+      state.view = 'workspace';
+      state.onlyFavorites = false;
+      state.onlyRecents = false;
+      state.selectedRouteId = null;
+      render();
+    }
+  });
+
+  // Topbar account icon button
+  const openAccountBtn = document.getElementById('openAccountBtn');
+  if (openAccountBtn) {
+    openAccountBtn.addEventListener('click', () => {
+      if (!window.AulyaLicense) return;
+      const mode = getLicenseMode();
+      if (mode === 'trial_exhausted') window.AulyaLicense.openRequestModal('');
+      else window.AulyaLicense.openAuthModal('');
+    });
+  }
+
+  // Mobile horizontal carousel pagination dots sync
+  pinnedGrid.addEventListener('scroll', () => {
+    const pinnedDots = document.getElementById('pinnedDots');
+    if (!pinnedDots) return;
+    const dots = pinnedDots.querySelectorAll('.pinned-dot');
+    if (!dots.length) return;
+    const step = 163;
+    const idx = Math.max(0, Math.min(dots.length - 1, Math.round(pinnedGrid.scrollLeft / step)));
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+  }, { passive: true });
+
+  // Relocate #aulyaLicenseBannerSlot cleanly between Desktop Hero & Mobile Host
+  const licenseSlot = document.getElementById('aulyaLicenseBannerSlot');
+  const desktopLicenseHost = document.querySelector('.hero-license-desktop-wrap');
+  const mobileLicenseHost = document.getElementById('mobileLicenseBarHost');
+  const footerLicenseLabel = document.getElementById('footerLicenseLabel');
+
+  function syncLicenseBannerPlacement() {
+    if (!licenseSlot || !desktopLicenseHost || !mobileLicenseHost) return;
+    const isMob = window.matchMedia('(max-width: 767px)').matches;
+    const target = isMob ? mobileLicenseHost : desktopLicenseHost;
+    if (licenseSlot.parentElement !== target) {
+      target.appendChild(licenseSlot);
+    }
+  }
+
+  // 5-Slot Native Mobile Bottom Dock (Inicio · Favoritas · [Search FAB] · Recientes · Áreas)
   const tabHomeBtn = document.getElementById('tabHomeBtn');
-  const tabExploreBtn = document.getElementById('tabExploreBtn');
   const tabFavsBtn = document.getElementById('tabFavsBtn');
-  const tabAccountBtn = document.getElementById('tabAccountBtn');
+  const tabSearchFab = document.getElementById('tabSearchFab');
+  const tabRecentsBtn = document.getElementById('tabRecentsBtn');
+  const tabExploreBtn = document.getElementById('tabExploreBtn');
   const mobileFavBadge = document.getElementById('mobileFavBadge');
-  const mobileAccountLabel = document.getElementById('mobileAccountLabel');
 
   function syncMobileTabBar() {
+    syncLicenseBannerPlacement();
+    if (footerLicenseLabel) {
+      const mode = getLicenseMode();
+      if (mode === 'licensed') footerLicenseLabel.textContent = 'Licencia Activa';
+      else if (mode === 'trial') footerLicenseLabel.textContent = `Prueba · ${getTrialInfo().remaining}/5 gratis`;
+      else if (mode === 'trial_exhausted') footerLicenseLabel.textContent = 'Activar licencia';
+      else footerLicenseLabel.textContent = '5 búsquedas gratis';
+    }
     if (!tabHomeBtn) return;
     const isHome = state.view === 'home';
     const isFavs = state.view === 'workspace' && state.onlyFavorites;
-    const isExplore = state.view === 'workspace' && !state.onlyFavorites;
+    const isRecents = state.view === 'workspace' && state.onlyRecents;
+    const isExplore = state.view === 'workspace' && !state.onlyFavorites && !state.onlyRecents;
     tabHomeBtn.classList.toggle('is-active', isHome);
-    tabExploreBtn.classList.toggle('is-active', isExplore);
-    tabFavsBtn.classList.toggle('is-active', isFavs);
+    if (tabFavsBtn) tabFavsBtn.classList.toggle('is-active', isFavs);
+    if (tabRecentsBtn) tabRecentsBtn.classList.toggle('is-active', isRecents);
+    if (tabExploreBtn) tabExploreBtn.classList.toggle('is-active', isExplore);
     if (mobileFavBadge) {
       mobileFavBadge.textContent = String(state.favorites.length);
       mobileFavBadge.hidden = state.favorites.length === 0;
     }
-    if (mobileAccountLabel) {
-      const mode = getLicenseMode();
-      if (mode === 'licensed') mobileAccountLabel.textContent = 'Licencia';
-      else if (mode === 'trial') mobileAccountLabel.textContent = `${getTrialInfo().remaining}/5 gratis`;
-      else if (mode === 'trial_exhausted') mobileAccountLabel.textContent = 'Activar';
-      else mobileAccountLabel.textContent = 'Acceso';
-    }
   }
 
   if (tabHomeBtn) tabHomeBtn.addEventListener('click', () => { goHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  if (tabExploreBtn) tabExploreBtn.addEventListener('click', () => {
-    state.view = 'workspace';
-    state.onlyFavorites = false;
-    state.category = 'Todas';
-    state.selectedRouteId = null;
-    render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
   if (tabFavsBtn) tabFavsBtn.addEventListener('click', () => {
     state.view = 'workspace';
     state.onlyFavorites = true;
+    state.onlyRecents = false;
     state.query = '';
     searchInput.value = '';
     state.selectedRouteId = null;
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-  if (tabAccountBtn) tabAccountBtn.addEventListener('click', () => {
-    if (!window.AulyaLicense) return;
-    const mode = getLicenseMode();
-    if (mode === 'trial_exhausted') window.AulyaLicense.openRequestModal('');
-    else window.AulyaLicense.openAuthModal('');
+  if (tabSearchFab) tabSearchFab.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      searchInput.focus();
+      searchInput.select();
+    }, 120);
+  });
+  if (tabRecentsBtn) tabRecentsBtn.addEventListener('click', () => {
+    state.view = 'workspace';
+    state.onlyFavorites = false;
+    state.onlyRecents = true;
+    state.query = '';
+    searchInput.value = '';
+    state.selectedRouteId = null;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  if (tabExploreBtn) tabExploreBtn.addEventListener('click', () => {
+    state.view = 'workspace';
+    state.onlyFavorites = false;
+    state.onlyRecents = false;
+    state.category = 'Todas';
+    state.selectedRouteId = null;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   document.getElementById('openAddModalBtn').addEventListener('click', () => openEditorModal(null));
@@ -2083,10 +2258,11 @@
     }
   });
 
-  // Re-sync layout on viewport resize across 900px breakpoint
+  // Re-sync layout on viewport resize across breakpoints
   window.matchMedia('(min-width: 900px)').addEventListener('change', () => {
     if (state.view === 'workspace') render();
   });
+  window.matchMedia('(max-width: 767px)').addEventListener('change', syncLicenseBannerPlacement);
 
   if ('serviceWorker' in navigator) {
     let swReloaded = false;
