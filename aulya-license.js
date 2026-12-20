@@ -1252,12 +1252,30 @@
     } catch {}
   }
 
+  function trackVisitOnce() {
+    if (!isBackendConfigured()) return;
+    if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
+    const key = `aulya_visit_tracked_${APP_ID}`;
+    try {
+      if (sessionStorage.getItem(key) === '1') return;
+      sessionStorage.setItem(key, '1');
+    } catch {}
+    const base = String(cfg.backendUrl || '').replace(/\/+$/, '');
+    fetch(`${base}/api/suite/track-visit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ app: APP_ID }),
+      keepalive: true
+    }).catch(() => {});
+  }
+
   function start() {
     renderDemoBanner();
     silentVerifyTabletIfNeeded();
     bootFirebaseAndRedirect();
     silentSyncTrialState();
     silentSyncUserProfile();
+    trackVisitOnce();
   }
 
   if (document.readyState === 'loading') {
