@@ -13,6 +13,9 @@
   const ALLOWED_DOMAINS = Array.isArray(cfg.allowedTrialDomains) && cfg.allowedTrialDomains.length
     ? cfg.allowedTrialDomains.map((d) => String(d).toLowerCase())
     : ['g.educaand.es'];
+  const SUPER_LICENSE_EMAILS = Array.isArray(cfg.superLicenseEmails)
+    ? cfg.superLicenseEmails.map((e) => String(e || '').trim().toLowerCase()).filter(Boolean)
+    : [];
 
   let firebaseAuth = null;
   let firebaseLoadedPromise = null;
@@ -22,6 +25,11 @@
     const clean = String(email || '').trim().toLowerCase();
     const parts = clean.split('@');
     return parts.length === 2 && ALLOWED_DOMAINS.includes(parts[1]);
+  }
+
+  function isSuperLicenseEmail(email) {
+    const clean = String(email || '').trim().toLowerCase();
+    return Boolean(clean && SUPER_LICENSE_EMAILS.includes(clean));
   }
 
   function loadStoredLicense() {
@@ -615,15 +623,44 @@
         throw new Error('Debes verificar tu correo electrónico antes de acceder (revisa tu bandeja de entrada).');
       }
 
+      const isSuperOwner = isSuperLicenseEmail(user.email);
       const code = (overrideCode !== undefined ? overrideCode : codeInput.value).trim().toUpperCase();
-      if (!isEducaandEmail(user.email) && !code) {
+      if (!isEducaandEmail(user.email) && !isSuperOwner && !code) {
         try { if (firebaseAuth) await firebaseAuth.signOut(); } catch {}
         throw new Error('La prueba gratuita de 5 búsquedas requiere una cuenta corporativa @g.educaand.es. Inicia sesión con tu correo de EducaAnd o introduce un código de licencia.');
       }
 
       setStatus(`Conectado como ${user.email || 'usuario'}. Verificando acceso en Aulya...`, 'info');
       const idToken = await user.getIdToken(true);
-      const verified = await verifyWithCloudRun(idToken, code, user.email);
+
+      let verified = null;
+      let backendError = null;
+      try {
+        verified = await verifyWithCloudRun(idToken, code, user.email);
+      } catch (err) {
+        backendError = err;
+      }
+
+      if (isSuperOwner && (!verified || verified.mode !== 'licensed' && !verified.allowed)) {
+        saveLicense({
+          allowed: true,
+          mode: 'licensed',
+          email: user.email || '',
+          displayName: user.displayName || 'Rafael Sánchez Guzmán',
+          schoolName: (verified && verified.schoolName) || 'Aulya · Propietario',
+          plan: 'superlicencia',
+          tabletToken: (verified && verified.tabletToken) || '',
+          expiresAt: null,
+          unlockedRouteIds: [],
+          verifiedAt: new Date().toISOString()
+        });
+        syncModalUserUI();
+        setStatus('¡Superlicencia Aulya verificada! Acceso total ilimitado.', 'info');
+        setTimeout(closeModal, 650);
+        return;
+      }
+
+      if (backendError) throw backendError;
 
       if (verified.mode === 'trial') {
         const remaining = typeof verified.remainingSearches === 'number'
@@ -668,15 +705,15 @@
         mode: 'licensed',
         email: user.email || '',
         displayName: user.displayName || '',
-        schoolName: verified.schoolName || 'Centro autorizado',
-        plan: verified.plan || 'licencia',
+        schoolName: verified.schoolName || (isSuperOwner ? 'Aulya · Propietario' : 'Centro autorizado'),
+        plan: isSuperOwner ? 'superlicencia' : (verified.plan || 'licencia'),
         tabletToken: verified.tabletToken || '',
         expiresAt: verified.expiresAt || null,
         unlockedRouteIds: [],
         verifiedAt: new Date().toISOString()
       });
       syncModalUserUI();
-      setStatus(`¡Acceso ilimitado concedido! ${verified.schoolName || 'Licencia activa'}.`, 'info');
+      setStatus(`¡Acceso ilimitado concedido! ${verified.schoolName || (isSuperOwner ? 'Superlicencia Aulya' : 'Licencia activa')}.`, 'info');
       setTimeout(closeModal, 650);
     }
     wrap._completeAuth = completeAuth;
@@ -709,10 +746,10 @@
         return;
       }
       try {
-        setStatus('Abriendo inicio de sesión de Google (@g.educaand.es)...', 'info');
+        setStatus('Abriendo inicio de sesión de Google...', 'info');
         const auth = await ensureFirebase();
         const provider = new window.firebase.auth.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account', hd: ALLOWED_DOMAINS[0] || 'g.educaand.es' });
+        provider.setCustomParameters({ prompt: 'select_account' });
         try {
           const result = await auth.signInWithPopup(provider);
           await completeAuth(result.user);
@@ -720,7 +757,7 @@
           const code = popErr && popErr.code ? popErr.code : '';
           if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
             try { sessionStorage.setItem(PENDING_CODE_KEY, codeInput.value || ''); } catch {}
-            setStatus('Redirigiendo a Google (@g.educaand.es)...', 'info');
+            setStatus('Redirigiendo a Google...', 'info');
             await auth.signInWithRedirect(provider);
             return;
           }
@@ -909,7 +946,9 @@
 
     if (mode === 'licensed') {
       const school = (licenseState && licenseState.schoolName) || 'Centro autorizado';
-      const planLabel = (licenseState && licenseState.plan === 'vitalicia') ? 'Licencia vitalicia' : 'Licencia activa';
+      const planLabel = (licenseState && licenseState.plan === 'superlicencia')
+        ? 'Superlicencia'
+        : ((licenseState && licenseState.plan === 'vitalicia') ? 'Licencia vitalicia' : 'Licencia activa');
       slot.innerHTML = `
         <div class="aulya-demo-bar is-unlocked">
           <div class="aulya-demo-left">

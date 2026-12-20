@@ -10,6 +10,7 @@ window.AULYA_LICENSE_CONFIG = {
   trialMode: 'searches',
   maxTrialSearches: 5,
   allowedTrialDomains: ['g.educaand.es'],
+  superLicenseEmails: ['rafita.sg83@gmail.com'],
   demoBannerText: 'Inicia sesión con tu cuenta @g.educaand.es para disfrutar de 5 búsquedas gratuitas en las 357 rutas',
   demoModalHeadline: 'Accede a las 357 rutas de Séneca Clic',
   demoModalSubtitle: 'Entra con tu cuenta corporativa @g.educaand.es. Si tu centro ya tiene licencia, accedes sin límites; si no, dispones de 5 búsquedas gratuitas (una única vez por correo).',

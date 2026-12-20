@@ -2122,13 +2122,15 @@
     const email = (status && status.email) || '';
     const displayName = (status && status.displayName) || '';
     const school = (status && status.schoolName) || (mode === 'licensed' ? 'Centro autorizado' : 'Cuenta docente');
-    const planLabel = (status && status.plan === 'vitalicia')
-      ? '✓ Licencia vitalicia'
-      : (mode === 'licensed'
-        ? '✓ Licencia activa'
-        : (mode === 'trial'
-          ? `Prueba · ${getTrialInfo().remaining}/5 gratis`
-          : '0/5 búsquedas gratis'));
+    const planLabel = (status && status.plan === 'superlicencia')
+      ? '✓ Superlicencia'
+      : ((status && status.plan === 'vitalicia')
+        ? '✓ Licencia vitalicia'
+        : (mode === 'licensed'
+          ? '✓ Licencia activa'
+          : (mode === 'trial'
+            ? `Prueba · ${getTrialInfo().remaining}/5 gratis`
+            : '0/5 búsquedas gratis')));
     const initials = computeInitials(displayName, email);
 
     document.body.classList.toggle('is-licensed', mode === 'licensed');
@@ -2156,7 +2158,9 @@
     const mobLicPill = document.getElementById('mobileHeroLicensePill');
     if (mobEyebrow && mobLicPill) {
       if (mode === 'licensed') {
-        const tag = (status && status.plan === 'vitalicia') ? '✓ Licencia vitalicia' : '✓ Licencia activa';
+        const tag = (status && status.plan === 'superlicencia')
+          ? '✓ Superlicencia'
+          : ((status && status.plan === 'vitalicia') ? '✓ Licencia vitalicia' : '✓ Licencia activa');
         mobEyebrow.classList.add('hidden');
         mobLicPill.classList.remove('hidden');
         mobLicPill.innerHTML = `<span class="mob-lic-tag">${escapeHTML(tag)}</span><span class="mob-lic-sep">·</span><span class="mob-lic-school">${escapeHTML(school)}</span>`;
@@ -2271,7 +2275,9 @@
         ? window.AulyaLicense.getStatus()
         : null;
       if (mode === 'licensed') {
-        footerLicenseLabel.textContent = (status && status.plan === 'vitalicia') ? 'Licencia Vitalicia' : 'Licencia Activa';
+        footerLicenseLabel.textContent = (status && status.plan === 'superlicencia')
+          ? 'Superlicencia'
+          : ((status && status.plan === 'vitalicia') ? 'Licencia Vitalicia' : 'Licencia Activa');
       } else if (mode === 'trial') footerLicenseLabel.textContent = `Prueba · ${getTrialInfo().remaining}/5 gratis`;
       else if (mode === 'trial_exhausted') footerLicenseLabel.textContent = 'Activar licencia';
       else footerLicenseLabel.textContent = '5 búsquedas gratis';
