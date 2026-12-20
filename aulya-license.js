@@ -447,9 +447,29 @@
 
           <!-- PANE 2: INTEGRATED LICENSE REQUEST FORM -->
           <div id="aulyaPaneRequest" class="aulya-auth-pane" hidden>
-            <p class="aulya-auth-intro">Solicita el código de licencia directamente desde aquí. Lo enviaremos a tu correo <strong>@g.educaand.es</strong> con los detalles para tu centro o cuenta.</p>
+            <p class="aulya-auth-intro">Elige tu modalidad de <strong>Séneca Clic</strong> (oferta de lanzamiento) y solicita tu código de acceso. Te lo enviaremos a tu correo <strong>@g.educaand.es</strong>.</p>
 
             <form id="aulyaLicenseReqForm" style="display:flex;flex-direction:column;gap:9px;">
+              <div class="aulya-auth-field">
+                <label>Modalidad de licencia Séneca Clic *</label>
+                <div class="aulya-plan-cards">
+                  <label class="aulya-plan-card">
+                    <input type="radio" name="aulyaReqPlan" value="individual_4_99" checked />
+                    <span class="aulya-plan-badge">Lanzamiento</span>
+                    <span class="aulya-plan-name">Docente Individual</span>
+                    <span class="aulya-plan-price"><strong>4,99 €</strong><span class="old-price">7,99 €</span><span class="per">/ curso</span></span>
+                    <span class="aulya-plan-desc">1 cuenta @g.educaand.es · 357 rutas ilimitadas.</span>
+                  </label>
+                  <label class="aulya-plan-card">
+                    <input type="radio" name="aulyaReqPlan" value="centro_29_00" />
+                    <span class="aulya-plan-badge">Recomendado</span>
+                    <span class="aulya-plan-name">Centro Educativo</span>
+                    <span class="aulya-plan-price"><strong>29 €</strong><span class="old-price">49 €</span><span class="per">/ curso</span></span>
+                    <span class="aulya-plan-desc">Todo el claustro, dirección y secretaría.</span>
+                  </label>
+                </div>
+              </div>
+
               <div class="aulya-req-grid">
                 <div class="aulya-auth-field">
                   <label for="aulyaReqName">Nombre y apellidos *</label>
@@ -489,21 +509,11 @@
               </div>
 
               <div class="aulya-auth-field">
-                <label>¿Qué licencia solicitas?</label>
-                <div class="aulya-app-chips">
-                  <label class="aulya-app-chip"><input type="checkbox" name="aulyaReqApp" value="seneca" checked /> Séneca Clic</label>
-                  <label class="aulya-app-chip"><input type="checkbox" name="aulyaReqApp" value="gestion" /> Aulya Gestión</label>
-                  <label class="aulya-app-chip"><input type="checkbox" name="aulyaReqApp" value="pass" /> Aulya Pass</label>
-                  <label class="aulya-app-chip"><input type="checkbox" name="aulyaReqApp" value="ecosistema" /> Suite Completa</label>
-                </div>
+                <label for="aulyaReqNotes">Comentarios (código de centro, factura, etc.)</label>
+                <textarea id="aulyaReqNotes" class="aulya-auth-textarea" placeholder="Opcional: indica código de centro si necesitas factura..."></textarea>
               </div>
 
-              <div class="aulya-auth-field">
-                <label for="aulyaReqNotes">Comentarios (código de centro, nº de docentes...)</label>
-                <textarea id="aulyaReqNotes" class="aulya-auth-textarea" placeholder="Indica si es para todo el claustro o individual..."></textarea>
-              </div>
-
-              <button type="submit" id="aulyaReqSubmitBtn" class="aulya-email-submit">Enviar solicitud de código</button>
+              <button type="submit" id="aulyaReqSubmitBtn" class="aulya-email-submit">Solicitar código de licencia</button>
             </form>
 
             <div id="aulyaReqSuccessBox" class="aulya-req-success" hidden></div>
@@ -759,15 +769,17 @@
       const role = wrap.querySelector('#aulyaReqRole').value;
       const phone = wrap.querySelector('#aulyaReqPhone').value.trim();
       const notes = wrap.querySelector('#aulyaReqNotes').value.trim();
-      const apps = Array.from(wrap.querySelectorAll('input[name="aulyaReqApp"]:checked')).map((el) => el.value);
-
-      if (!apps.length) {
-        setStatus('Selecciona al menos una aplicación (por ejemplo, Séneca Clic).', 'error');
-        return;
-      }
+      const selectedPlanEl = wrap.querySelector('input[name="aulyaReqPlan"]:checked');
+      const planCode = selectedPlanEl ? selectedPlanEl.value : 'individual_4_99';
+      const planLabel = planCode === 'centro_29_00'
+        ? 'Centro Educativo (29 €/curso · lanzamiento)'
+        : 'Docente Individual (4,99 €/curso · lanzamiento)';
+      const apps = ['seneca'];
 
       const payload = {
         sourceApp: APP_ID,
+        planCode,
+        planLabel,
         name,
         email,
         schoolName,
@@ -778,16 +790,16 @@
         notes
       };
 
-      const mailSubject = encodeURIComponent(`[Séneca Clic] Solicitud de código de licencia · ${schoolName}`);
+      const mailSubject = encodeURIComponent(`[Séneca Clic] Solicitud ${planLabel} · ${schoolName}`);
       const mailBody = encodeURIComponent(
-        `Solicitud de licencia desde Séneca Clic\n` +
+        `Solicitud de licencia Séneca Clic\n` +
         `-------------------------------------\n` +
+        `Modalidad: ${planLabel}\n` +
         `Nombre: ${name}\n` +
         `Correo: ${email}\n` +
         `Centro: ${schoolName} (${city})\n` +
         `Perfil: ${role}\n` +
         `Teléfono: ${phone || 'No indicado'}\n` +
-        `Apps solicitadas: ${apps.join(', ')}\n` +
         `Comentarios: ${notes || 'Ninguno'}\n`
       );
       const mailtoHref = `mailto:${supportEmail}?subject=${mailSubject}&body=${mailBody}`;

@@ -809,3 +809,108 @@
   border-color: rgba(46, 230, 155, 0.28);
 }
 
+/* Séneca Clic 2-Plan Pricing Cards inside License Request Modal */
+.aulya-plan-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 440px) {
+  .aulya-plan-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aulya-plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(6, 36, 78, 0.14);
+  background: #f8fbff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-theme="dark"] .aulya-plan-card {
+  background: #0f2547;
+  border-color: rgba(148, 197, 255, 0.18);
+}
+
+.aulya-plan-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aulya-plan-card:has(input:checked) {
+  border-color: #00b89c;
+  background: rgba(0, 201, 167, 0.10);
+  box-shadow: 0 0 0 2px rgba(0, 201, 167, 0.18);
+}
+
+.aulya-plan-badge {
+  align-self: flex-start;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #06244e;
+  color: #5cf5b4;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.aulya-plan-name {
+  font-family: "Outfit", -apple-system, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #06244e;
+}
+
+[data-theme="dark"] .aulya-plan-name {
+  color: #f0f6ff;
+}
+
+.aulya-plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: "Outfit", -apple-system, sans-serif;
+}
+
+.aulya-plan-price strong {
+  font-size: 19px;
+  font-weight: 800;
+  color: #008f78;
+}
+
+[data-theme="dark"] .aulya-plan-price strong {
+  color: #2ee69b;
+}
+
+.aulya-plan-price .old-price {
+  font-size: 12px;
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.aulya-plan-price .per {
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.aulya-plan-desc {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #465e7a;
+}
+
+[data-theme="dark"] .aulya-plan-desc {
+  color: #9bb6d6;
+}
+
+
