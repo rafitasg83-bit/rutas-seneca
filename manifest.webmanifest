@@ -1,27 +1,42 @@
 {
-  "name": "Séneca Clic · Profesorado Andalucía",
+  "id": "https://seneca.aulya.es/",
+  "name": "Séneca Clic · Rutas Séneca Andalucía",
   "short_name": "Séneca Clic",
-  "description": "Buscador rápido y editable de rutas de la plataforma Séneca para el profesorado de Andalucía.",
+  "description": "Buscador inteligente en lenguaje natural de 357 rutas verificadas de la plataforma Séneca para el profesorado de Andalucía.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "background_color": "#06244E",
   "theme_color": "#06244E",
   "lang": "es-ES",
+  "dir": "ltr",
   "categories": ["education", "productivity", "utilities"],
   "icons": [
     {
       "src": "./icons/icon-192.png?v=12",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png?v=12",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "./icons/icon-512.png?v=12",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png?v=12",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

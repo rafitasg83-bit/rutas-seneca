@@ -1,7 +1,8 @@
-const CACHE_NAME = 'seneca-clic-v27';
+const CACHE_NAME = 'seneca-clic-v28';
 const ASSETS = [
   './',
   './index.html',
+  './privacidad.html',
   './styles.css?v=17',
   './aulya-license.css?v=27',
   './aulya-license-config.js?v=26',
@@ -9,7 +10,7 @@ const ASSETS = [
   './routes-data.js?v=25',
   './semantic-search.js?v=16',
   './app.js?v=26',
-  './manifest.webmanifest?v=12',
+  './manifest.webmanifest?v=28',
   './icons/icon-192.png?v=12',
   './icons/icon-512.png?v=12',
   './icons/apple-touch-icon.png?v=12'
