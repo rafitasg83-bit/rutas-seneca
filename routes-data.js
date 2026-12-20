@@ -1,5 +1,5 @@
 // =========================================================================
-// Catálogo base de Séneca Clic (356 rutas verificadas)
+// Catálogo base de Séneca Clic (357 rutas verificadas)
 // © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 
@@ -3246,7 +3246,8 @@ window.SENECA_BASE_ROUTES = [
     ],
     "related": [
       "certificados-planes-programas",
-      "planes-programas"
+      "planes-programas",
+      "biblioteca-acta-certificacion-participacion"
     ],
     "status": "verified",
     "verifiedAt": "2026-12-17"
@@ -7618,7 +7619,8 @@ window.SENECA_BASE_ROUTES = [
     "related": [
       "cima-acta-certificacion-firma",
       "bilingue-certificar-profesorado",
-      "certificados-planes-programas"
+      "certificados-planes-programas",
+      "biblioteca-acta-certificacion-participacion"
     ],
     "status": "verified",
     "verifiedAt": "2026-12-17"
@@ -10507,6 +10509,36 @@ window.SENECA_BASE_ROUTES = [
       "control-presencia",
       "control-presencia-registro",
       "personal-estadillo-mensual-ausencias"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "biblioteca-acta-certificacion-participacion",
+    "title": "Generar el Acta de certificación de la participación en Biblioteca Escolar",
+    "category": "Documentos y Firmas",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Utilidades",
+      "Documentos",
+      "Centro",
+      "Organización y funcionamiento de bibliotecas",
+      "Acta de certificación de la participación"
+    ],
+    "description": "Generar el acta oficial de participación de la persona responsable de la biblioteca escolar y del profesorado miembro del equipo de apoyo tras validar la memoria anual, para su envío a la bandeja de firmas de Dirección.",
+    "tip": "La genera la persona responsable de la biblioteca (perfil Coordinación). Una vez firmada en la bandeja de firmas de Dirección, cada participante podrá descargar su certificado individual en Centro > Premios y Proyectos educativos > Certificaciones de participación.",
+    "keywords": [
+      "acta certificacion participacion biblioteca",
+      "certificar equipo de apoyo biblioteca escolar",
+      "certificado responsable biblioteca seneca",
+      "organizacion y funcionamiento de bibliotecas acta",
+      "firmar acta biblioteca direccion"
+    ],
+    "related": [
+      "memoria-biblioteca",
+      "programas-descargar-certificacion-individual",
+      "bandeja-firmas"
     ],
     "status": "verified",
     "verifiedAt": "2026-12-20"
