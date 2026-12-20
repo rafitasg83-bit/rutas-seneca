@@ -2265,6 +2265,7 @@
   function syncMobileTabBar() {
     syncLicenseBannerPlacement();
     syncAccountHeaderUI();
+    document.documentElement.classList.toggle('show-welcome-gate', getLicenseMode() === 'anonymous');
     const isHome = state.view === 'home';
     document.body.classList.toggle('is-home', isHome);
     if (!isHome) {
@@ -2443,6 +2444,192 @@
         .catch(() => {});
     });
   }
+
+  // =========================================================================
+  // Full-Screen Welcome, Access & License Purchase Gate (v34)
+  // =========================================================================
+  (function initWelcomeGate() {
+    const screen = document.getElementById('aulyaWelcomeScreen');
+    if (!screen) return;
+    const tabLogin = document.getElementById('wTabLogin');
+    const tabBuy = document.getElementById('wTabBuy');
+    const paneLogin = document.getElementById('wPaneLogin');
+    const paneBuy = document.getElementById('wPaneBuy');
+    const jumpToBuyBtn = document.getElementById('wJumpToBuyBtn');
+
+    const emailForm = document.getElementById('wEmailForm');
+    const emailInput = document.getElementById('wEmailInput');
+    const passWrap = document.getElementById('wPassWrap');
+    const passInput = document.getElementById('wPassInput');
+    const codeWrap = document.getElementById('wCodeWrap');
+    const codeInput = document.getElementById('wCodeInput');
+    const togglePassBtn = document.getElementById('wTogglePassBtn');
+    const toggleCodeBtn = document.getElementById('wToggleCodeBtn');
+    const submitLoginBtn = document.getElementById('wSubmitLoginBtn');
+    const googleDirectBtn = document.getElementById('wGoogleDirectBtn');
+    const authStatus = document.getElementById('wAuthStatus');
+
+    const planCards = Array.from(screen.querySelectorAll('.w-plan-card'));
+    const buyForm = document.getElementById('wBuyForm');
+    const buyEmailInput = document.getElementById('wBuyEmail');
+    const buySubmitBtn = document.getElementById('wBuySubmitBtn');
+    const buySuccess = document.getElementById('wBuySuccess');
+
+    function setWelcomeStatus(msg, type) {
+      if (!authStatus) return;
+      if (!msg) {
+        authStatus.textContent = '';
+        authStatus.className = 'w-status hidden';
+        return;
+      }
+      authStatus.textContent = msg;
+      authStatus.className = 'w-status ' + (type === 'error' ? 'is-error' : 'is-info');
+    }
+
+    function switchWelcomeTab(tab) {
+      const isBuy = tab === 'buy';
+      if (tabLogin) {
+        tabLogin.classList.toggle('is-active', !isBuy);
+        tabLogin.setAttribute('aria-selected', String(!isBuy));
+      }
+      if (tabBuy) {
+        tabBuy.classList.toggle('is-active', isBuy);
+        tabBuy.setAttribute('aria-selected', String(isBuy));
+      }
+      if (paneLogin) paneLogin.classList.toggle('hidden', isBuy);
+      if (paneBuy) paneBuy.classList.toggle('hidden', !isBuy);
+      setWelcomeStatus('', '');
+      if (isBuy && buyEmailInput && !buyEmailInput.value && emailInput && emailInput.value.trim()) {
+        buyEmailInput.value = emailInput.value.trim();
+      }
+    }
+
+    if (tabLogin) tabLogin.addEventListener('click', () => switchWelcomeTab('login'));
+    if (tabBuy) tabBuy.addEventListener('click', () => switchWelcomeTab('buy'));
+    if (jumpToBuyBtn) jumpToBuyBtn.addEventListener('click', () => switchWelcomeTab('buy'));
+
+    if (togglePassBtn && passWrap) {
+      togglePassBtn.addEventListener('click', () => {
+        const willShow = passWrap.classList.contains('hidden');
+        passWrap.classList.toggle('hidden', !willShow);
+        togglePassBtn.textContent = willShow ? 'Usar acceso rápido con Google' : 'Entrar con contraseña';
+        if (willShow && passInput) passInput.focus();
+      });
+    }
+
+    if (toggleCodeBtn && codeWrap) {
+      toggleCodeBtn.addEventListener('click', () => {
+        const willShow = codeWrap.classList.contains('hidden');
+        codeWrap.classList.toggle('hidden', !willShow);
+        toggleCodeBtn.textContent = willShow ? 'Ocultar código' : 'Tengo un código de licencia';
+        if (willShow && codeInput) codeInput.focus();
+      });
+    }
+
+    async function runLogin(mode) {
+      if (!window.AulyaLicense) return;
+      const email = (emailInput ? emailInput.value : '').trim();
+      const code = (codeInput ? codeInput.value : '').trim().toUpperCase();
+      const usingPass = mode === 'form' && passWrap && !passWrap.classList.contains('hidden') && passInput && passInput.value;
+
+      if (submitLoginBtn) submitLoginBtn.disabled = true;
+      if (googleDirectBtn) googleDirectBtn.disabled = true;
+      try {
+        if (usingPass) {
+          await window.AulyaLicense.signInWithEmail(email, passInput.value, {
+            code,
+            onStatus: (m, t) => setWelcomeStatus(m, t)
+          });
+        } else {
+          await window.AulyaLicense.signInWithGoogle({
+            loginHint: email,
+            code,
+            onStatus: (m, t) => setWelcomeStatus(m, t)
+          });
+        }
+        render();
+      } catch (err) {
+        setWelcomeStatus(err && err.message ? err.message : 'No se pudo iniciar sesión. Inténtalo de nuevo.', 'error');
+      } finally {
+        if (submitLoginBtn) submitLoginBtn.disabled = false;
+        if (googleDirectBtn) googleDirectBtn.disabled = false;
+      }
+    }
+
+    if (emailForm) {
+      emailForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runLogin('form');
+      });
+    }
+
+    if (googleDirectBtn) {
+      googleDirectBtn.addEventListener('click', () => runLogin('google'));
+    }
+
+    // Plan selection cards
+    planCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        planCards.forEach((c) => c.classList.remove('is-selected'));
+        card.classList.add('is-selected');
+        const radio = card.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+      });
+    });
+
+    if (buyForm) {
+      buyForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!window.AulyaLicense || typeof window.AulyaLicense.submitLicenseRequest !== 'function') return;
+        const checked = screen.querySelector('input[name="wPlan"]:checked');
+        const planCode = checked ? checked.value : 'individual_anual';
+        if (buySubmitBtn) buySubmitBtn.disabled = true;
+        try {
+          const res = await window.AulyaLicense.submitLicenseRequest({
+            planCode,
+            name: document.getElementById('wBuyName').value,
+            email: document.getElementById('wBuyEmail').value,
+            schoolName: document.getElementById('wBuySchool').value,
+            city: document.getElementById('wBuyCity').value,
+            role: document.getElementById('wBuyRole').value,
+            phone: document.getElementById('wBuyPhone').value
+          });
+          buyForm.classList.add('hidden');
+          if (buySuccess) {
+            if (res.ok) {
+              buySuccess.innerHTML = `
+                <strong>✓ ¡Solicitud registrada correctamente!</strong>
+                <span>Hemos recibido tu pedido para <b>${escapeHTML(res.payload.schoolName)}</b>. Te enviaremos el enlace de activación y tu código de licencia a <b>${escapeHTML(res.payload.email)}</b>.</span>
+                <button type="button" id="wSuccessHaveCodeBtn" class="w-buy-banner-btn" style="align-self:flex-start;">Ya tengo un código →</button>
+              `;
+            } else {
+              buySuccess.innerHTML = `
+                <strong>Tu solicitud de licencia está lista</strong>
+                <span>Envíala en un clic desde tu correo para recibir tu código de acceso cuanto antes en <b>${escapeHTML(res.payload.email)}</b>.</span>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <a href="${res.mailtoHref}" class="w-buy-banner-btn" style="text-decoration:none;display:inline-flex;align-items:center;">Enviar por correo (${escapeHTML(res.supportEmail)})</a>
+                  <button type="button" id="wSuccessHaveCodeBtn" class="w-text-link">Ya tengo código</button>
+                </div>
+              `;
+            }
+            buySuccess.classList.remove('hidden');
+            const backBtn = document.getElementById('wSuccessHaveCodeBtn');
+            if (backBtn) {
+              backBtn.addEventListener('click', () => {
+                buySuccess.classList.add('hidden');
+                buyForm.classList.remove('hidden');
+                switchWelcomeTab('login');
+                if (codeWrap) codeWrap.classList.remove('hidden');
+                if (codeInput) codeInput.focus();
+              });
+            }
+          }
+        } finally {
+          if (buySubmitBtn) buySubmitBtn.disabled = false;
+        }
+      });
+    }
+  })();
 
   syncThemeIcons();
   populateCategorySelect();

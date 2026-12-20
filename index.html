@@ -23,7 +23,7 @@
       location.replace('https://' + location.host + location.pathname + location.search + location.hash);
     }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=33" />
+  <link rel="stylesheet" href="./styles.css?v=34" />
   <link rel="stylesheet" href="./aulya-license.css?v=31" />
   <script>
     (function () {
@@ -31,11 +31,290 @@
         var saved = localStorage.getItem('rutas_seneca_theme');
         var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+        var rawLic = localStorage.getItem('aulya_license_state_seneca_v2') || localStorage.getItem('aulya_license_state_seneca_v1');
+        var hasSession = false;
+        if (rawLic) {
+          var parsed = JSON.parse(rawLic);
+          if (parsed && (parsed.allowed === true || parsed.mode === 'licensed' || parsed.mode === 'trial' || parsed.mode === 'trial_exhausted')) {
+            hasSession = true;
+          }
+        }
+        if (!hasSession) document.documentElement.classList.add('show-welcome-gate');
       } catch (e) {}
     })();
   </script>
 </head>
 <body class="is-home">
+  <!-- Full-Screen Aulya Welcome, Access & License Purchase Gate (shown when not signed in) -->
+  <section id="aulyaWelcomeScreen" class="welcome-gate" aria-label="Acceso a Séneca Clic">
+    <!-- Atmospheric Luminous Silk-Wave Backdrop -->
+    <svg class="welcome-bg-art" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="wOrb1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1120 140) rotate(130) scale(520 420)">
+          <stop stop-color="#00E5B4" stop-opacity="0.34"/>
+          <stop offset="1" stop-color="#00E5B4" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="wOrb2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 760) rotate(25) scale(540 360)">
+          <stop stop-color="#38B6FF" stop-opacity="0.22"/>
+          <stop offset="1" stop-color="#38B6FF" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="wWave" x1="200" y1="900" x2="1440" y2="120" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#00C49A" stop-opacity="0.04"/>
+          <stop offset="0.55" stop-color="#00DFB0" stop-opacity="0.24"/>
+          <stop offset="1" stop-color="#5CF5B4" stop-opacity="0.46"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#wOrb1)"/>
+      <rect width="1440" height="900" fill="url(#wOrb2)"/>
+      <path d="M-40 820 C260 660 540 730 860 500 C1120 310 1280 260 1480 180 L1480 430 C1230 465 1030 560 760 720 C510 865 240 880 -40 900 Z" fill="url(#wWave)"/>
+      <path d="M120 880 C440 690 720 670 1050 430 C1230 300 1340 250 1480 205" stroke="#5CF5B4" stroke-opacity="0.32" stroke-width="1.6"/>
+    </svg>
+
+    <div class="welcome-scroll">
+      <div class="welcome-container">
+        <!-- Left / Top Brand & Live Product Showcase -->
+        <div class="welcome-hero">
+          <div class="welcome-brand-lockup">
+            <span class="welcome-brand-aulya">
+              <img src="./icons/aulya-logo.png?v=31" alt="" width="28" height="28" />
+              <span>Aulya</span>
+            </span>
+            <span class="welcome-brand-sep" aria-hidden="true"></span>
+            <span class="welcome-brand-app">
+              <img src="./icons/icon-192.png?v=12" alt="" width="34" height="34" />
+              <span>
+                <strong>Séneca Clic</strong>
+                <small>Andalucía · Ecosistema Aulya</small>
+              </span>
+            </span>
+          </div>
+
+          <div class="welcome-live-badge">
+            <span class="welcome-live-dot" aria-hidden="true"></span>
+            <span>357 rutas comprobadas · Curso 2026/27</span>
+          </div>
+
+          <h1 class="welcome-headline">Todas las rutas de Séneca, <span class="welcome-accent-text">a un clic.</span></h1>
+          <p class="welcome-lead">Pregunta como hablas y llega al menú exacto de Séneca, iSéneca y PASEN en 2 segundos. Sin perder tiempo buscando entre menús.</p>
+
+          <!-- Tactile Live Route Preview Card -->
+          <div class="welcome-preview-card" aria-hidden="true">
+            <div class="wpc-search-mock">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5CF5B4" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>«Quiero subir los boletines de notas»</span>
+              <span class="wpc-badge-ok">✓ Comprobada</span>
+            </div>
+            <div class="wpc-crumbs">
+              <span>Alumnado</span>
+              <i>›</i>
+              <span>Evaluación</span>
+              <i>›</i>
+              <span>Boletines</span>
+              <i>›</i>
+              <strong class="wpc-crumb-final">Punto de Recogida</strong>
+            </div>
+          </div>
+
+          <ul class="welcome-highlights">
+            <li>
+              <span class="wh-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span><strong>5 búsquedas gratis</strong> al instante con tu correo <code>@g.educaand.es</code></span>
+            </li>
+            <li>
+              <span class="wh-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span><strong>Acceso ilimitado automático</strong> si tu centro ya tiene licencia Aulya</span>
+            </li>
+            <li>
+              <span class="wh-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span><strong>Móvil, tablet y ordenador</strong> siempre actualizado con rutas reales</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right / Main Elevated Access & Purchase Card -->
+        <div class="welcome-card">
+          <div class="welcome-tabs" role="tablist" aria-label="Acceso o compra de licencia">
+            <button id="wTabLogin" type="button" class="welcome-tab is-active" role="tab" aria-selected="true">Entrar a la app</button>
+            <button id="wTabBuy" type="button" class="welcome-tab" role="tab" aria-selected="false">
+              <span>Comprar licencia</span>
+              <span class="welcome-tab-price">4,99 €</span>
+            </button>
+          </div>
+
+          <!-- PANE 1: Instant Email & Google Login -->
+          <div id="wPaneLogin" class="welcome-pane">
+            <div class="welcome-card-head">
+              <h2>Accede con tu correo</h2>
+              <p>Escribe tu correo docente <strong>@g.educaand.es</strong> (o tu cuenta autorizada) y entra directamente.</p>
+            </div>
+
+            <form id="wEmailForm" class="welcome-form">
+              <div class="w-field">
+                <label for="wEmailInput">Correo electrónico</label>
+                <div class="w-input-wrap">
+                  <svg class="w-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <input id="wEmailInput" type="email" autocomplete="email" placeholder="tu.nombre@g.educaand.es" required />
+                </div>
+              </div>
+
+              <div id="wPassWrap" class="w-field hidden">
+                <label for="wPassInput">Contraseña</label>
+                <div class="w-input-wrap">
+                  <svg class="w-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  <input id="wPassInput" type="password" autocomplete="current-password" placeholder="Tu contraseña de Aulya" />
+                </div>
+              </div>
+
+              <div id="wCodeWrap" class="w-field hidden">
+                <label for="wCodeInput">Código de licencia (opcional)</label>
+                <div class="w-input-wrap">
+                  <svg class="w-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+                  </svg>
+                  <input id="wCodeInput" type="text" autocomplete="off" spellcheck="false" placeholder="Ej. AULYA-XXXX-XXXX" style="text-transform:uppercase;letter-spacing:0.06em;font-weight:700;" />
+                </div>
+              </div>
+
+              <div class="w-toggle-links">
+                <button id="wTogglePassBtn" type="button" class="w-text-link">Entrar con contraseña</button>
+                <button id="wToggleCodeBtn" type="button" class="w-text-link">Tengo un código de licencia</button>
+              </div>
+
+              <button id="wSubmitLoginBtn" type="submit" class="w-btn-primary">
+                <span id="wSubmitLoginLabel">Entrar ahora</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </form>
+
+            <div class="w-divider"><span>o entra en 1 clic</span></div>
+
+            <button id="wGoogleDirectBtn" type="button" class="w-btn-google">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.29v3.09A12 12 0 0 0 12 24z"/>
+                <path fill="#FBBC05" d="M5.29 14.29A7.18 7.18 0 0 1 4.92 12c0-.79.14-1.56.37-2.29V6.62H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l4-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l4 3.09c.94-2.84 3.59-4.96 6.71-4.96z"/>
+              </svg>
+              <span>Continuar con Google</span>
+            </button>
+
+            <div id="wAuthStatus" class="w-status hidden" role="status" aria-live="polite"></div>
+
+            <!-- Prominent Buy CTA Strip -->
+            <div class="w-buy-banner">
+              <div class="w-buy-banner-copy">
+                <strong>¿Quieres licencia ilimitada?</strong>
+                <span>Docente 4,99 €/curso · Centro completo 29 €</span>
+              </div>
+              <button id="wJumpToBuyBtn" type="button" class="w-buy-banner-btn">Comprar →</button>
+            </div>
+          </div>
+
+          <!-- PANE 2: Purchase / Request License -->
+          <div id="wPaneBuy" class="welcome-pane hidden">
+            <div class="welcome-card-head">
+              <h2>Elige tu licencia Séneca Clic</h2>
+              <p>Pago único por curso escolar · Acceso inmediato a las 357+ rutas comprobadas.</p>
+            </div>
+
+            <div class="w-plans" role="radiogroup" aria-label="Plan de licencia">
+              <label class="w-plan-card is-selected" data-plan="individual_anual">
+                <input type="radio" name="wPlan" value="individual_anual" checked />
+                <div class="w-plan-top">
+                  <strong>Docente Individual</strong>
+                  <span class="w-plan-price">4,99 €<small>/curso</small></span>
+                </div>
+                <span class="w-plan-desc">1 cuenta @g.educaand.es · Todas las rutas y mejoras del curso</span>
+              </label>
+
+              <label class="w-plan-card w-plan-featured" data-plan="centro_anual">
+                <input type="radio" name="wPlan" value="centro_anual" />
+                <span class="w-plan-ribbon">Oferta lanzamiento</span>
+                <div class="w-plan-top">
+                  <strong>Centro Completo</strong>
+                  <span class="w-plan-price"><s>49 €</s> 29 €<small>/curso</small></span>
+                </div>
+                <span class="w-plan-desc">Todo el claustro del colegio/IES con acceso ilimitado</span>
+              </label>
+            </div>
+
+            <form id="wBuyForm" class="welcome-form w-buy-form">
+              <div class="w-form-grid">
+                <div class="w-field">
+                  <label for="wBuyName">Nombre y apellidos</label>
+                  <input id="wBuyName" type="text" required placeholder="Ej. María López" />
+                </div>
+                <div class="w-field">
+                  <label for="wBuyEmail">Correo @g.educaand.es</label>
+                  <input id="wBuyEmail" type="email" required placeholder="nombre@g.educaand.es" />
+                </div>
+              </div>
+              <div class="w-form-grid">
+                <div class="w-field">
+                  <label for="wBuySchool">Centro educativo</label>
+                  <input id="wBuySchool" type="text" required placeholder="CEIP / IES..." />
+                </div>
+                <div class="w-field">
+                  <label for="wBuyCity">Localidad</label>
+                  <input id="wBuyCity" type="text" required placeholder="Ej. Sevilla" />
+                </div>
+              </div>
+              <div class="w-form-grid">
+                <div class="w-field">
+                  <label for="wBuyRole">Perfil</label>
+                  <select id="wBuyRole">
+                    <option value="Docente / Tutoría">Docente / Tutoría</option>
+                    <option value="Equipo Directivo">Equipo Directivo</option>
+                    <option value="Secretaría / Administración">Secretaría</option>
+                    <option value="Orientación / PT-AL">Orientación / PT-AL</option>
+                  </select>
+                </div>
+                <div class="w-field">
+                  <label for="wBuyPhone">Teléfono (opcional)</label>
+                  <input id="wBuyPhone" type="tel" placeholder="600 000 000" />
+                </div>
+              </div>
+
+              <button id="wBuySubmitBtn" type="submit" class="w-btn-primary">
+                <span>Comprar / Solicitar licencia</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </form>
+
+            <div id="wBuySuccess" class="w-buy-success hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="welcome-footer">
+        <span>© 2026 <strong>Rafael Sánchez Guzmán</strong> · Todos los derechos reservados</span>
+        <span>·</span>
+        <a href="./privacidad.html">Política de privacidad</a>
+      </footer>
+    </div>
+  </section>
+
   <!-- Unified Aulya | Séneca Clic Navigation Bar -->
   <header class="topbar">
     <div class="topbar-inner">
@@ -809,7 +1088,7 @@
   <script src="./routes-data.js?v=25"></script>
   <script src="./semantic-search.js?v=16"></script>
   <script src="./aulya-license-config.js?v=32"></script>
-  <script src="./aulya-license.js?v=33"></script>
-  <script src="./app.js?v=33"></script>
+  <script src="./aulya-license.js?v=34"></script>
+  <script src="./app.js?v=34"></script>
 </body>
 </html>

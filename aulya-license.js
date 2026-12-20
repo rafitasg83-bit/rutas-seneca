@@ -1088,14 +1088,129 @@
           sessionStorage.removeItem(PENDING_CODE_KEY);
         } catch {}
         const m = ensureModal();
-        m.hidden = false;
         try {
           await m._completeAuth(res.user, pendingCode);
         } catch (err) {
+          m.hidden = false;
           m._setStatus(err && err.message ? err.message : 'No se pudo verificar el acceso.', 'error');
         }
       }
     } catch {}
+  }
+
+  async function signInWithGoogle(options = {}) {
+    const { loginHint = '', code = '', onStatus = null } = options;
+    const report = (msg, type) => { if (typeof onStatus === 'function') onStatus(msg, type); };
+    if (!isFirebaseConfigured()) {
+      throw new Error('Falta configurar firebaseConfig en aulya-license-config.js.');
+    }
+    const cleanHint = String(loginHint || '').trim().toLowerCase();
+    const cleanCode = String(code || '').trim().toUpperCase();
+    report(cleanHint ? `Abriendo acceso de Google para ${cleanHint}...` : 'Abriendo inicio de sesión de Google...', 'info');
+    const auth = await ensureFirebase();
+    const provider = new window.firebase.auth.GoogleAuthProvider();
+    const params = { prompt: 'select_account' };
+    if (cleanHint) params.login_hint = cleanHint;
+    provider.setCustomParameters(params);
+    try {
+      const result = await auth.signInWithPopup(provider);
+      const m = ensureModal();
+      report('Verificando acceso y licencia en Aulya...', 'info');
+      await m._completeAuth(result.user, cleanCode);
+      return getStatus();
+    } catch (popErr) {
+      const errCode = popErr && popErr.code ? popErr.code : '';
+      if (errCode === 'auth/popup-blocked' || errCode === 'auth/operation-not-supported-in-this-environment') {
+        try { sessionStorage.setItem(PENDING_CODE_KEY, cleanCode); } catch {}
+        report('Redirigiendo a Google...', 'info');
+        await auth.signInWithRedirect(provider);
+        return null;
+      }
+      if (errCode === 'auth/unauthorized-domain') {
+        throw new Error(`El dominio ${window.location.hostname} aún no está autorizado en Firebase Console.`);
+      }
+      if (errCode === 'auth/popup-closed-by-user') {
+        throw new Error('Has cerrado la ventana de Google antes de completar el acceso.');
+      }
+      throw popErr;
+    }
+  }
+
+  async function signInWithEmail(email, password, options = {}) {
+    const { code = '', onStatus = null } = options;
+    const report = (msg, type) => { if (typeof onStatus === 'function') onStatus(msg, type); };
+    if (!isFirebaseConfigured()) {
+      throw new Error('Falta configurar firebaseConfig en aulya-license-config.js.');
+    }
+    const cleanEmail = String(email || '').trim();
+    const cleanCode = String(code || '').trim().toUpperCase();
+    report('Comprobando credenciales...', 'info');
+    const auth = await ensureFirebase();
+    const result = await auth.signInWithEmailAndPassword(cleanEmail, String(password || ''));
+    const m = ensureModal();
+    report('Verificando licencia en Aulya...', 'info');
+    await m._completeAuth(result.user, cleanCode);
+    return getStatus();
+  }
+
+  async function submitLicenseRequest(data) {
+    const planCode = data.planCode === 'centro_anual' ? 'centro_anual' : 'individual_anual';
+    const planLabel = planCode === 'centro_anual'
+      ? 'Licencia Centro Completo (29 €/curso · oferta lanzamiento)'
+      : 'Licencia Docente Individual (4,99 €/curso)';
+    const supportEmail = cfg.contributeEmail || 'info@aulya.es';
+    const reqUrl = cfg.requestLicenseUrl || 'https://aulya.es/#contacto';
+    const payload = {
+      app: APP_ID,
+      sourceApp: APP_ID,
+      planCode,
+      planLabel,
+      name: String(data.name || '').trim(),
+      email: String(data.email || '').trim().toLowerCase(),
+      schoolName: String(data.schoolName || '').trim(),
+      city: String(data.city || '').trim(),
+      role: String(data.role || 'Docente / Tutoría'),
+      phone: String(data.phone || '').trim(),
+      notes: String(data.notes || '').trim(),
+      requestedAt: new Date().toISOString()
+    };
+
+    const subject = `[Séneca Clic · ${planCode === 'centro_anual' ? 'Centro 29€' : 'Individual 4,99€'}] Solicitud de licencia — ${payload.schoolName || payload.name}`;
+    const body =
+      `Solicitud de licencia Séneca Clic\n` +
+      `-------------------------------------\n` +
+      `Modalidad: ${planLabel}\n` +
+      `Nombre: ${payload.name}\n` +
+      `Correo: ${payload.email}\n` +
+      `Centro: ${payload.schoolName} (${payload.city})\n` +
+      `Perfil: ${payload.role}\n` +
+      `Teléfono: ${payload.phone || 'No indicado'}\n` +
+      `Comentarios: ${payload.notes || 'Ninguno'}\n`;
+    const mailtoHref = `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    try {
+      if (!isBackendConfigured()) throw new Error('NO_BACKEND');
+      const base = String(cfg.backendUrl || '').replace(/\/+$/, '');
+      const ep = cfg.requestLicenseEndpoint || '/api/suite/request-license';
+      let idToken = '';
+      try {
+        const user = await waitForCurrentUser(1500);
+        if (user) idToken = await user.getIdToken();
+      } catch {}
+      const headers = { 'Content-Type': 'application/json' };
+      if (idToken) headers.Authorization = `Bearer ${idToken}`;
+      const res = await fetch(`${base}${ep}`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        return { ok: true, via: 'backend', payload, supportEmail, mailtoHref, reqUrl };
+      }
+      throw new Error(`HTTP_${res.status}`);
+    } catch {
+      return { ok: false, via: 'mailto', payload, supportEmail, mailtoHref, reqUrl };
+    }
   }
 
   window.AulyaLicense = {
@@ -1108,6 +1223,9 @@
     getStatus,
     openAuthModal,
     openRequestModal,
+    signInWithGoogle,
+    signInWithEmail,
+    submitLicenseRequest,
     signOut,
     refreshBanner: renderDemoBanner,
     onChange(fn) {

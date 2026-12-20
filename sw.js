@@ -1,15 +1,15 @@
-const CACHE_NAME = 'seneca-clic-v33';
+const CACHE_NAME = 'seneca-clic-v34';
 const ASSETS = [
   './',
   './index.html',
   './privacidad.html',
-  './styles.css?v=33',
+  './styles.css?v=34',
   './aulya-license.css?v=31',
   './aulya-license-config.js?v=32',
-  './aulya-license.js?v=33',
+  './aulya-license.js?v=34',
   './routes-data.js?v=25',
   './semantic-search.js?v=16',
-  './app.js?v=33',
+  './app.js?v=34',
   './manifest.webmanifest?v=28',
   './icons/aulya-logo.png?v=31',
   './icons/icon-192.png?v=12',
