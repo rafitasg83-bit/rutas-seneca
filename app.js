@@ -2118,13 +2118,15 @@
     const status = (window.AulyaLicense && typeof window.AulyaLicense.getStatus === 'function')
       ? window.AulyaLicense.getStatus()
       : null;
+    const lic = (status && status.license) ? status.license : (status || {});
     const isSignedIn = mode === 'licensed' || mode === 'trial' || mode === 'trial_exhausted';
-    const email = (status && status.email) || '';
-    const displayName = (status && status.displayName) || '';
-    const school = (status && status.schoolName) || (mode === 'licensed' ? 'Centro autorizado' : 'Cuenta docente');
-    const planLabel = (status && status.plan === 'superlicencia')
+    const email = lic.email || (status && status.email) || '';
+    const displayName = lic.displayName || (status && status.displayName) || '';
+    const school = lic.schoolName || (status && status.schoolName) || (mode === 'licensed' ? 'Centro autorizado' : 'Cuenta docente');
+    const plan = lic.plan || (status && status.plan) || '';
+    const planLabel = (plan === 'superlicencia')
       ? '✓ Superlicencia'
-      : ((status && status.plan === 'vitalicia')
+      : ((plan === 'vitalicia')
         ? '✓ Licencia vitalicia'
         : (mode === 'licensed'
           ? '✓ Licencia activa'
@@ -2144,7 +2146,7 @@
       accountAvatarInitials.textContent = initials;
     }
     if (accountPopAvatar) accountPopAvatar.textContent = initials;
-    if (accountPopSchool) accountPopSchool.textContent = school;
+    if (accountPopSchool) accountPopSchool.textContent = displayName || school;
     if (accountPopEmail) accountPopEmail.textContent = email || 'Sesión activa';
     if (accountPopPlan) accountPopPlan.textContent = planLabel;
     if (accountPopLicenseBtn) accountPopLicenseBtn.classList.toggle('hidden', mode === 'licensed');
@@ -2158,9 +2160,9 @@
     const mobLicPill = document.getElementById('mobileHeroLicensePill');
     if (mobEyebrow && mobLicPill) {
       if (mode === 'licensed') {
-        const tag = (status && status.plan === 'superlicencia')
+        const tag = (plan === 'superlicencia')
           ? '✓ Superlicencia'
-          : ((status && status.plan === 'vitalicia') ? '✓ Licencia vitalicia' : '✓ Licencia activa');
+          : ((plan === 'vitalicia') ? '✓ Licencia vitalicia' : '✓ Licencia activa');
         mobEyebrow.classList.add('hidden');
         mobLicPill.classList.remove('hidden');
         mobLicPill.innerHTML = `<span class="mob-lic-tag">${escapeHTML(tag)}</span><span class="mob-lic-sep">·</span><span class="mob-lic-school">${escapeHTML(school)}</span>`;

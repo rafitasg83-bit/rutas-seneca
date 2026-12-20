@@ -141,11 +141,16 @@
   }
 
   function getStatus() {
+    const lic = licenseState || {};
     return {
       unlocked: isUnlocked(),
       mode: getAccessMode(),
       trial: getTrialInfo(),
       configured: isFirebaseConfigured() && isBackendConfigured(),
+      email: lic.email || '',
+      displayName: lic.displayName || '',
+      schoolName: lic.schoolName || '',
+      plan: lic.plan || '',
       license: licenseState
     };
   }
@@ -1111,11 +1116,30 @@
     }
   };
 
+  async function silentSyncUserProfile() {
+    if (!isFirebaseConfigured() || !licenseState) return;
+    if (licenseState.displayName && licenseState.email) return;
+    try {
+      const user = await waitForCurrentUser(3000);
+      if (!user) return;
+      const nextEmail = user.email || licenseState.email || '';
+      const nextName = user.displayName || licenseState.displayName || '';
+      if (nextEmail !== licenseState.email || nextName !== licenseState.displayName) {
+        saveLicense({
+          ...licenseState,
+          email: nextEmail,
+          displayName: nextName
+        });
+      }
+    } catch {}
+  }
+
   function start() {
     renderDemoBanner();
     silentVerifyTabletIfNeeded();
     bootFirebaseAndRedirect();
     silentSyncTrialState();
+    silentSyncUserProfile();
   }
 
   if (document.readyState === 'loading') {
