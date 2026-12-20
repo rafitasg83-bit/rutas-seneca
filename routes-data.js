@@ -1,5 +1,5 @@
 // =========================================================================
-// Catálogo base de Séneca Clic (344 rutas verificadas)
+// Catálogo base de Séneca Clic (352 rutas verificadas)
 // © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 
@@ -10143,6 +10143,258 @@ window.SENECA_BASE_ROUTES = [
     "sources": [
       "https://blogsaverroes.juntadeandalucia.es/iesodiel/files/2026/02/Guia-de-uso-PDI-IES-Odiel.pdf",
       "https://blogsaverroes.juntadeandalucia.es/hojaderuta/2024/11/01/los-accesos-directos-en-seneca/"
+    ]
+  },
+  {
+    "id": "competencia-digital-test",
+    "title": "Realizar el test de Competencia Digital Docente",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Personal",
+      "Competencia Digital Docente",
+      "Test CDD"
+    ],
+    "description": "Accede al test de Competencia Digital Docente para cumplimentarlo y consultar el resultado individual disponible en Séneca.",
+    "tip": "La página de recursos del IES Lauretum identifica expresamente la ruta Personal > Competencia Digital Docente > Test CDD. La fuente describe el acceso al test; no acredita que el menú siga visible para todos los perfiles o convocatorias.",
+    "keywords": [
+      "competencia digital docente",
+      "CDD",
+      "test CDD",
+      "resultado individual"
+    ],
+    "related": [
+      "consultar-cdd",
+      "tde-rubrica-autodiagnostico",
+      "formacion-cep"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-20",
+    "sources": [
+      "https://blogsaverroes.juntadeandalucia.es/ieslauretum/tde-formacion-para-turtores-ras/"
+    ]
+  },
+  {
+    "id": "informe-personal-cumplimentar",
+    "title": "Cumplimentar el informe personal del alumnado",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Tutoría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Informes",
+      "Informes personales",
+      "Cumplimentar informes"
+    ],
+    "description": "Accede a los informes personales, selecciona curso, unidad e informe, actualiza el listado y cumplimenta la información correspondiente a cada alumno o alumna.",
+    "tip": "La página del IES Lauretum detalla esta secuencia para cumplimentar informes personales y observaciones del alumnado. La ruta se incorpora como documented; confirmar la denominación exacta del menú en la versión activa.",
+    "keywords": [
+      "informe personal",
+      "observaciones",
+      "tutoría",
+      "cumplimentar informe"
+    ],
+    "related": [
+      "evaluacion-informe-individualizado",
+      "informe-traslado",
+      "informe-final-etapa-6ep"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-20",
+    "sources": [
+      "https://blogsaverroes.juntadeandalucia.es/ieslauretum/tde-formacion-para-turtores-ras/"
+    ]
+  },
+  {
+    "id": "informe-oficial-expediente-electronico",
+    "title": "Consultar el informe oficial de evaluación y el expediente electrónico",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Tutoría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Evaluación",
+      "Información sobre la evolución educativa"
+    ],
+    "description": "Accede a la información oficial de evaluación y al expediente electrónico del alumnado desde el módulo de evolución educativa.",
+    "tip": "La guía de Séneca para el profesorado identifica esta ruta y señala que el acceso corresponde al perfil directivo y al profesorado que ejerce la tutoría. No se crea una subruta no descrita por la fuente.",
+    "keywords": [
+      "informe oficial de evaluación",
+      "expediente electrónico",
+      "evolución educativa"
+    ],
+    "related": [
+      "transito-informacion",
+      "expediente-academico-6ep",
+      "historial-academico-6ep"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-20",
+    "sources": [
+      "https://blogsaverroes.juntadeandalucia.es/senecaprofesorado/generacion-de-documentos/"
+    ]
+  },
+  {
+    "id": "cuaderno-cargar-grupos-alumnado",
+    "title": "Cargar o actualizar los grupos de alumnado del Cuaderno de clase",
+    "category": "Cuaderno de Clase",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Alumnado",
+      "Mis alumnos y alumnas",
+      "Grupo de alumnos/as"
+    ],
+    "description": "Carga los grupos de alumnado en el Cuaderno de clase o actualiza la selección cuando hayan cambiado el horario o los grupos asignados.",
+    "tip": "El documento Cuaderno Séneca (enero de 2026) indica expresamente esta ruta desde el perfil Profesorado y describe la acción de aceptar para cargar o actualizar los grupos.",
+    "keywords": [
+      "cargar grupos",
+      "actualizar grupos",
+      "cuaderno de clase",
+      "mis alumnos"
+    ],
+    "related": [
+      "grupos-alumnos",
+      "cuaderno-parametros-configuracion",
+      "cuaderno-actividades"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-20",
+    "sources": [
+      "https://blogsaverroes.juntadeandalucia.es/ceipsanjoseartesano/files/2026/01/Cuaderno-Seneca.docx.pdf"
+    ]
+  },
+  {
+    "id": "cuaderno-parametros-configuracion",
+    "title": "Configurar los parámetros del Cuaderno de clase",
+    "category": "Cuaderno de Clase",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Alumnado",
+      "Cuaderno de clase",
+      "Parámetros"
+    ],
+    "description": "Accede a la configuración de parámetros del Cuaderno de clase, donde se gestionan categorías evaluables y opciones de actitud y comentarios.",
+    "tip": "El documento Cuaderno Séneca (enero de 2026) identifica expresamente la ruta Parámetros y describe las categorías evaluables, actitud y comentarios. La configuración concreta puede variar según etapa y currículo cargado.",
+    "keywords": [
+      "parámetros",
+      "configuración cuaderno",
+      "categorías evaluables",
+      "actitud",
+      "comentarios"
+    ],
+    "related": [
+      "cuaderno-crear-categorias",
+      "cuaderno-modelo-calificacion",
+      "cuaderno-visibilidad-familias"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-20",
+    "sources": [
+      "https://blogsaverroes.juntadeandalucia.es/ceipsanjoseartesano/files/2026/01/Cuaderno-Seneca.docx.pdf"
+    ]
+  },
+  {
+    "id": "cuaderno-crear-categorias",
+    "title": "Crear categorías evaluables en el Cuaderno de clase",
+    "category": "Cuaderno de Clase",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Alumnado",
+      "Cuaderno de clase",
+      "Parámetros"
+    ],
+    "description": "Crea categorías evaluables indicando descripción, abreviatura, orden de presentación y si la categoría es diaria o no diaria.",
+    "tip": "El documento Cuaderno Séneca (enero de 2026) detalla la opción Parámetros/+ y los campos de creación de categorías. Es una acción dentro de la pantalla Parámetros, no un menú independiente.",
+    "keywords": [
+      "crear categoría",
+      "categorías evaluables",
+      "parámetros",
+      "diaria",
+      "no diaria"
+    ],
+    "related": [
+      "cuaderno-parametros-configuracion",
+      "cuaderno-config",
+      "cuaderno-actividades"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-20",
+    "sources": [
+      "https://blogsaverroes.juntadeandalucia.es/ceipsanjoseartesano/files/2026/01/Cuaderno-Seneca.docx.pdf"
+    ]
+  },
+  {
+    "id": "cuaderno-resumen-vision-global",
+    "title": "Consultar el resumen del Cuaderno y la visión global por área o materia",
+    "category": "Cuaderno de Clase",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Alumnado",
+      "Cuaderno de clase",
+      "Cuaderno"
+    ],
+    "description": "Selecciona curso y trimestre y abre la opción Resumen para consultar el ajuste y la propuesta de nota; la visión global por área o materia permite revisar los criterios evaluados.",
+    "tip": "El documento Cuaderno Séneca (enero de 2026) indica la ruta hasta Cuaderno y la acción de abrir Resumen en la parte superior derecha. También describe la consulta de la visión global por área/materia.",
+    "keywords": [
+      "resumen cuaderno",
+      "visión global",
+      "área",
+      "materia",
+      "criterios evaluados",
+      "propuesta de nota"
+    ],
+    "related": [
+      "cuaderno-trasladar-notas",
+      "informe-anual-vision-global",
+      "cuaderno-calificar"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-20",
+    "sources": [
+      "https://blogsaverroes.juntadeandalucia.es/ceipsanjoseartesano/files/2026/01/Cuaderno-Seneca.docx.pdf"
+    ]
+  },
+  {
+    "id": "cuaderno-documentos-profesor",
+    "title": "Generar documentos del Cuaderno de clase",
+    "category": "Documentos y Firmas",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Utilidades",
+      "Documentos",
+      "Alumnado",
+      "Seguimiento académico",
+      "Cuaderno del profesor"
+    ],
+    "description": "Accede al árbol de documentos para generar documentos relacionados con el Cuaderno del profesor, como actividades evaluables y resumen del cuaderno.",
+    "tip": "El documento Cuaderno Séneca (enero de 2026) cita expresamente esta ruta para descargar documentos en PDF. La guía de Séneca para el profesorado confirma además el árbol Utilidades > Documentos > Alumnado > Seguimiento académico para informes del Cuaderno.",
+    "keywords": [
+      "documentos cuaderno",
+      "cuaderno del profesor",
+      "descargar pdf",
+      "actividades evaluables",
+      "resumen cuaderno"
+    ],
+    "related": [
+      "informes-cuaderno",
+      "cuaderno-resumen-vision-global",
+      "pedir-documentos"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-20",
+    "sources": [
+      "https://blogsaverroes.juntadeandalucia.es/ceipsanjoseartesano/files/2026/01/Cuaderno-Seneca.docx.pdf",
+      "https://blogsaverroes.juntadeandalucia.es/senecaprofesorado/generacion-de-documentos/"
     ]
   }
 ];

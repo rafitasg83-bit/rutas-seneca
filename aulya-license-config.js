@@ -7,8 +7,8 @@ window.AULYA_LICENSE_CONFIG = {
   appName: 'Séneca Clic',
   iconUrl: './icons/icon-192.png?v=12',
   demoModeEnabled: true,
-  demoBannerText: '9 de 344 rutas disponibles gratis · Desbloquea el catálogo completo con tu cuenta @g.educaand.es',
-  demoModalHeadline: 'Desbloquea las 344 rutas de Séneca Clic',
+  demoBannerText: '9 de 352 rutas disponibles gratis · Desbloquea el catálogo completo con tu cuenta @g.educaand.es',
+  demoModalHeadline: 'Desbloquea las 352 rutas de Séneca Clic',
   demoModalSubtitle: 'Inicia sesión con tu cuenta @g.educaand.es (o correo verificado). Los centros con licencia vitalicia o suscripción activa entran automáticamente.',
   firebaseConfig: {
     apiKey: 'AIzaSyBTXFRS3GKCYjlvCU2SjVcSpj8StiU0azQ',
