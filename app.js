@@ -1237,6 +1237,7 @@
       workspaceView.classList.remove('hidden');
       renderWorkspace();
     }
+    syncMobileTabBar();
   }
 
   function goHome() {
@@ -1956,6 +1957,60 @@
 
   document.getElementById('brandReset').addEventListener('click', goHome);
   document.getElementById('backHomeBtn').addEventListener('click', goHome);
+
+  const tabHomeBtn = document.getElementById('tabHomeBtn');
+  const tabExploreBtn = document.getElementById('tabExploreBtn');
+  const tabFavsBtn = document.getElementById('tabFavsBtn');
+  const tabAccountBtn = document.getElementById('tabAccountBtn');
+  const mobileFavBadge = document.getElementById('mobileFavBadge');
+  const mobileAccountLabel = document.getElementById('mobileAccountLabel');
+
+  function syncMobileTabBar() {
+    if (!tabHomeBtn) return;
+    const isHome = state.view === 'home';
+    const isFavs = state.view === 'workspace' && state.onlyFavorites;
+    const isExplore = state.view === 'workspace' && !state.onlyFavorites;
+    tabHomeBtn.classList.toggle('is-active', isHome);
+    tabExploreBtn.classList.toggle('is-active', isExplore);
+    tabFavsBtn.classList.toggle('is-active', isFavs);
+    if (mobileFavBadge) {
+      mobileFavBadge.textContent = String(state.favorites.length);
+      mobileFavBadge.hidden = state.favorites.length === 0;
+    }
+    if (mobileAccountLabel) {
+      const mode = getLicenseMode();
+      if (mode === 'licensed') mobileAccountLabel.textContent = 'Licencia';
+      else if (mode === 'trial') mobileAccountLabel.textContent = `${getTrialInfo().remaining}/5 gratis`;
+      else if (mode === 'trial_exhausted') mobileAccountLabel.textContent = 'Activar';
+      else mobileAccountLabel.textContent = 'Acceso';
+    }
+  }
+
+  if (tabHomeBtn) tabHomeBtn.addEventListener('click', () => { goHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  if (tabExploreBtn) tabExploreBtn.addEventListener('click', () => {
+    state.view = 'workspace';
+    state.onlyFavorites = false;
+    state.category = 'Todas';
+    state.selectedRouteId = null;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  if (tabFavsBtn) tabFavsBtn.addEventListener('click', () => {
+    state.view = 'workspace';
+    state.onlyFavorites = true;
+    state.query = '';
+    searchInput.value = '';
+    state.selectedRouteId = null;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  if (tabAccountBtn) tabAccountBtn.addEventListener('click', () => {
+    if (!window.AulyaLicense) return;
+    const mode = getLicenseMode();
+    if (mode === 'trial_exhausted') window.AulyaLicense.openRequestModal('');
+    else window.AulyaLicense.openAuthModal('');
+  });
+
   document.getElementById('openAddModalBtn').addEventListener('click', () => openEditorModal(null));
   document.getElementById('closeEditorBtn').addEventListener('click', closeEditorModal);
   document.getElementById('cancelEditorBtn').addEventListener('click', closeEditorModal);

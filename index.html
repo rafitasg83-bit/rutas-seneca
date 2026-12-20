@@ -23,8 +23,8 @@
       location.replace('https://' + location.host + location.pathname + location.search + location.hash);
     }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=17" />
-  <link rel="stylesheet" href="./aulya-license.css?v=27" />
+  <link rel="stylesheet" href="./styles.css?v=29" />
+  <link rel="stylesheet" href="./aulya-license.css?v=29" />
   <script>
     (function () {
       try {
@@ -82,12 +82,12 @@
           </svg>
         </button>
 
-        <button id="openAddModalBtn" type="button" class="pill-btn pill-btn-primary">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <button id="openAddModalBtn" type="button" class="pill-btn pill-btn-subtle" title="Añadir ruta personalizada">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
-          <span>Nueva</span>
+          <span class="hide-mobile">Nueva ruta</span>
         </button>
       </div>
     </div>
@@ -566,6 +566,40 @@
     </div>
   </div>
 
+  <!-- Mobile Native Tab Bar (iOS / Android Play Store experience) -->
+  <nav id="mobileTabBar" class="mobile-tabbar" aria-label="Navegación principal">
+    <button type="button" class="mobile-tab is-active" data-tab="home" id="tabHomeBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9.5L12 3l9 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20V9.5z"></path>
+        <polyline points="9 21.5 9 12.5 15 12.5 15 21.5"></polyline>
+      </svg>
+      <span>Inicio</span>
+    </button>
+    <button type="button" class="mobile-tab" data-tab="explore" id="tabExploreBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7.5"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <span>Explorar</span>
+    </button>
+    <button type="button" class="mobile-tab" data-tab="favorites" id="tabFavsBtn">
+      <span class="mobile-tab-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span id="mobileFavBadge" class="mobile-tab-badge">0</span>
+      </span>
+      <span>Guardadas</span>
+    </button>
+    <button type="button" class="mobile-tab" data-tab="account" id="tabAccountBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        <polyline points="9 12 11 14 15 10"></polyline>
+      </svg>
+      <span id="mobileAccountLabel">Acceso</span>
+    </button>
+  </nav>
+
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite">
     <div class="toast-pill">
@@ -580,6 +614,6 @@
   <script src="./semantic-search.js?v=16"></script>
   <script src="./aulya-license-config.js?v=26"></script>
   <script src="./aulya-license.js?v=27"></script>
-  <script src="./app.js?v=26"></script>
+  <script src="./app.js?v=29"></script>
 </body>
 </html>

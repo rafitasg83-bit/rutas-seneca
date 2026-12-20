@@ -8,22 +8,29 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 12px;
+  gap: 8px 12px;
   width: 100%;
   max-width: 100%;
-  padding: 10px 14px;
+  padding: 9px 14px;
   margin-bottom: 12px;
-  border-radius: 16px;
-  background: linear-gradient(90deg, #06244e 0%, #0b336b 68%, #0c446d 100%);
-  border: 1px solid rgba(46, 230, 155, 0.28);
-  color: #f0f7ff;
-  box-shadow: 0 8px 22px -12px rgba(6, 36, 78, 0.45);
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(6, 36, 78, 0.10);
+  color: #071e3d;
+  box-shadow: 0 4px 16px -10px rgba(6, 36, 78, 0.14);
   font-size: 12.5px;
 }
 
+[data-theme="dark"] .aulya-demo-bar {
+  background: rgba(10, 29, 59, 0.92);
+  border-color: rgba(148, 197, 255, 0.16);
+  color: #eef5ff;
+  box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.55);
+}
+
 .aulya-demo-bar.is-unlocked {
-  background: linear-gradient(90deg, rgba(13, 150, 104, 0.12) 0%, rgba(0, 201, 167, 0.12) 100%);
-  border-color: rgba(13, 150, 104, 0.24);
+  background: linear-gradient(90deg, rgba(13, 150, 104, 0.09) 0%, rgba(0, 201, 167, 0.09) 100%);
+  border-color: rgba(13, 150, 104, 0.22);
   color: inherit;
   box-shadow: none;
   padding: 7px 14px;
@@ -41,10 +48,10 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 9px;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(46, 230, 155, 0.18);
-  border: 1px solid rgba(46, 230, 155, 0.35);
+  background: #06244e;
+  border: 1px solid #06244e;
   color: #5cf5b4;
   font-size: 10.5px;
   font-weight: 700;
@@ -54,9 +61,15 @@
   flex-shrink: 0;
 }
 
+[data-theme="dark"] .aulya-demo-pill {
+  background: rgba(46, 230, 155, 0.16);
+  border-color: rgba(46, 230, 155, 0.34);
+  color: #5cf5b4;
+}
+
 .aulya-demo-bar.is-unlocked .aulya-demo-pill {
-  background: rgba(13, 150, 104, 0.16);
-  border-color: rgba(13, 150, 104, 0.28);
+  background: rgba(13, 150, 104, 0.14);
+  border-color: rgba(13, 150, 104, 0.26);
   color: #0b8a61;
 }
 
@@ -78,10 +91,14 @@
   .aulya-demo-bar {
     flex-direction: column;
     align-items: stretch;
+    padding: 11px 13px;
+    gap: 10px;
   }
   .aulya-demo-left {
     flex: none;
+    flex-direction: column;
     align-items: flex-start;
+    gap: 6px;
   }
   .aulya-demo-actions {
     width: 100%;
@@ -119,29 +136,55 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 29px;
-  padding: 0 11px;
+  height: 30px;
+  padding: 0 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.08);
-  color: #e8f3ff;
+  border: 1px solid rgba(6, 36, 78, 0.16);
+  background: #f4f8fc;
+  color: #06244e;
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.14s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .aulya-demo-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: #e7f0fa;
+  border-color: rgba(6, 36, 78, 0.26);
+}
+
+[data-theme="dark"] .aulya-demo-btn-ghost,
+.aulya-demo-bar.is-trial .aulya-demo-btn-ghost,
+.aulya-demo-bar.is-exhausted .aulya-demo-btn-ghost {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.10);
+  color: #eef6ff;
+}
+
+[data-theme="dark"] .aulya-demo-btn-ghost:hover,
+.aulya-demo-bar.is-trial .aulya-demo-btn-ghost:hover,
+.aulya-demo-bar.is-exhausted .aulya-demo-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.aulya-demo-bar.is-trial,
+.aulya-demo-bar.is-exhausted {
+  color: #f0f7ff;
 }
 
 .aulya-demo-bar.is-unlocked .aulya-demo-btn-ghost {
   border-color: rgba(6, 36, 78, 0.16);
   background: rgba(255, 255, 255, 0.72);
   color: #06244e;
+}
+
+[data-theme="dark"] .aulya-demo-bar.is-unlocked .aulya-demo-btn-ghost {
+  border-color: rgba(148, 197, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8f3ff;
 }
 
 /* Locked Route Card inside Séneca Clic Inspector / Sheet */

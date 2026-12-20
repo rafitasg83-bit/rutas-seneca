@@ -1867,3 +1867,542 @@ mark.hl {
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sheetUp { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* ==========================================================================
+   AULYA PRO REDESIGN LAYER (v29) — Executive Apple/Aulya Precision
+   ========================================================================== */
+:root {
+  --bg: #f3f6fb;
+  --bg-wash: linear-gradient(180deg, #ebf2fa 0%, #f3f6fb 220px, #f3f6fb 100%);
+  --surface: #ffffff;
+  --surface-2: #edf2f8;
+  --surface-hover: #f4f8fd;
+  --surface-selected: rgba(0, 184, 156, 0.09);
+  --border: rgba(6, 36, 78, 0.11);
+  --border-soft: rgba(6, 36, 78, 0.075);
+  --shadow-xs: 0 1px 2px rgba(6, 36, 78, 0.04), 0 4px 12px -6px rgba(6, 36, 78, 0.07);
+  --shadow-sm: 0 2px 4px rgba(6, 36, 78, 0.04), 0 12px 28px -12px rgba(6, 36, 78, 0.14);
+}
+
+:root[data-theme="dark"] {
+  --bg: #040f22;
+  --bg-wash: linear-gradient(180deg, #061835 0%, #040f22 220px, #040f22 100%);
+  --surface: #0a1b36;
+  --surface-2: #10264a;
+  --surface-hover: #0e2242;
+  --surface-selected: rgba(46, 230, 155, 0.13);
+}
+
+/* Subtle topbar refinement */
+.topbar {
+  background: rgba(6, 36, 78, 0.97);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 2px 16px -6px rgba(4, 15, 34, 0.42);
+}
+
+.topbar-inner {
+  height: 56px;
+}
+
+.pill-btn-subtle {
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e8f3ff;
+}
+
+.pill-btn-subtle:hover {
+  background: rgba(46, 230, 155, 0.18);
+  border-color: rgba(46, 230, 155, 0.42);
+  color: #ffffff;
+}
+
+/* On mobile, hide duplicate Guardadas button in topbar since it lives in the native bottom tab bar */
+@media (max-width: 767px) {
+  #toggleFavoritesBtn {
+    display: none;
+  }
+  .app-shell {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0));
+  }
+}
+
+/* Executive Aulya Midnight-Navy Spotlight Hero */
+.spotlight-section {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(0, 201, 167, 0.28), transparent 44%),
+    radial-gradient(circle at 8% 100%, rgba(56, 182, 255, 0.18), transparent 42%),
+    linear-gradient(140deg, #041937 0%, #06244e 55%, #0b3c68 100%);
+  border: 1px solid rgba(46, 230, 155, 0.22);
+  border-radius: 22px;
+  padding: 20px 20px 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 18px 40px -22px rgba(4, 18, 39, 0.55);
+}
+
+@media (min-width: 640px) {
+  .spotlight-section {
+    padding: 24px 26px 20px;
+  }
+}
+
+.spotlight-section::after {
+  display: none;
+}
+
+:root[data-theme="dark"] .spotlight-section {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(0, 201, 167, 0.22), transparent 44%),
+    linear-gradient(140deg, #061b3a 0%, #092752 60%, #0b395c 100%);
+  border-color: rgba(46, 230, 155, 0.24);
+}
+
+.spotlight-heading {
+  margin-bottom: 13px;
+}
+
+.spotlight-heading h1 {
+  color: #ffffff;
+  font-size: clamp(19px, 4.8vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.spotlight-count {
+  color: #5cf5b4;
+  background: rgba(46, 230, 155, 0.14);
+  border: 1px solid rgba(46, 230, 155, 0.32);
+  padding: 4px 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.search-shell {
+  height: 50px;
+  padding: 0 16px;
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  border-radius: 15px;
+  box-shadow: 0 10px 28px -10px rgba(2, 12, 28, 0.45);
+}
+
+:root[data-theme="dark"] .search-shell {
+  background: rgba(4, 15, 34, 0.92);
+  border-color: rgba(148, 197, 255, 0.24);
+}
+
+.search-shell:focus-within {
+  border-color: #2ee69b;
+  box-shadow: 0 0 0 4px rgba(46, 230, 155, 0.22), 0 12px 30px -10px rgba(2, 12, 28, 0.5);
+}
+
+.search-shell svg.search-icon {
+  color: #0b356e;
+}
+
+:root[data-theme="dark"] .search-shell svg.search-icon {
+  color: #5cf5b4;
+}
+
+.search-input {
+  color: #06244e;
+  font-weight: 500;
+}
+
+:root[data-theme="dark"] .search-input {
+  color: #f0f6ff;
+}
+
+.search-input::placeholder {
+  color: #6b819b;
+}
+
+.quick-strip {
+  margin-top: 12px;
+  gap: 7px;
+}
+
+.quick-chip {
+  height: 30px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(240, 247, 255, 0.94);
+  font-weight: 600;
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+}
+
+.quick-chip:hover {
+  background: rgba(46, 230, 155, 0.20);
+  border-color: rgba(46, 230, 155, 0.48);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+:root[data-theme="dark"] .quick-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(148, 197, 255, 0.18);
+  color: #e8f3ff;
+}
+
+/* Disciplined Pure-White Pinned Access Cards (No Rainbow Pastels) */
+.home-hub {
+  gap: 22px;
+}
+
+.hub-header {
+  margin-bottom: 11px;
+}
+
+.hub-title {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.pinned-tile,
+.pinned-tile:nth-child(4n+1),
+.pinned-tile:nth-child(4n+2),
+.pinned-tile:nth-child(4n+3),
+.pinned-tile:nth-child(4n+4) {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 14px 38px 14px 18px;
+  box-shadow: var(--shadow-xs);
+}
+
+.pinned-tile::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: #00b89c;
+}
+
+.pinned-tile:nth-child(4n+2)::before { background: #06244e; }
+.pinned-tile:nth-child(4n+3)::before { background: #0072e5; }
+.pinned-tile:nth-child(4n+4)::before { background: #0b8a61; }
+
+.pinned-tile:nth-child(4n+1) .pinned-path,
+.pinned-tile:nth-child(4n+2) .pinned-path,
+.pinned-tile:nth-child(4n+3) .pinned-path,
+.pinned-tile:nth-child(4n+4) .pinned-path {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+:root[data-theme="dark"] .pinned-tile,
+:root[data-theme="dark"] .pinned-tile:nth-child(4n+1),
+:root[data-theme="dark"] .pinned-tile:nth-child(4n+2),
+:root[data-theme="dark"] .pinned-tile:nth-child(4n+3),
+:root[data-theme="dark"] .pinned-tile:nth-child(4n+4) {
+  background: var(--surface);
+  border-color: var(--border-soft);
+}
+
+:root[data-theme="dark"] .pinned-tile::before { background: #2ee69b; }
+:root[data-theme="dark"] .pinned-tile:nth-child(4n+2)::before { background: #38b6ff; }
+:root[data-theme="dark"] .pinned-tile:nth-child(4n+3)::before { background: #00c4d4; }
+:root[data-theme="dark"] .pinned-tile:nth-child(4n+4)::before { background: #5cf5b4; }
+
+:root[data-theme="dark"] .pinned-tile:nth-child(4n+1) .pinned-path,
+:root[data-theme="dark"] .pinned-tile:nth-child(4n+2) .pinned-path,
+:root[data-theme="dark"] .pinned-tile:nth-child(4n+3) .pinned-path,
+:root[data-theme="dark"] .pinned-tile:nth-child(4n+4) .pinned-path {
+  color: var(--ink-muted);
+}
+
+.pinned-tile:hover {
+  border-color: rgba(0, 184, 156, 0.36);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+/* Harmonic Aulya Brand Palette for 9 Category Tiles */
+.cat-directory {
+  gap: 11px;
+}
+
+.cat-tile {
+  border-radius: 17px;
+  padding: 15px 16px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.18s ease;
+}
+
+.cat-tile:hover {
+  border-color: rgba(0, 184, 156, 0.42);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.cat-tile:hover .cat-tile-meta svg {
+  transform: translateX(2px);
+  color: #00b89c;
+}
+
+.cat-tile-meta svg {
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.cat-tile-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+/* Curated Aulya Navy / Ocean / Teal / Emerald harmony (no clashing pinks/purples) */
+.cat-tile:nth-child(9n+1) .cat-tile-icon { background: rgba(0, 184, 156, 0.12); color: #008f78; }
+.cat-tile:nth-child(9n+2) .cat-tile-icon { background: rgba(6, 36, 78, 0.09); color: #06244e; }
+.cat-tile:nth-child(9n+3) .cat-tile-icon { background: rgba(0, 114, 229, 0.11); color: #0062c4; }
+.cat-tile:nth-child(9n+4) .cat-tile-icon { background: rgba(12, 116, 137, 0.12); color: #0b6e82; }
+.cat-tile:nth-child(9n+5) .cat-tile-icon { background: rgba(11, 138, 97, 0.12); color: #0b8a61; }
+.cat-tile:nth-child(9n+6) .cat-tile-icon { background: rgba(6, 36, 78, 0.09); color: #0b3c75; }
+.cat-tile:nth-child(9n+7) .cat-tile-icon { background: rgba(0, 150, 199, 0.12); color: #0077a8; }
+.cat-tile:nth-child(9n+8) .cat-tile-icon { background: rgba(0, 184, 156, 0.12); color: #0a7e68; }
+.cat-tile:nth-child(9n+9) .cat-tile-icon { background: rgba(6, 36, 78, 0.10); color: #06244e; }
+
+:root[data-theme="dark"] .cat-tile:nth-child(9n+1) .cat-tile-icon,
+:root[data-theme="dark"] .cat-tile:nth-child(9n+5) .cat-tile-icon,
+:root[data-theme="dark"] .cat-tile:nth-child(9n+8) .cat-tile-icon {
+  background: rgba(46, 230, 155, 0.14); color: #5cf5b4;
+}
+:root[data-theme="dark"] .cat-tile:nth-child(9n+2) .cat-tile-icon,
+:root[data-theme="dark"] .cat-tile:nth-child(9n+6) .cat-tile-icon,
+:root[data-theme="dark"] .cat-tile:nth-child(9n+9) .cat-tile-icon {
+  background: rgba(56, 182, 255, 0.15); color: #7dd3fc;
+}
+:root[data-theme="dark"] .cat-tile:nth-child(9n+3) .cat-tile-icon,
+:root[data-theme="dark"] .cat-tile:nth-child(9n+4) .cat-tile-icon,
+:root[data-theme="dark"] .cat-tile:nth-child(9n+7) .cat-tile-icon {
+  background: rgba(0, 196, 212, 0.15); color: #38e2f0;
+}
+
+.cat-tile-meta {
+  color: #0b8a61;
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .cat-tile-meta {
+  color: #5cf5b4;
+}
+
+/* Route List & Signature Navy+Mint Final Breadcrumb */
+.route-row {
+  position: relative;
+  padding: 13px 16px;
+}
+
+.route-row.selected {
+  background: var(--surface-selected);
+}
+
+.route-row.selected::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: #00b89c;
+}
+
+.path-box {
+  background: #f5f9fe;
+  border: 1px solid rgba(6, 36, 78, 0.09);
+  border-radius: 16px;
+  padding: 15px 16px;
+}
+
+:root[data-theme="dark"] .path-box {
+  background: rgba(6, 24, 52, 0.72);
+  border-color: rgba(148, 197, 255, 0.14);
+}
+
+.crumb {
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: #ffffff;
+  border: 1px solid rgba(6, 36, 78, 0.11);
+  color: #0b356e;
+}
+
+:root[data-theme="dark"] .crumb {
+  background: #0f2648;
+  border-color: rgba(148, 197, 255, 0.16);
+  color: #e4f0ff;
+}
+
+.crumb-final {
+  background: #06244e;
+  border-color: #06244e;
+  color: #5cf5b4;
+  font-weight: 700;
+  box-shadow: 0 3px 10px -4px rgba(6, 36, 78, 0.45);
+}
+
+:root[data-theme="dark"] .crumb-final {
+  background: linear-gradient(135deg, #00c9a7 0%, #24e4bc 100%);
+  border-color: transparent;
+  color: #041937;
+}
+
+/* Native Frosted-Glass Mobile Bottom Tab Bar (< 768px) */
+.mobile-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 7px 8px calc(8px + env(safe-area-inset-bottom, 0));
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid rgba(6, 36, 78, 0.10);
+  box-shadow: 0 -8px 28px -12px rgba(6, 36, 78, 0.18);
+}
+
+:root[data-theme="dark"] .mobile-tabbar {
+  background: rgba(6, 21, 46, 0.94);
+  border-top-color: rgba(148, 197, 255, 0.14);
+  box-shadow: 0 -8px 28px -12px rgba(0, 0, 0, 0.6);
+}
+
+@media (min-width: 768px) {
+  .mobile-tabbar {
+    display: none;
+  }
+}
+
+.mobile-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 2px;
+  border-radius: 12px;
+  color: #5d738d;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 0.14s ease, transform 0.12s ease;
+}
+
+:root[data-theme="dark"] .mobile-tab {
+  color: #8aa7c8;
+}
+
+.mobile-tab:active {
+  transform: scale(0.94);
+}
+
+.mobile-tab.is-active {
+  color: #06244e;
+  font-weight: 700;
+}
+
+.mobile-tab.is-active svg {
+  stroke: #00a88f;
+}
+
+:root[data-theme="dark"] .mobile-tab.is-active {
+  color: #5cf5b4;
+}
+
+:root[data-theme="dark"] .mobile-tab.is-active svg {
+  stroke: #5cf5b4;
+}
+
+.mobile-tab-icon-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.mobile-tab-badge {
+  position: absolute;
+  top: -5px;
+  right: -9px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #06244e;
+  color: #5cf5b4;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+:root[data-theme="dark"] .mobile-tab-badge {
+  background: #00c9a7;
+  color: #041937;
+}
+
+@media (max-width: 767px) {
+  .toast {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0));
+  }
+}
+
+/* Executive Workspace, Inspector & Primary CTA Polish */
+.workspace-bar {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-xs);
+}
+
+.list-pane,
+.inspector-pane {
+  border-radius: 18px;
+  border-color: var(--border-soft);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #06244e 0%, #0b3c75 100%);
+  color: #ffffff;
+  border: 1px solid rgba(6, 36, 78, 0.14);
+  box-shadow: 0 6px 16px -8px rgba(6, 36, 78, 0.55);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #092e63 0%, #00a88f 100%);
+  transform: translateY(-1px);
+}
+
+:root[data-theme="dark"] .btn-primary {
+  background: linear-gradient(135deg, #00c9a7 0%, #24e4bc 100%);
+  color: #041937;
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .btn-primary:hover {
+  background: linear-gradient(135deg, #24e4bc 0%, #5cf5b4 100%);
+}
+
+.app-footer {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-soft);
+}
+
+
