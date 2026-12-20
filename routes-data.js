@@ -1,5 +1,5 @@
 // =========================================================================
-// Catálogo base de Séneca Clic (352 rutas verificadas)
+// Catálogo base de Séneca Clic (356 rutas verificadas)
 // © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 
@@ -10396,5 +10396,119 @@ window.SENECA_BASE_ROUTES = [
       "https://blogsaverroes.juntadeandalucia.es/ceipsanjoseartesano/files/2026/01/Cuaderno-Seneca.docx.pdf",
       "https://blogsaverroes.juntadeandalucia.es/senecaprofesorado/generacion-de-documentos/"
     ]
+  },
+  {
+    "id": "delegados-familias-unidad",
+    "title": "Registrar delegados y delegadas de familias (madres y padres) por unidad",
+    "category": "Comunicaciones y PASEN",
+    "profile": "Tutoría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Unidades",
+      "Delegadas o Delegados de madres y padres"
+    ],
+    "description": "Dar de alta y mantener el registro oficial de las madres y padres delegados de cada unidad/clase del centro para facilitar la coordinación y comunicación con las familias.",
+    "tip": "Puede registrarlo tanto el equipo directivo (perfil Dirección) como el tutor o tutora de la unidad.",
+    "keywords": [
+      "delegados de padres y madres",
+      "delegadas de familias",
+      "delegado de clase familias",
+      "registrar delegado padres unidad",
+      "delegados madres padres seneca"
+    ],
+    "related": [
+      "unidades-consulta",
+      "tutoria-relacion",
+      "avisos-pasen"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "convivencia-equipo-trabajo",
+    "title": "Registrar el equipo de trabajo y coordinación del Plan de Convivencia",
+    "category": "Convivencia y Orientación",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Planes y Proyectos Educativos",
+      "Convivencia Escolar",
+      "Equipo de trabajo"
+    ],
+    "description": "Incorporar al profesorado miembro del equipo de trabajo y a la persona coordinadora de Convivencia Escolar (y Bienestar) del centro para su reconocimiento y posterior certificación.",
+    "tip": "Es imprescindible registrar aquí a la persona coordinadora y al equipo de trabajo para que puedan descargar su certificación oficial al finalizar el curso.",
+    "keywords": [
+      "equipo de trabajo plan de convivencia",
+      "coordinador convivencia escolar seneca",
+      "certificacion convivencia escolar",
+      "coordinacion bienestar proteccion convivencia",
+      "alta equipo convivencia"
+    ],
+    "related": [
+      "memoria-escuela-paz",
+      "programas-descargar-certificacion-individual",
+      "certificados-planes-programas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "personal-estadillo-mensual-ausencias",
+    "title": "Generar el estadillo mensual de ausencias del personal y Libro de registro",
+    "category": "Personal y Formación",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Personal",
+      "Ausencias",
+      "Relación partes mensuales"
+    ],
+    "description": "Generar el parte o estadillo mensual con todas las ausencias del personal del centro (justificadas e injustificadas) y tramitarlo para su firma digital y puesta a disposición de Inspección.",
+    "tip": "Para descargar el documento oficial en PDF accede a: Documentos que se pueden pedir > Personal del centro > Ausencias > Libro de registro. Recuerda no reflejar diagnósticos médicos en el estadillo.",
+    "keywords": [
+      "estadillo mensual de ausencias",
+      "relacion partes mensuales personal",
+      "libro de registro ausencias profesorado",
+      "parte mensual faltas docentes",
+      "firmar estadillo ausencias inspeccion"
+    ],
+    "related": [
+      "ausencia-personal-consulta",
+      "resolver-permisos-direccion",
+      "personal-anexo-c-acta-presencia"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "personal-anexo-c-acta-presencia",
+    "title": "Generar el Anexo C: Acta de presencia horaria del personal",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos que se pueden pedir",
+      "Personal",
+      "Control de Presencia",
+      "Anexo C: Acta Presencia Horaria"
+    ],
+    "description": "Obtener el documento oficial Anexo C para recoger y controlar la presencia horaria del personal del centro distribuida por tramos horarios.",
+    "tip": "Complementa el módulo de control de presencia (Personal > Control de presencia > Registro de fichajes) y permite generar el soporte documental oficial de firmas por tramos horarios.",
+    "keywords": [
+      "anexo c acta presencia horaria",
+      "control de presencia por tramos",
+      "acta presencia horaria profesorado",
+      "hoja firmas asistencia personal seneca",
+      "documento anexo c control presencia"
+    ],
+    "related": [
+      "control-presencia",
+      "control-presencia-registro",
+      "personal-estadillo-mensual-ausencias"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-20"
   }
 ];
