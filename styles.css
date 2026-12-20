@@ -3374,5 +3374,341 @@ body {
   color: #041937;
 }
 
+/* ==========================================================================
+   AULYA V31 POLISH — Official Logo, Aulya Gestión Header Menu, Single-Search Mobile
+   ========================================================================== */
+.topbar {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+.brand-aulya-mark {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.footer-brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-brand-wordmark img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* Aulya Gestión-style Header Avatar & Account Popover */
+.account-menu-wrap {
+  position: relative;
+}
+
+.topbar .icon-pill.account-avatar-btn.is-signed-in {
+  background: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  color: #062147 !important;
+  opacity: 1 !important;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.42);
+}
+
+.topbar .icon-pill.account-avatar-btn.is-signed-in:hover {
+  background: #eefaf6 !important;
+  border-color: #5cf5b4 !important;
+  color: #062147 !important;
+}
+
+.topbar .account-avatar-btn.is-signed-in::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #00c99d;
+  border: 2px solid #062147;
+}
+
+.account-initials {
+  line-height: 1;
+}
+
+.account-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 278px;
+  max-width: calc(100vw - 24px);
+  padding: 14px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(7, 30, 61, 0.10);
+  box-shadow: 0 22px 48px -16px rgba(4, 18, 39, 0.32), 0 4px 12px rgba(4, 18, 39, 0.08);
+  color: #071e3d;
+  z-index: 80;
+  animation: fadeIn 0.14s ease-out;
+}
+
+:root[data-theme="dark"] .account-popover {
+  background: #0c2040;
+  border-color: rgba(148, 197, 255, 0.18);
+  color: #f0f6ff;
+  box-shadow: 0 24px 54px -14px rgba(0, 0, 0, 0.72);
+}
+
+.account-pop-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.account-pop-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #062147 0%, #0b447d 100%);
+  color: #5cf5b4;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.account-pop-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.account-pop-meta strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account-pop-meta span {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account-pop-badge-row {
+  margin-top: 10px;
+}
+
+.account-pop-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #d8f8ed;
+  color: #00896c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+:root[data-theme="dark"] .account-pop-pill {
+  background: rgba(46, 230, 155, 0.16);
+  color: #5cf5b4;
+}
+
+.account-pop-divider {
+  height: 1px;
+  background: var(--border-soft);
+  margin: 11px 0 7px;
+}
+
+.account-pop-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.account-pop-item:hover {
+  background: var(--surface-2);
+}
+
+.account-pop-danger {
+  color: #c92a2a;
+}
+
+.account-pop-danger:hover {
+  background: rgba(220, 38, 38, 0.09);
+}
+
+:root[data-theme="dark"] .account-pop-danger {
+  color: #ff8787;
+}
+
+/* Search bar row wrapper (desktop transparent; mobile spotlight mode) */
+.search-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-bar-row .search-shell {
+  flex: 1;
+  min-width: 0;
+}
+
+.mobile-search-cancel {
+  display: none;
+}
+
+.hero-license-mob-pill {
+  display: none;
+}
+
+/* Mobile Single-Search Flow (< 768px): Remove duplicate top search bar on Home */
+@media (max-width: 767px) {
+  .brand-aulya-mark {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hero-band {
+    padding-bottom: 22px;
+    margin-bottom: 14px;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .hero-art-mobile {
+    border-radius: 0 0 24px 24px;
+  }
+
+  .hero-sub-mobile {
+    margin-bottom: 0;
+  }
+
+  /* Sleek translucent license badge right inside the mobile navy hero when licensed */
+  .hero-license-mob-pill:not(.hidden) {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 100%;
+    padding: 4px 11px 4px 8px;
+    margin-bottom: 8px;
+    border-radius: 999px;
+    background: rgba(46, 230, 155, 0.14);
+    border: 1px solid rgba(92, 245, 180, 0.28);
+    color: #e6fff7;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .hero-license-mob-pill .mob-lic-tag {
+    color: #5cf5b4;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .hero-license-mob-pill .mob-lic-sep {
+    opacity: 0.45;
+  }
+
+  .hero-license-mob-pill .mob-lic-school {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Hide redundant body license host on mobile when licensed (it's inside hero & header menu!) */
+  body.is-licensed .mobile-license-host {
+    display: none !important;
+  }
+
+  /* On Mobile Home (when search isn't explicitly opened via center FAB), hide duplicate top search bar */
+  body.is-home:not(.mobile-search-open) .hero-band .search-bar-row {
+    display: none;
+  }
+
+  /* When user taps the center green Magnifying Glass FAB OR is inside Workspace: compact sleek search bar! */
+  body.mobile-search-open .hero-band,
+  body:not(.is-home) .hero-band {
+    padding-bottom: 14px;
+    margin-bottom: 10px;
+    border-radius: 0 0 20px 20px;
+  }
+
+  body.mobile-search-open .hero-eyebrow-mobile,
+  body.mobile-search-open .hero-license-mob-pill,
+  body.mobile-search-open .spotlight-heading,
+  body.mobile-search-open .hero-sub-mobile,
+  body:not(.is-home) .hero-eyebrow-mobile,
+  body:not(.is-home) .hero-license-mob-pill,
+  body:not(.is-home) .spotlight-heading,
+  body:not(.is-home) .hero-sub-mobile {
+    display: none !important;
+  }
+
+  body.mobile-search-open .search-bar-row,
+  body:not(.is-home) .search-bar-row {
+    display: flex;
+    padding-top: 4px;
+  }
+
+  body.mobile-search-open .search-shell,
+  body:not(.is-home) .search-shell {
+    transform: none;
+    margin-top: 0;
+    height: 46px;
+  }
+
+  body.mobile-search-open .mobile-search-cancel {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 6px;
+    border: none;
+    background: transparent;
+    color: #5cf5b4;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  /* Highlight center search FAB subtly when active */
+  body.mobile-search-open .mobile-search-fab {
+    box-shadow: 0 0 0 4px rgba(0, 198, 154, 0.28), 0 10px 22px -6px rgba(0, 168, 143, 0.72);
+    transform: scale(1.04);
+  }
+}
+
+
 
 

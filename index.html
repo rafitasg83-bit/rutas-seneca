@@ -23,8 +23,8 @@
       location.replace('https://' + location.host + location.pathname + location.search + location.hash);
     }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=30" />
-  <link rel="stylesheet" href="./aulya-license.css?v=30" />
+  <link rel="stylesheet" href="./styles.css?v=31" />
+  <link rel="stylesheet" href="./aulya-license.css?v=31" />
   <script>
     (function () {
       try {
@@ -35,22 +35,13 @@
     })();
   </script>
 </head>
-<body>
+<body class="is-home">
   <!-- Unified Aulya | Séneca Clic Navigation Bar -->
   <header class="topbar">
     <div class="topbar-inner">
       <button id="brandReset" type="button" class="brand-btn" aria-label="Inicio de Séneca Clic por Aulya">
         <span class="brand-aulya">
-          <svg class="brand-aulya-mark" width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <path d="M13.2 5.2C14.4 2.9 17.6 2.9 18.8 5.2L28.6 24.4C29.7 26.5 28.2 29 25.8 29H22.1C20.9 29 19.8 28.3 19.3 27.2L16 20.4L12.7 27.2C12.2 28.3 11.1 29 9.9 29H6.2C3.8 29 2.3 26.5 3.4 24.4L13.2 5.2Z" fill="url(#aulyaAGrad)"/>
-            <circle cx="16" cy="24.5" r="2.7" fill="#5CF5B4"/>
-            <defs>
-              <linearGradient id="aulyaAGrad" x1="4" y1="4" x2="28" y2="29" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#3AF2B8"/>
-                <stop offset="1" stop-color="#00B894"/>
-              </linearGradient>
-            </defs>
-          </svg>
+          <img class="brand-aulya-mark" src="./icons/aulya-logo.png?v=31" alt="" width="24" height="24" />
           <span class="brand-aulya-name">Aulya</span>
         </span>
         <span class="brand-sep" aria-hidden="true"></span>
@@ -82,7 +73,7 @@
           </svg>
         </button>
 
-        <button id="openManageBtn" type="button" class="icon-pill icon-pill-dot" title="Catálogo y copia de seguridad" aria-label="Gestionar catálogo">
+        <button id="openManageBtn" type="button" class="icon-pill" title="Catálogo y copia de seguridad" aria-label="Gestionar catálogo">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -106,12 +97,51 @@
           </svg>
         </button>
 
-        <button id="openAccountBtn" type="button" class="icon-pill" title="Acceso y licencia Aulya" aria-label="Mi cuenta y licencia">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-        </button>
+        <!-- Aulya Gestión-style Account Avatar + Dropdown -->
+        <div class="account-menu-wrap">
+          <button id="openAccountBtn" type="button" class="icon-pill account-avatar-btn" title="Mi cuenta y licencia Aulya" aria-label="Mi cuenta y licencia" aria-haspopup="menu" aria-expanded="false">
+            <svg id="accountGuestIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span id="accountAvatarInitials" class="account-initials hidden"></span>
+          </button>
+
+          <div id="accountPopover" class="account-popover hidden" role="menu" aria-label="Menú de cuenta">
+            <div class="account-pop-head">
+              <div id="accountPopAvatar" class="account-pop-avatar">RS</div>
+              <div class="account-pop-meta">
+                <strong id="accountPopSchool">Centro autorizado</strong>
+                <span id="accountPopEmail">usuario@g.educaand.es</span>
+              </div>
+            </div>
+            <div class="account-pop-badge-row">
+              <span id="accountPopPlan" class="account-pop-pill">✓ Licencia vitalicia</span>
+            </div>
+            <div class="account-pop-divider"></div>
+            <button id="accountPopThemeBtn" type="button" class="account-pop-item" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span id="accountPopThemeLabel">Cambiar a modo oscuro</span>
+            </button>
+            <button id="accountPopLicenseBtn" type="button" class="account-pop-item hidden" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Activar o solicitar licencia</span>
+            </button>
+            <button id="accountPopSignOutBtn" type="button" class="account-pop-item account-pop-danger" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -177,7 +207,8 @@
         <div id="aulyaLicenseBannerSlot"></div>
       </div>
 
-      <span class="hero-eyebrow-mobile">BIENVENIDO A SÉNECA CLIC</span>
+      <span id="mobileHeroEyebrow" class="hero-eyebrow-mobile">BIENVENIDO A SÉNECA CLIC</span>
+      <div id="mobileHeroLicensePill" class="hero-license-mob-pill hidden"></div>
 
       <div class="spotlight-heading">
         <h1>¿Qué quieres hacer en Séneca?</h1>
@@ -187,38 +218,41 @@
       <p class="hero-subtitle hero-sub-desktop">Busca cualquier gestión, trámite o documento y accede directamente a la ruta.</p>
       <p class="hero-subtitle hero-sub-mobile">Gestiona cualquier trámite, consulta o documento de tu centro de forma rápida y sencilla.</p>
 
-      <div class="search-shell">
-        <svg class="search-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input
-          id="searchInput"
-          type="text"
-          class="search-input"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder='Pregunta como hablas... ej. "Quiero cambiar el tutor de un alumno"'
-          aria-label="Buscar ruta en Séneca en lenguaje natural"
-        />
-        <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Borrar búsqueda">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-        <kbd id="kbdHint" class="kbd-hint hidden">⌘K</kbd>
-        <button id="searchSubmitBtn" type="button" class="search-cta-btn" aria-label="Buscar ruta">
-          <svg class="cta-desk-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7.5"></circle>
+      <div class="search-bar-row">
+        <div class="search-shell">
+          <svg class="search-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <span class="cta-desk-label">Buscar</span>
-          <svg class="cta-mob-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </button>
+          <input
+            id="searchInput"
+            type="text"
+            class="search-input"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder='Pregunta como hablas... ej. "Quiero cambiar el tutor de un alumno"'
+            aria-label="Buscar ruta en Séneca en lenguaje natural"
+          />
+          <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Borrar búsqueda">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          <kbd id="kbdHint" class="kbd-hint hidden">⌘K</kbd>
+          <button id="searchSubmitBtn" type="button" class="search-cta-btn" aria-label="Buscar ruta">
+            <svg class="cta-desk-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span class="cta-desk-label">Buscar</span>
+            <svg class="cta-mob-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+        <button id="closeMobileSearchBtn" type="button" class="mobile-search-cancel">Cancelar</button>
       </div>
     </div>
   </section>
@@ -348,7 +382,10 @@
           <span id="footerLicenseLabel">Prueba gratuita</span>
         </span>
         <span class="footer-right-sep" aria-hidden="true"></span>
-        <span class="footer-brand-wordmark">Aulya</span>
+        <span class="footer-brand-wordmark">
+          <img src="./icons/aulya-logo.png?v=31" alt="" width="18" height="18" />
+          <span>Aulya</span>
+        </span>
       </div>
     </footer>
   </main>
@@ -772,7 +809,7 @@
   <script src="./routes-data.js?v=25"></script>
   <script src="./semantic-search.js?v=16"></script>
   <script src="./aulya-license-config.js?v=26"></script>
-  <script src="./aulya-license.js?v=27"></script>
-  <script src="./app.js?v=30"></script>
+  <script src="./aulya-license.js?v=31"></script>
+  <script src="./app.js?v=31"></script>
 </body>
 </html>

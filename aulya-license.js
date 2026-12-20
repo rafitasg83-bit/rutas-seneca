@@ -916,13 +916,8 @@
             <span class="aulya-demo-pill">✓ ${planLabel}</span>
             <span class="aulya-demo-text">${school}</span>
           </div>
-          <div class="aulya-demo-actions">
-            <button type="button" id="aulyaSignOutBtn" class="aulya-demo-btn-ghost">Cerrar sesión</button>
-          </div>
         </div>
       `;
-      const btn = slot.querySelector('#aulyaSignOutBtn');
-      if (btn) btn.addEventListener('click', signOut);
       return;
     }
 
@@ -936,13 +931,11 @@
           <div class="aulya-demo-actions">
             <button type="button" id="aulyaOpenAuthBannerBtn" class="aulya-demo-btn-primary">Tengo código</button>
             <button type="button" id="aulyaOpenReqBannerBtn" class="aulya-demo-btn-ghost">Solicitar licencia</button>
-            <button type="button" id="aulyaSignOutBtn" class="aulya-demo-btn-ghost">Salir</button>
           </div>
         </div>
       `;
       slot.querySelector('#aulyaOpenAuthBannerBtn').addEventListener('click', () => openAuthModal('Introduce el código de licencia para activar el acceso ilimitado.'));
       slot.querySelector('#aulyaOpenReqBannerBtn').addEventListener('click', () => openRequestModal(''));
-      slot.querySelector('#aulyaSignOutBtn').addEventListener('click', signOut);
       return;
     }
 
@@ -956,13 +949,11 @@
           <div class="aulya-demo-actions">
             <button type="button" id="aulyaOpenReqBannerBtn" class="aulya-demo-btn-primary">Solicitar código</button>
             <button type="button" id="aulyaOpenAuthBannerBtn" class="aulya-demo-btn-ghost">Tengo código</button>
-            <button type="button" id="aulyaSignOutBtn" class="aulya-demo-btn-ghost">Salir</button>
           </div>
         </div>
       `;
       slot.querySelector('#aulyaOpenReqBannerBtn').addEventListener('click', () => openRequestModal('Has completado tus 5 búsquedas gratuitas. Rellena tus datos y te enviaremos el código de licencia.'));
       slot.querySelector('#aulyaOpenAuthBannerBtn').addEventListener('click', () => openAuthModal('Introduce el código de licencia que te hemos enviado para desbloquear Séneca Clic.'));
-      slot.querySelector('#aulyaSignOutBtn').addEventListener('click', signOut);
       return;
     }
 

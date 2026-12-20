@@ -2079,14 +2079,145 @@
     }
   });
 
-  // Topbar account icon button
+  // Aulya Gestión-style Header Avatar & Account Popover Menu
   const openAccountBtn = document.getElementById('openAccountBtn');
+  const accountGuestIcon = document.getElementById('accountGuestIcon');
+  const accountAvatarInitials = document.getElementById('accountAvatarInitials');
+  const accountPopover = document.getElementById('accountPopover');
+  const accountPopAvatar = document.getElementById('accountPopAvatar');
+  const accountPopSchool = document.getElementById('accountPopSchool');
+  const accountPopEmail = document.getElementById('accountPopEmail');
+  const accountPopPlan = document.getElementById('accountPopPlan');
+  const accountPopThemeBtn = document.getElementById('accountPopThemeBtn');
+  const accountPopThemeLabel = document.getElementById('accountPopThemeLabel');
+  const accountPopLicenseBtn = document.getElementById('accountPopLicenseBtn');
+  const accountPopSignOutBtn = document.getElementById('accountPopSignOutBtn');
+
+  function computeInitials(name, email) {
+    const cleanName = String(name || '').trim();
+    if (cleanName) {
+      const parts = cleanName.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return parts[0].slice(0, 2).toUpperCase();
+    }
+    const local = String(email || '').split('@')[0].replace(/[^a-zA-Z0-9._-]/g, '');
+    const tokens = local.split(/[._-]+/).filter(Boolean);
+    if (tokens.length >= 2) return (tokens[0][0] + tokens[1][0]).toUpperCase();
+    if (local.length >= 2) return local.slice(0, 2).toUpperCase();
+    return 'AU';
+  }
+
+  function closeAccountPopover() {
+    if (!accountPopover || !openAccountBtn) return;
+    accountPopover.classList.add('hidden');
+    openAccountBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function syncAccountHeaderUI() {
+    const mode = getLicenseMode();
+    const status = (window.AulyaLicense && typeof window.AulyaLicense.getStatus === 'function')
+      ? window.AulyaLicense.getStatus()
+      : null;
+    const isSignedIn = mode === 'licensed' || mode === 'trial' || mode === 'trial_exhausted';
+    const email = (status && status.email) || '';
+    const displayName = (status && status.displayName) || '';
+    const school = (status && status.schoolName) || (mode === 'licensed' ? 'Centro autorizado' : 'Cuenta docente');
+    const planLabel = (status && status.plan === 'vitalicia')
+      ? '✓ Licencia vitalicia'
+      : (mode === 'licensed'
+        ? '✓ Licencia activa'
+        : (mode === 'trial'
+          ? `Prueba · ${getTrialInfo().remaining}/5 gratis`
+          : '0/5 búsquedas gratis'));
+    const initials = computeInitials(displayName, email);
+
+    document.body.classList.toggle('is-licensed', mode === 'licensed');
+
+    if (openAccountBtn) {
+      openAccountBtn.classList.toggle('is-signed-in', isSignedIn);
+    }
+    if (accountGuestIcon && accountAvatarInitials) {
+      accountGuestIcon.classList.toggle('hidden', isSignedIn);
+      accountAvatarInitials.classList.toggle('hidden', !isSignedIn);
+      accountAvatarInitials.textContent = initials;
+    }
+    if (accountPopAvatar) accountPopAvatar.textContent = initials;
+    if (accountPopSchool) accountPopSchool.textContent = school;
+    if (accountPopEmail) accountPopEmail.textContent = email || 'Sesión activa';
+    if (accountPopPlan) accountPopPlan.textContent = planLabel;
+    if (accountPopLicenseBtn) accountPopLicenseBtn.classList.toggle('hidden', mode === 'licensed');
+    if (accountPopThemeLabel) {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      accountPopThemeLabel.textContent = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+    }
+
+    // Mobile Hero Licensed Pill (cleanly replaces generic eyebrow when licensed!)
+    const mobEyebrow = document.getElementById('mobileHeroEyebrow');
+    const mobLicPill = document.getElementById('mobileHeroLicensePill');
+    if (mobEyebrow && mobLicPill) {
+      if (mode === 'licensed') {
+        const tag = (status && status.plan === 'vitalicia') ? '✓ Licencia vitalicia' : '✓ Licencia activa';
+        mobEyebrow.classList.add('hidden');
+        mobLicPill.classList.remove('hidden');
+        mobLicPill.innerHTML = `<span class="mob-lic-tag">${escapeHTML(tag)}</span><span class="mob-lic-sep">·</span><span class="mob-lic-school">${escapeHTML(school)}</span>`;
+      } else {
+        mobEyebrow.classList.remove('hidden');
+        mobLicPill.classList.add('hidden');
+        mobLicPill.innerHTML = '';
+      }
+    }
+  }
+
   if (openAccountBtn) {
-    openAccountBtn.addEventListener('click', () => {
+    openAccountBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!window.AulyaLicense) return;
+      const mode = getLicenseMode();
+      const isSignedIn = mode === 'licensed' || mode === 'trial' || mode === 'trial_exhausted';
+      if (!isSignedIn) {
+        closeAccountPopover();
+        window.AulyaLicense.openAuthModal('');
+        return;
+      }
+      if (!accountPopover) return;
+      const willOpen = accountPopover.classList.contains('hidden');
+      syncAccountHeaderUI();
+      accountPopover.classList.toggle('hidden', !willOpen);
+      openAccountBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (accountPopover && !accountPopover.classList.contains('hidden')) {
+      if (!accountPopover.contains(e.target) && e.target !== openAccountBtn && !openAccountBtn.contains(e.target)) {
+        closeAccountPopover();
+      }
+    }
+  });
+
+  if (accountPopThemeBtn) {
+    accountPopThemeBtn.addEventListener('click', () => {
+      themeToggleBtn.click();
+      syncAccountHeaderUI();
+    });
+  }
+
+  if (accountPopLicenseBtn) {
+    accountPopLicenseBtn.addEventListener('click', () => {
+      closeAccountPopover();
       if (!window.AulyaLicense) return;
       const mode = getLicenseMode();
       if (mode === 'trial_exhausted') window.AulyaLicense.openRequestModal('');
       else window.AulyaLicense.openAuthModal('');
+    });
+  }
+
+  if (accountPopSignOutBtn) {
+    accountPopSignOutBtn.addEventListener('click', () => {
+      closeAccountPopover();
+      if (window.AulyaLicense && typeof window.AulyaLicense.signOut === 'function') {
+        window.AulyaLicense.signOut();
+      }
     });
   }
 
@@ -2123,18 +2254,29 @@
   const tabRecentsBtn = document.getElementById('tabRecentsBtn');
   const tabExploreBtn = document.getElementById('tabExploreBtn');
   const mobileFavBadge = document.getElementById('mobileFavBadge');
+  const closeMobileSearchBtn = document.getElementById('closeMobileSearchBtn');
 
   function syncMobileTabBar() {
     syncLicenseBannerPlacement();
+    syncAccountHeaderUI();
+    const isHome = state.view === 'home';
+    document.body.classList.toggle('is-home', isHome);
+    if (!isHome) {
+      document.body.classList.remove('mobile-search-open');
+    }
+
     if (footerLicenseLabel) {
       const mode = getLicenseMode();
-      if (mode === 'licensed') footerLicenseLabel.textContent = 'Licencia Activa';
-      else if (mode === 'trial') footerLicenseLabel.textContent = `Prueba · ${getTrialInfo().remaining}/5 gratis`;
+      const status = (window.AulyaLicense && typeof window.AulyaLicense.getStatus === 'function')
+        ? window.AulyaLicense.getStatus()
+        : null;
+      if (mode === 'licensed') {
+        footerLicenseLabel.textContent = (status && status.plan === 'vitalicia') ? 'Licencia Vitalicia' : 'Licencia Activa';
+      } else if (mode === 'trial') footerLicenseLabel.textContent = `Prueba · ${getTrialInfo().remaining}/5 gratis`;
       else if (mode === 'trial_exhausted') footerLicenseLabel.textContent = 'Activar licencia';
       else footerLicenseLabel.textContent = '5 búsquedas gratis';
     }
     if (!tabHomeBtn) return;
-    const isHome = state.view === 'home';
     const isFavs = state.view === 'workspace' && state.onlyFavorites;
     const isRecents = state.view === 'workspace' && state.onlyRecents;
     const isExplore = state.view === 'workspace' && !state.onlyFavorites && !state.onlyRecents;
@@ -2148,8 +2290,13 @@
     }
   }
 
-  if (tabHomeBtn) tabHomeBtn.addEventListener('click', () => { goHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  if (tabHomeBtn) tabHomeBtn.addEventListener('click', () => {
+    document.body.classList.remove('mobile-search-open');
+    goHome();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
   if (tabFavsBtn) tabFavsBtn.addEventListener('click', () => {
+    document.body.classList.remove('mobile-search-open');
     state.view = 'workspace';
     state.onlyFavorites = true;
     state.onlyRecents = false;
@@ -2160,13 +2307,23 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   if (tabSearchFab) tabSearchFab.addEventListener('click', () => {
+    closeAccountPopover();
+    document.body.classList.add('mobile-search-open');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setTimeout(() => {
       searchInput.focus();
       searchInput.select();
-    }, 120);
+    }, 60);
+  });
+  if (closeMobileSearchBtn) closeMobileSearchBtn.addEventListener('click', () => {
+    document.body.classList.remove('mobile-search-open');
+    searchInput.blur();
+    if (state.query.trim()) {
+      goHome();
+    }
   });
   if (tabRecentsBtn) tabRecentsBtn.addEventListener('click', () => {
+    document.body.classList.remove('mobile-search-open');
     state.view = 'workspace';
     state.onlyFavorites = false;
     state.onlyRecents = true;
@@ -2177,6 +2334,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   if (tabExploreBtn) tabExploreBtn.addEventListener('click', () => {
+    document.body.classList.remove('mobile-search-open');
     state.view = 'workspace';
     state.onlyFavorites = false;
     state.onlyRecents = false;
