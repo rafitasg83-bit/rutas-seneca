@@ -28,6 +28,24 @@
     return !isAppUnlocked();
   }
 
+  function isOwnerUser() {
+    try {
+      const st = (window.AulyaLicense && typeof window.AulyaLicense.getStatus === 'function')
+        ? window.AulyaLicense.getStatus()
+        : null;
+      const lic = (st && st.license) ? st.license : (st || {});
+      const plan = String(lic.plan || (st && st.plan) || '').toLowerCase();
+      if (plan === 'superlicencia') return true;
+      const email = String(lic.email || (st && st.email) || '').trim().toLowerCase();
+      const owners = (window.AULYA_LICENSE_CONFIG && Array.isArray(window.AULYA_LICENSE_CONFIG.superLicenseEmails))
+        ? window.AULYA_LICENSE_CONFIG.superLicenseEmails.map((e) => String(e).trim().toLowerCase())
+        : ['rafita.sg83@gmail.com'];
+      return Boolean(email && owners.includes(email));
+    } catch {
+      return false;
+    }
+  }
+
   const CATEGORY_META = [
     {
       name: 'Evaluación y Punto de Recogida',
@@ -117,6 +135,17 @@
   const STORAGE_OVERRIDES = 'rutas_seneca_overrides_v3';
   const STORAGE_CONTRIBS = 'rutas_seneca_contributions_v1';
   const STORAGE_THEME = 'rutas_seneca_theme';
+  const STORAGE_USER_PROFILE = 'seneca_user_profile_v1';
+  const SESSION_PENDING_ROUTE = 'seneca_pending_ruta_v1';
+
+  function loadPreferredProfile() {
+    try {
+      const v = localStorage.getItem(STORAGE_USER_PROFILE);
+      return ['all', 'docente', 'orientacion', 'direccion'].includes(v) ? v : 'all';
+    } catch {
+      return 'all';
+    }
+  }
 
   let deferredInstallPrompt = null;
 
@@ -125,6 +154,7 @@
     query: '',
     category: 'Todas',
     profile: 'all',
+    preferredProfile: loadPreferredProfile(),
     platform: 'all',
     status: 'all',
     onlyFavorites: false,
@@ -378,8 +408,8 @@
     if (meta) lines.push(`👤 ${meta}`);
     if (route.tip) lines.push(`💡 Consejo: ${route.tip}`);
     lines.push('');
-    lines.push('Encuentra cualquier ruta de Séneca en segundos 👇');
-    lines.push('https://seneca.aulya.es');
+    lines.push('Ábrela paso a paso en Séneca Clic 👇');
+    lines.push(`https://seneca.aulya.es/?ruta=${encodeURIComponent(route.id)}`);
     return lines.join('\n');
   }
 
@@ -433,11 +463,24 @@
     }
   }
 
+  function matchesPreferredProfile(route, pref) {
+    if (!route || !pref || pref === 'all') return false;
+    const p = route.profile || '';
+    if (pref === 'docente') return p === 'Profesorado' || p === 'Tutoría';
+    if (pref === 'orientacion') return p === 'Orientación / PT-AL';
+    if (pref === 'direccion') return p === 'Dirección / Secretaría' || p === 'Coordinación';
+    return false;
+  }
+
   function getFilteredRoutesWithMeta() {
+    const hasQuery = Boolean(state.query.trim());
+    const usePrefBoost = state.preferredProfile !== 'all' && state.profile === 'all';
     const results = getAllRoutes()
       .map((route) => {
         const meta = evaluateRouteMeta(route, state.query);
-        return { route, score: meta.score, meta };
+        const prefMatch = usePrefBoost && matchesPreferredProfile(route, state.preferredProfile);
+        const boostedScore = (hasQuery && meta.score > 0 && prefMatch) ? meta.score + 18 : meta.score;
+        return { route, score: boostedScore, meta, prefMatch };
       })
       .filter(({ route, score }) => {
         if (score <= 0) return false;
@@ -452,17 +495,18 @@
         return true;
       })
       .sort((a, b) => {
-        if (state.query.trim()) return b.score - a.score;
+        if (hasQuery) return b.score - a.score;
         if (state.onlyRecents) {
           return state.recents.indexOf(a.route.id) - state.recents.indexOf(b.route.id);
         }
         const aC = a.route.custom ? 1 : 0;
         const bC = b.route.custom ? 1 : 0;
         if (aC !== bC) return bC - aC;
+        if (usePrefBoost && a.prefMatch !== b.prefMatch) return a.prefMatch ? -1 : 1;
         return 0;
       });
 
-    if (state.query.trim() && results.length > 6) {
+    if (hasQuery && results.length > 6) {
       const topScore = results[0].score;
       if (topScore >= 50) {
         const minScore = topScore * 0.45;
@@ -528,6 +572,7 @@
   lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) closeLightbox(); });
 
   function setRouteVerificationStatus(route, nextStatus) {
+    if (!isOwnerUser()) return;
     if (!isAppUnlocked()) {
       window.AulyaLicense && window.AulyaLicense.openAuthModal('Cambiar el estado de verificación está disponible con la licencia activa.');
       return;
@@ -835,6 +880,7 @@
     }
 
     // Visual Screenshots Gallery (with tap-to-zoom fullscreen lightbox)
+    const ownerMode = isOwnerUser();
     const shots = Array.isArray(route.screenshots) ? route.screenshots.filter((s) => s && s.src) : [];
     if (shots.length > 0) {
       const shotWrap = document.createElement('div');
@@ -842,11 +888,12 @@
       shotWrap.innerHTML = `
         <div class="path-box-head" style="margin-bottom:0;">
           <h3 class="section-label">Capturas de pantalla (${shots.length})</h3>
-          <button type="button" data-add-shot class="ghost-btn">+ Añadir</button>
+          ${ownerMode ? '<button type="button" data-add-shot class="ghost-btn">+ Añadir</button>' : ''}
         </div>
         <div class="shots-grid"></div>
       `;
-      shotWrap.querySelector('[data-add-shot]').addEventListener('click', () => openEditorModal(route.id));
+      const addShotBtn = shotWrap.querySelector('[data-add-shot]');
+      if (addShotBtn) addShotBtn.addEventListener('click', () => openEditorModal(route.id));
       const grid = shotWrap.querySelector('.shots-grid');
       shots.forEach((shot, i) => {
         const cap = shot.caption || `Captura ${i + 1}`;
@@ -882,24 +929,34 @@
       container.appendChild(tip);
     }
 
-    // 3-State Verification & Teacher Feedback Strip
+    // Verification & Teacher Feedback Strip (owner gets 3-state editor switcher; teachers get clean trust bar)
     const verStrip = document.createElement('div');
     verStrip.className = 'verify-strip';
-    verStrip.innerHTML = `
-      <span class="verify-strip-left">
-        <span class="verify-dot is-${ver.status}" aria-hidden="true"></span>
-        <span><strong style="color:var(--ink);">${escapeHTML(ver.shortLabel)}</strong> · Curso ${escapeHTML(ver.course)}</span>
-      </span>
-      <span class="status-switcher">
-        <button type="button" data-set-status="verified" class="status-switch-btn${ver.status === 'verified' ? ' is-active-verified' : ''}" title="Marcar como comprobada hoy en Séneca">🟢 Comprobada</button>
-        <button type="button" data-set-status="pending" class="status-switch-btn${ver.status === 'pending' ? ' is-active-pending' : ''}" title="Falta comprobar ruta exacta en Séneca">🟡 Pendiente</button>
-        <button type="button" data-set-status="review" class="status-switch-btn${ver.status === 'review' ? ' is-active-review' : ''}" title="Puede haber cambiado en Séneca">🔴 Cambió</button>
-        <button type="button" data-report-change class="ghost-btn" style="color:var(--accent);">Proponer ajuste</button>
-      </span>
-    `;
-    verStrip.querySelectorAll('[data-set-status]').forEach((btn) => {
-      btn.addEventListener('click', () => setRouteVerificationStatus(route, btn.dataset.setStatus));
-    });
+    if (ownerMode) {
+      verStrip.innerHTML = `
+        <span class="verify-strip-left">
+          <span class="verify-dot is-${ver.status}" aria-hidden="true"></span>
+          <span><strong style="color:var(--ink);">${escapeHTML(ver.shortLabel)}</strong> · Curso ${escapeHTML(ver.course)}</span>
+        </span>
+        <span class="status-switcher">
+          <button type="button" data-set-status="verified" class="status-switch-btn${ver.status === 'verified' ? ' is-active-verified' : ''}" title="Marcar como comprobada hoy en Séneca">🟢 Comprobada</button>
+          <button type="button" data-set-status="pending" class="status-switch-btn${ver.status === 'pending' ? ' is-active-pending' : ''}" title="Falta comprobar ruta exacta en Séneca">🟡 Pendiente</button>
+          <button type="button" data-set-status="review" class="status-switch-btn${ver.status === 'review' ? ' is-active-review' : ''}" title="Puede haber cambiado en Séneca">🔴 Cambió</button>
+          <button type="button" data-report-change class="ghost-btn" style="color:var(--accent);">Proponer ajuste</button>
+        </span>
+      `;
+      verStrip.querySelectorAll('[data-set-status]').forEach((btn) => {
+        btn.addEventListener('click', () => setRouteVerificationStatus(route, btn.dataset.setStatus));
+      });
+    } else {
+      verStrip.innerHTML = `
+        <span class="verify-strip-left">
+          <span class="verify-dot is-${ver.status}" aria-hidden="true"></span>
+          <span><strong style="color:var(--ink);">${escapeHTML(ver.shortLabel)}</strong> · Curso ${escapeHTML(ver.course)}</span>
+        </span>
+        <button type="button" data-report-change class="ghost-btn" style="color:var(--accent);">¿Cambió este menú? Avisar</button>
+      `;
+    }
     verStrip.querySelector('[data-report-change]').addEventListener('click', () => openContributeModal('fix', route));
     container.appendChild(verStrip);
 
@@ -921,7 +978,7 @@
       container.appendChild(relWrap);
     }
 
-    // Footer actions
+    // Footer actions (teachers see clean WhatsApp Share + Guardar; owner also sees Editar / Restaurar / Eliminar)
     const footer = document.createElement('div');
     footer.className = 'detail-footer';
     footer.innerHTML = `
@@ -936,23 +993,26 @@
           </svg>
           <span>${isFav ? 'Guardada' : 'Guardar'}</span>
         </button>
+        ${ownerMode ? `
         <button type="button" data-edit class="btn btn-secondary">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 20h9"></path>
             <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
           </svg>
           <span>${shots.length ? 'Editar' : 'Editar / + Captura'}</span>
-        </button>
+        </button>` : ''}
       </div>
+      ${ownerMode ? `
       <div class="btn-group">
         ${route.edited ? '<button type="button" data-restore class="btn btn-secondary">Restaurar</button>' : ''}
         ${route.custom ? '<button type="button" data-delete class="btn btn-danger">Eliminar</button>' : ''}
-      </div>
+      </div>` : ''}
     `;
 
     footer.querySelector('[data-share-wa]').addEventListener('click', () => shareRouteWhatsApp(route));
     footer.querySelector('[data-fav]').addEventListener('click', () => toggleFavorite(route.id));
-    footer.querySelector('[data-edit]').addEventListener('click', () => openEditorModal(route.id));
+    const editBtn = footer.querySelector('[data-edit]');
+    if (editBtn) editBtn.addEventListener('click', () => openEditorModal(route.id));
 
     const restoreBtn = footer.querySelector('[data-restore]');
     if (restoreBtn) {
@@ -1189,20 +1249,25 @@
     listPane.innerHTML = '';
 
     if (list.length === 0) {
+      const qTrim = state.query.trim();
+      const qShort = qTrim.length > 28 ? `${qTrim.slice(0, 27)}…` : qTrim;
+      const askLabel = qShort ? `Pedir «${escapeHTML(qShort)}»` : 'Pedir esta ruta';
       listPane.innerHTML = `
         <div class="empty-state">
           <h2>Sin resultados</h2>
-          <p>${state.onlyFavorites ? 'No hay rutas guardadas con este filtro.' : 'Prueba con otras palabras, propón esta ruta a la comunidad o añádela a tu catálogo.'}</p>
+          <p>${state.onlyFavorites ? 'Todavía no tienes rutas guardadas con este filtro.' : '¿No encuentras este trámite en Séneca? Prueba con otras palabras o pídenos que la añadamos verificada.'}</p>
           <div class="empty-actions" style="flex-wrap:wrap;">
+            ${!state.onlyFavorites ? `<button id="wsContribBtn" type="button" class="btn btn-primary">${askLabel}</button>` : ''}
             <button id="wsResetBtn" type="button" class="btn btn-secondary">Volver al inicio</button>
-            <button id="wsContribBtn" type="button" class="btn btn-secondary">Proponer esta ruta</button>
-            <button id="wsAddBtn" type="button" class="btn btn-primary">+ Nueva ruta</button>
+            <button id="wsAddBtn" type="button" class="btn btn-secondary owner-only">+ Nueva ruta</button>
           </div>
         </div>
       `;
       listPane.querySelector('#wsResetBtn').addEventListener('click', goHome);
-      listPane.querySelector('#wsContribBtn').addEventListener('click', () => openContributeModal('new', null, state.query.trim()));
-      listPane.querySelector('#wsAddBtn').addEventListener('click', () => openEditorModal(null));
+      const wsContribBtn = listPane.querySelector('#wsContribBtn');
+      if (wsContribBtn) wsContribBtn.addEventListener('click', () => openContributeModal('new', null, qTrim));
+      const wsAddBtn = listPane.querySelector('#wsAddBtn');
+      if (wsAddBtn) wsAddBtn.addEventListener('click', () => openEditorModal(null));
 
       inspectorPane.innerHTML = `
         <div class="inspector-empty">
@@ -1210,7 +1275,7 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <span style="font-size:13.5px;">Selecciona, propón o crea una ruta para ver el paso a paso.</span>
+          <span style="font-size:13.5px;">Selecciona una ruta o pídenos la que necesites para añadirla al catálogo.</span>
         </div>
       `;
       return;
@@ -1505,6 +1570,7 @@
   });
 
   function openEditorModal(routeId = null) {
+    if (!isOwnerUser()) return;
     if (!isAppUnlocked()) {
       if (window.AulyaLicense) {
         window.AulyaLicense.openAuthModal('Crear o editar rutas personalizadas está disponible con la licencia activa de tu centro.');
@@ -2121,6 +2187,68 @@
     }
   });
 
+  // Voice Search (Web Speech API, es-ES) — shown only when browser supports SpeechRecognition
+  const voiceSearchBtn = document.getElementById('voiceSearchBtn');
+  const SpeechRecCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (voiceSearchBtn && SpeechRecCtor) {
+    voiceSearchBtn.classList.remove('hidden');
+    let voiceRec = null;
+    let voiceActive = false;
+
+    const stopVoiceUI = () => {
+      voiceActive = false;
+      voiceSearchBtn.classList.remove('is-listening');
+      voiceSearchBtn.setAttribute('aria-pressed', 'false');
+    };
+
+    voiceSearchBtn.addEventListener('click', () => {
+      if (voiceActive && voiceRec) {
+        try { voiceRec.stop(); } catch {}
+        stopVoiceUI();
+        return;
+      }
+      try {
+        voiceRec = new SpeechRecCtor();
+        voiceRec.lang = 'es-ES';
+        voiceRec.interimResults = true;
+        voiceRec.maxAlternatives = 1;
+        voiceRec.onstart = () => {
+          voiceActive = true;
+          voiceSearchBtn.classList.add('is-listening');
+          voiceSearchBtn.setAttribute('aria-pressed', 'true');
+          showToast('Escuchando… di qué buscas en Séneca');
+        };
+        voiceRec.onresult = (ev) => {
+          let transcript = '';
+          for (let i = 0; i < ev.results.length; i++) {
+            transcript += ev.results[i][0].transcript;
+          }
+          const clean = transcript.trim();
+          if (!clean) return;
+          searchInput.value = clean;
+          state.query = clean;
+          state.view = 'workspace';
+          state.onlyFavorites = false;
+          state.onlyRecents = false;
+          state.selectedRouteId = null;
+          render();
+        };
+        voiceRec.onerror = (ev) => {
+          if (ev && (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')) {
+            showToast('Activa el permiso de micrófono para buscar por voz');
+          } else if (ev && ev.error === 'no-speech') {
+            showToast('No se detectó voz. Inténtalo de nuevo');
+          }
+          stopVoiceUI();
+        };
+        voiceRec.onend = () => stopVoiceUI();
+        voiceRec.start();
+      } catch {
+        stopVoiceUI();
+      }
+    });
+  }
+
   // Aulya Gestión-style Header Avatar & Account Popover Menu
   const openAccountBtn = document.getElementById('openAccountBtn');
   const accountGuestIcon = document.getElementById('accountGuestIcon');
@@ -2130,10 +2258,39 @@
   const accountPopSchool = document.getElementById('accountPopSchool');
   const accountPopEmail = document.getElementById('accountPopEmail');
   const accountPopPlan = document.getElementById('accountPopPlan');
+  const accountPopProfileSelect = document.getElementById('accountPopProfileSelect');
+  const manageProfileSelect = document.getElementById('manageProfileSelect');
   const accountPopThemeBtn = document.getElementById('accountPopThemeBtn');
   const accountPopThemeLabel = document.getElementById('accountPopThemeLabel');
   const accountPopLicenseBtn = document.getElementById('accountPopLicenseBtn');
   const accountPopSignOutBtn = document.getElementById('accountPopSignOutBtn');
+
+  function setPreferredProfile(val, announce = true) {
+    const clean = ['all', 'docente', 'orientacion', 'direccion'].includes(val) ? val : 'all';
+    state.preferredProfile = clean;
+    try { localStorage.setItem(STORAGE_USER_PROFILE, clean); } catch {}
+    if (accountPopProfileSelect && accountPopProfileSelect.value !== clean) accountPopProfileSelect.value = clean;
+    if (manageProfileSelect && manageProfileSelect.value !== clean) manageProfileSelect.value = clean;
+    if (announce) {
+      const names = {
+        all: 'Todos los perfiles',
+        docente: 'Profesorado y Tutoría',
+        orientacion: 'Orientación / PT-AL',
+        direccion: 'Dirección y Secretaría'
+      };
+      showToast(`Perfil habitual: ${names[clean]}`);
+    }
+    render();
+  }
+
+  if (accountPopProfileSelect) {
+    accountPopProfileSelect.value = state.preferredProfile;
+    accountPopProfileSelect.addEventListener('change', (e) => setPreferredProfile(e.target.value, true));
+  }
+  if (manageProfileSelect) {
+    manageProfileSelect.value = state.preferredProfile;
+    manageProfileSelect.addEventListener('change', (e) => setPreferredProfile(e.target.value, true));
+  }
 
   function computeInitials(name, email) {
     const cleanName = String(name || '').trim();
@@ -2178,6 +2335,14 @@
     const initials = computeInitials(displayName, email);
 
     document.body.classList.toggle('is-licensed', mode === 'licensed');
+    document.body.classList.toggle('is-owner-mode', isOwnerUser());
+
+    if (accountPopProfileSelect && accountPopProfileSelect.value !== state.preferredProfile) {
+      accountPopProfileSelect.value = state.preferredProfile;
+    }
+    if (manageProfileSelect && manageProfileSelect.value !== state.preferredProfile) {
+      manageProfileSelect.value = state.preferredProfile;
+    }
 
     if (openAccountBtn) {
       openAccountBtn.classList.toggle('is-signed-in', isSignedIn);
@@ -2744,9 +2909,80 @@
     }
   })();
 
+  // Deep Link ?ruta=<id> handler (supports both signed-in direct jump & Welcome preview banner)
+  function captureIncomingRouteParam() {
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const rutaId = (qs.get('ruta') || '').trim();
+      if (!rutaId) return;
+      const found = getAllRoutes().find((r) => r.id === rutaId);
+      if (found) {
+        sessionStorage.setItem(SESSION_PENDING_ROUTE, found.id);
+      }
+    } catch {}
+  }
+
+  function syncSharedRouteBanner() {
+    const banner = document.getElementById('wSharedRouteBanner');
+    if (!banner) return;
+    let pendingId = '';
+    try { pendingId = sessionStorage.getItem(SESSION_PENDING_ROUTE) || ''; } catch {}
+    const route = pendingId ? getAllRoutes().find((r) => r.id === pendingId) : null;
+    if (!route) {
+      banner.classList.add('hidden');
+      banner.innerHTML = '';
+      return;
+    }
+    banner.innerHTML = `
+      <span class="w-shared-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+      </span>
+      <span class="w-shared-copy">
+        <strong>Te han compartido la ruta: ${escapeHTML(route.title)}</strong>
+        <span>Entra con tu @g.educaand.es para abrirla al instante (5 búsquedas gratis).</span>
+      </span>
+    `;
+    banner.classList.remove('hidden');
+  }
+
+  function tryConsumePendingRoute() {
+    let pendingId = '';
+    try { pendingId = sessionStorage.getItem(SESSION_PENDING_ROUTE) || ''; } catch {}
+    if (!pendingId) return;
+    if (getLicenseMode() === 'anonymous') {
+      syncSharedRouteBanner();
+      return;
+    }
+    const route = getAllRoutes().find((r) => r.id === pendingId);
+    try { sessionStorage.removeItem(SESSION_PENDING_ROUTE); } catch {}
+    syncSharedRouteBanner();
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.has('ruta')) {
+        qs.delete('ruta');
+        const cleanUrl = window.location.pathname + (qs.toString() ? '?' + qs.toString() : '') + window.location.hash;
+        window.history.replaceState({}, '', cleanUrl);
+      }
+    } catch {}
+    if (route) {
+      selectAndShowRoute(route.id, !isDesktop());
+    }
+  }
+
   syncThemeIcons();
   populateCategorySelect();
-  if (window.AulyaLicense) window.AulyaLicense.onChange(() => render());
+  captureIncomingRouteParam();
+  syncSharedRouteBanner();
+  if (window.AulyaLicense) {
+    window.AulyaLicense.onChange(() => {
+      render();
+      tryConsumePendingRoute();
+    });
+  }
   renderQuickChips();
   render();
+  tryConsumePendingRoute();
 })();

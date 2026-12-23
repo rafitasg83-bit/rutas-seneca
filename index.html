@@ -23,7 +23,7 @@
       location.replace('https://' + location.host + location.pathname + location.search + location.hash);
     }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=37" />
+  <link rel="stylesheet" href="./styles.css?v=38" />
   <link rel="stylesheet" href="./aulya-license.css?v=31" />
   <script>
     (function () {
@@ -156,6 +156,8 @@
               <h2>Accede con tu correo</h2>
               <p>Escribe tu correo docente <strong>@g.educaand.es</strong> (o tu cuenta autorizada) y entra directamente.</p>
             </div>
+
+            <div id="wSharedRouteBanner" class="w-shared-route-banner hidden" role="status" aria-live="polite"></div>
 
             <form id="wEmailForm" class="welcome-form">
               <div class="w-field">
@@ -351,14 +353,14 @@
 
         <span class="topbar-sep hide-mobile" aria-hidden="true"></span>
 
-        <button id="openAddModalBtn" type="button" class="icon-pill" title="Añadir ruta personalizada" aria-label="Añadir ruta personalizada">
+        <button id="openAddModalBtn" type="button" class="icon-pill owner-only" title="Añadir ruta personalizada" aria-label="Añadir ruta personalizada">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
         </button>
 
-        <button id="openManageBtn" type="button" class="icon-pill" title="Catálogo y copia de seguridad" aria-label="Gestionar catálogo">
+        <button id="openManageBtn" type="button" class="icon-pill" title="Preferencias e instalación" aria-label="Preferencias e instalación">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -402,6 +404,16 @@
             </div>
             <div class="account-pop-badge-row">
               <span id="accountPopPlan" class="account-pop-pill">✓ Licencia vitalicia</span>
+            </div>
+            <div class="account-pop-divider"></div>
+            <div class="account-pop-profile">
+              <label for="accountPopProfileSelect">Mi perfil habitual</label>
+              <select id="accountPopProfileSelect" class="account-pop-select" aria-label="Mi perfil habitual en Séneca">
+                <option value="all">Todos los perfiles</option>
+                <option value="docente">Profesorado y Tutoría</option>
+                <option value="orientacion">Orientación / PT-AL</option>
+                <option value="direccion">Dirección y Secretaría</option>
+              </select>
             </div>
             <div class="account-pop-divider"></div>
             <button id="accountPopThemeBtn" type="button" class="account-pop-item" role="menuitem">
@@ -518,6 +530,14 @@
             placeholder='Pregunta como hablas... ej. "Quiero cambiar el tutor de un alumno"'
             aria-label="Buscar ruta en Séneca en lenguaje natural"
           />
+          <button id="voiceSearchBtn" type="button" class="voice-btn hidden" aria-label="Buscar por voz" title="Buscar dictando por voz">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+          </button>
           <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Borrar búsqueda">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -623,7 +643,7 @@
             <option value="Solo Web">Solo Web</option>
             <option value="Portal Docente">Portal Docente</option>
           </select>
-          <select id="statusSelect" class="apple-select" aria-label="Filtrar por estado de verificación">
+          <select id="statusSelect" class="apple-select owner-only" aria-label="Filtrar por estado de verificación">
             <option value="all">Todos los estados</option>
             <option value="verified">🟢 Comprobadas</option>
             <option value="pending">🟡 Por comprobar</option>
@@ -906,10 +926,10 @@
     <div class="sheet">
       <div class="sheet-header">
         <div>
-          <span style="font-size:12px;color:var(--ink-muted);">Gestión, estados y lotes JSON</span>
-          <h2 id="manageTitle" class="sheet-title">Tu catálogo de Séneca Clic</h2>
+          <span style="font-size:12px;color:var(--ink-muted);">Ajustes y personalización</span>
+          <h2 id="manageTitle" class="sheet-title">Preferencias de Séneca Clic</h2>
         </div>
-        <button id="closeManageBtn" type="button" class="sheet-close" aria-label="Cerrar gestión">
+        <button id="closeManageBtn" type="button" class="sheet-close" aria-label="Cerrar preferencias">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -918,7 +938,20 @@
       </div>
 
       <div class="sheet-body">
-        <div class="stat-grid">
+        <div class="manage-profile-card">
+          <div class="manage-profile-copy">
+            <strong>Mi perfil habitual en Séneca</strong>
+            <span>Prioriza arriba las rutas de tu perfil al buscar (sin ocultar el resto).</span>
+          </div>
+          <select id="manageProfileSelect" class="select-full" aria-label="Mi perfil habitual en Séneca">
+            <option value="all">Todos los perfiles</option>
+            <option value="docente">Profesorado y Tutoría</option>
+            <option value="orientacion">Orientación / PT-AL</option>
+            <option value="direccion">Dirección y Secretaría</option>
+          </select>
+        </div>
+
+        <div class="stat-grid owner-only">
           <div class="stat-card">
             <span id="statTotal" class="stat-num">0</span>
             <span class="stat-lbl">Rutas totales</span>
@@ -933,7 +966,7 @@
           </div>
         </div>
 
-        <div class="status-summary-bar">
+        <div class="status-summary-bar owner-only">
           <span class="status-sum-pill is-verified">🟢 Comprobadas: <strong id="statVerified">0</strong></span>
           <span class="status-sum-pill is-pending">🟡 Por comprobar: <strong id="statPending">0</strong></span>
           <span class="status-sum-pill is-review">🔴 Revisar: <strong id="statReview">0</strong></span>
@@ -942,8 +975,8 @@
         <div class="action-list">
           <button id="openContributeFromManageBtn" type="button" class="action-row">
             <div>
-              <strong>Proponer nueva ruta o corregir un menú</strong>
-              <span>Aporta rutas a la base de conocimiento compartida de Séneca Clic</span>
+              <strong>Proponer nueva ruta o avisar de un cambio</strong>
+              <span>¿Falta un trámite o ha cambiado un menú en Séneca? Envíanoslo</span>
             </div>
             <span class="badge-accent">Aportar</span>
           </button>
@@ -956,7 +989,7 @@
             <span class="badge-accent">Instalar</span>
           </button>
 
-          <button id="exportJsonBtn" type="button" class="action-row">
+          <button id="exportJsonBtn" type="button" class="action-row owner-only">
             <div>
               <strong>Exportar copia de seguridad (.json)</strong>
               <span>Descarga tus rutas añadidas, capturas, estados y favoritos</span>
@@ -964,7 +997,7 @@
             <span class="tag">Exportar</span>
           </button>
 
-          <button id="importJsonBtn" type="button" class="action-row">
+          <button id="importJsonBtn" type="button" class="action-row owner-only">
             <div>
               <strong>Importar lote o copia (.json)</strong>
               <span>Admite copias de Séneca Clic y lotes de 50-100 rutas en JSON (sin duplicar)</span>
@@ -973,7 +1006,7 @@
           </button>
           <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
 
-          <button id="copyBaseCodeBtn" type="button" class="action-row">
+          <button id="copyBaseCodeBtn" type="button" class="action-row owner-only">
             <div>
               <strong>Copiar catálogo completo (routes-data.js)</strong>
               <span>Para actualizar el repositorio con todas tus rutas</span>
@@ -1095,6 +1128,6 @@
   <script src="./semantic-search.js?v=16"></script>
   <script src="./aulya-license-config.js?v=32"></script>
   <script src="./aulya-license.js?v=37"></script>
-  <script src="./app.js?v=37"></script>
+  <script src="./app.js?v=38"></script>
 </body>
 </html>

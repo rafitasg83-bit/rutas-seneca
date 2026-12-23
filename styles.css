@@ -4660,6 +4660,186 @@ body {
   }
 }
 
+/* =========================================================================
+   v38 UX Audit Upgrades: Owner-only mode, Voice Search, ?ruta= Banner, Profile
+   ========================================================================= */
+body:not(.is-owner-mode) .owner-only {
+  display: none !important;
+}
+
+/* Voice Search Microphone Button inside .search-shell */
+.voice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #56708a;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+.voice-btn:hover {
+  background: rgba(0, 168, 143, 0.12);
+  color: #008f78;
+}
+
+:root[data-theme="dark"] .voice-btn {
+  color: #9ec0e6;
+}
+
+:root[data-theme="dark"] .voice-btn:hover {
+  background: rgba(92, 245, 180, 0.14);
+  color: #5cf5b4;
+}
+
+.voice-btn.is-listening {
+  background: #e11d48;
+  color: #ffffff;
+  box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55);
+  animation: senecaVoicePulse 1.3s infinite;
+}
+
+@keyframes senecaVoicePulse {
+  0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(225, 29, 72, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+}
+
+/* Welcome Gate Incoming Shared Route (?ruta=<id>) Banner */
+.w-shared-route-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #e7fbf4 0%, #eef7ff 100%);
+  border: 1px solid rgba(0, 168, 143, 0.28);
+  color: #063d33;
+}
+
+:root[data-theme="dark"] .w-shared-route-banner {
+  background: linear-gradient(135deg, rgba(0, 184, 148, 0.16) 0%, rgba(56, 182, 255, 0.12) 100%);
+  border-color: rgba(92, 245, 180, 0.30);
+  color: #e6fff7;
+}
+
+.w-shared-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: rgba(0, 168, 143, 0.15);
+  color: #008a74;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+:root[data-theme="dark"] .w-shared-icon {
+  background: rgba(92, 245, 180, 0.16);
+  color: #5cf5b4;
+}
+
+.w-shared-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.w-shared-copy strong {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #062147;
+}
+
+:root[data-theme="dark"] .w-shared-copy strong {
+  color: #ffffff;
+}
+
+.w-shared-copy span {
+  font-size: 11.8px;
+  line-height: 1.35;
+  color: #3a5670;
+}
+
+:root[data-theme="dark"] .w-shared-copy span {
+  color: #b7d2ee;
+}
+
+/* Preferred Profile Selector in Account Popover & Preferences Modal */
+.account-pop-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 10px 8px;
+}
+
+.account-pop-profile label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.account-pop-select {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2, #f4f7fb);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:root[data-theme="dark"] .account-pop-select {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(148, 197, 255, 0.18);
+  color: #eef5ff;
+}
+
+.manage-profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--surface-2, #f4f8fc);
+  border: 1px solid var(--border-soft);
+}
+
+:root[data-theme="dark"] .manage-profile-card {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.manage-profile-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.manage-profile-copy strong {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.manage-profile-copy span {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
 
 
 
