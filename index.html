@@ -23,7 +23,7 @@
       location.replace('https://' + location.host + location.pathname + location.search + location.hash);
     }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=39" />
+  <link rel="stylesheet" href="./styles.css?v=40" />
   <link rel="stylesheet" href="./aulya-license.css?v=31" />
   <script>
     (function () {
@@ -575,6 +575,13 @@
       <div id="quickSuggestions" class="quick-strip"></div>
     </div>
 
+    <!-- Recent Searches Chips (shown automatically when user has past searches) -->
+    <div id="recentSearchesRow" class="recent-searches-row hidden" aria-label="Últimas búsquedas">
+      <span class="recent-searches-label">Recientes:</span>
+      <div id="recentSearchesStrip" class="recent-searches-strip"></div>
+      <button id="clearRecentSearchesBtn" type="button" class="recent-clear-btn" title="Borrar historial de búsquedas">Borrar</button>
+    </div>
+
     <!-- Mobile License Status Slot (kept clean below quick chips when needed) -->
     <div id="mobileLicenseBarHost" class="mobile-license-host"></div>
 
@@ -587,6 +594,23 @@
         </div>
         <div id="pinnedGrid" class="pinned-grid"></div>
         <div id="pinnedDots" class="pinned-dots" aria-hidden="true"></div>
+      </div>
+
+      <!-- Seasonal Contextual Strip: "Lo que toca este mes en Séneca" -->
+      <div id="seasonalSection" class="seasonal-section">
+        <div class="hub-header seasonal-header">
+          <h2 class="hub-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A88F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span id="seasonalHeading">Lo que toca este mes</span>
+          </h2>
+          <span id="seasonalSubtitle" class="seasonal-sub-pill"></span>
+        </div>
+        <div id="seasonalGrid" class="seasonal-grid"></div>
       </div>
 
       <div class="areas-section">
@@ -610,6 +634,26 @@
           </button>
         </div>
         <div id="categoryDirectory" class="cat-directory"></div>
+      </div>
+
+      <!-- Subtle Dismissible Install PWA Tip (hidden automatically when installed) -->
+      <div id="installTipBanner" class="install-tip-banner hidden" role="region" aria-label="Instalar Séneca Clic">
+        <div class="install-tip-left">
+          <span class="install-tip-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </span>
+          <div class="install-tip-copy">
+            <strong>Instala Séneca Clic en tu pantalla de inicio</strong>
+            <span id="installTipText">Ábrela en 1 toque sin navegador y consulta tus rutas incluso sin cobertura.</span>
+          </div>
+        </div>
+        <div class="install-tip-actions">
+          <button id="installTipActionBtn" type="button" class="btn btn-primary hidden">Instalar app</button>
+          <button id="installTipCloseBtn" type="button" class="install-tip-close" aria-label="Ocultar aviso de instalación">Ocultar</button>
+        </div>
       </div>
     </section>
 
@@ -1128,6 +1172,6 @@
   <script src="./semantic-search.js?v=16"></script>
   <script src="./aulya-license-config.js?v=32"></script>
   <script src="./aulya-license.js?v=37"></script>
-  <script src="./app.js?v=38"></script>
+  <script src="./app.js?v=40"></script>
 </body>
 </html>

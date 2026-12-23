@@ -137,6 +137,24 @@
   const STORAGE_THEME = 'rutas_seneca_theme';
   const STORAGE_USER_PROFILE = 'seneca_user_profile_v1';
   const SESSION_PENDING_ROUTE = 'seneca_pending_ruta_v1';
+  const STORAGE_RECENT_QUERIES = 'seneca_recent_queries_v1';
+  const STORAGE_ROUTE_VOTES = 'seneca_route_votes_v1';
+  const STORAGE_INSTALL_TIP = 'seneca_install_tip_dismissed_v1';
+
+  const SEASONAL_CALENDAR = {
+    0: { month: 'Enero', label: 'Arranque 2º trimestre y formación', ids: ['cuaderno-actividades', 'faltas-asistencia', 'formacion-cep', 'medidas-diversidad'] },
+    1: { month: 'Febrero', label: '2º trimestre, NEAE y Cuaderno', ids: ['cuaderno-calificar', 'seguimiento-refuerzo-aneae', 'justificar-faltas', 'formacion-cep'] },
+    2: { month: 'Marzo', label: 'Escolarización y 2ª evaluación', ids: ['admision-matriculacion', 'boletines-punto-recogida', 'sesiones-evaluacion', 'control-cierre-evaluaciones'] },
+    3: { month: 'Abril', label: 'Evaluación diagnóstico y seguimiento', ids: ['evaluacion-diagnostico', 'cuaderno-trasladar-notas', 'seguimiento-refuerzo-aneae', 'comunicaciones-faltas-ipasen'] },
+    4: { month: 'Mayo', label: 'Pruebas, becas NEAE y matrículas', ids: ['evaluacion-diagnostico', 'becas-neae', 'admision-matriculacion', 'cuaderno-actividades'] },
+    5: { month: 'Junio', label: 'Evaluación Ordinaria y cierre de curso', ids: ['boletines-punto-recogida', 'consejo-orientador', 'cheque-libro', 'indicadores-autoevaluacion'] },
+    6: { month: 'Julio', label: 'Cierre administrativo y permisos', ids: ['permisos-licencias', 'admision-matriculacion', 'cheque-libro', 'formacion-cep'] },
+    7: { month: 'Agosto', label: 'Preparación del nuevo curso', ids: ['horario-personal', 'grupos-alumnos', 'permisos-licencias', 'formacion-cep'] },
+    8: { month: 'Septiembre', label: 'Inicio de curso, grupos y horarios', ids: ['grupos-alumnos', 'evaluacion-inicial-datos', 'elaboracion-gestion-horarios', 'cuaderno-config'] },
+    9: { month: 'Octubre', label: 'Evaluación inicial y tutorías', ids: ['evaluacion-inicial-datos', 'cuaderno-config', 'censo-neae', 'tutoria-acta-asistencia'] },
+    10: { month: 'Noviembre', label: 'Seguimiento, absentismo y Consejo Escolar', ids: ['elecciones-consejo-escolar', 'expedientes-absentismo-escolar', 'resumen-faltas', 'organos-colegiados'] },
+    11: { month: 'Diciembre', label: '1ª evaluación, boletines y actas', ids: ['boletines-punto-recogida', 'actillas-evaluacion', 'cuaderno-trasladar-notas', 'permisos-licencias'] }
+  };
 
   function loadPreferredProfile() {
     try {
@@ -161,6 +179,8 @@
     onlyRecents: false,
     favorites: loadJSON(STORAGE_FAVS, ['boletines-punto-recogida', 'faltas-asistencia', 'poner-notas', 'permisos-licencias']),
     recents: loadJSON(STORAGE_RECENTS, ['boletines-punto-recogida', 'faltas-asistencia', 'poner-notas']),
+    recentQueries: loadJSON(STORAGE_RECENT_QUERIES, []),
+    routeVotes: loadJSON(STORAGE_ROUTE_VOTES, {}),
     customRoutes: loadJSON(STORAGE_CUSTOM, []),
     overrides: loadJSON(STORAGE_OVERRIDES, {}),
     contributions: loadJSON(STORAGE_CONTRIBS, []),
@@ -773,11 +793,15 @@
           <h3 class="section-label">Proceso por fases (${route.phases.length})</h3>
           <span class="path-head-actions">
             <button type="button" data-share-wa-top class="ghost-btn is-wa" title="Enviar esta ruta por WhatsApp">${WA_ICON_SVG}<span>WhatsApp</span></button>
+            <button type="button" data-copy-link-top class="ghost-btn" title="Copiar enlace directo a esta ficha">Enlace</button>
             <button type="button" data-copy-all class="ghost-btn">Copiar todo</button>
           </span>
         </div>
       `;
       wrap.querySelector('[data-share-wa-top]').addEventListener('click', () => shareRouteWhatsApp(route));
+      wrap.querySelector('[data-copy-link-top]').addEventListener('click', () => {
+        copyText(`https://seneca.aulya.es/?ruta=${encodeURIComponent(route.id)}`, 'Enlace directo copiado');
+      });
       wrap.querySelector('[data-copy-all]').addEventListener('click', () => {
         copyText(formatRouteCopyText(route), 'Proceso completo copiado');
       });
@@ -824,6 +848,7 @@
           <span class="section-label">Ruta exacta en Séneca</span>
           <span class="path-head-actions">
             <button type="button" data-share-wa-top class="ghost-btn is-wa" title="Enviar esta ruta por WhatsApp">${WA_ICON_SVG}<span>WhatsApp</span></button>
+            <button type="button" data-copy-link-top class="ghost-btn" title="Copiar enlace directo a esta ficha">Enlace</button>
             <button type="button" data-copy-single class="ghost-btn">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -836,6 +861,9 @@
         <div class="breadcrumbs">${buildBreadcrumbsHTML(route.path)}</div>
       `;
       pathBox.querySelector('[data-share-wa-top]').addEventListener('click', () => shareRouteWhatsApp(route));
+      pathBox.querySelector('[data-copy-link-top]').addEventListener('click', () => {
+        copyText(`https://seneca.aulya.es/?ruta=${encodeURIComponent(route.id)}`, 'Enlace directo copiado');
+      });
       pathBox.querySelector('[data-copy-single]').addEventListener('click', () => copyText(formatRouteCopyText(route)));
       container.appendChild(pathBox);
 
@@ -929,6 +957,34 @@
       container.appendChild(tip);
     }
 
+    // Quick Helpfulness Feedback ("¿Te ha servido esta ruta?")
+    const currentVote = state.routeVotes && state.routeVotes[route.id];
+    const fbBar = document.createElement('div');
+    fbBar.className = 'feedback-strip';
+    fbBar.innerHTML = currentVote === 'up'
+      ? `<span class="fb-thanks">✓ ¡Genial! Gracias por confirmar que esta ruta te ha servido.</span>`
+      : `
+        <span class="fb-prompt">¿Te ha servido esta ruta?</span>
+        <span class="fb-actions">
+          <button type="button" data-vote="up" class="fb-btn">👍 Sí, perfecta</button>
+          <button type="button" data-vote="down" class="fb-btn">👎 Algo cambió</button>
+        </span>
+      `;
+    const upBtn = fbBar.querySelector('[data-vote="up"]');
+    if (upBtn) {
+      upBtn.addEventListener('click', () => {
+        state.routeVotes[route.id] = 'up';
+        saveJSON(STORAGE_ROUTE_VOTES, state.routeVotes);
+        fbBar.innerHTML = '<span class="fb-thanks">✓ ¡Genial! Gracias por confirmar que esta ruta te ha servido.</span>';
+        showToast('¡Gracias por tu valoración!');
+      });
+    }
+    const downBtn = fbBar.querySelector('[data-vote="down"]');
+    if (downBtn) {
+      downBtn.addEventListener('click', () => openContributeModal('fix', route));
+    }
+    container.appendChild(fbBar);
+
     // Verification & Teacher Feedback Strip (owner gets 3-state editor switcher; teachers get clean trust bar)
     const verStrip = document.createElement('div');
     verStrip.className = 'verify-strip';
@@ -978,7 +1034,7 @@
       container.appendChild(relWrap);
     }
 
-    // Footer actions (teachers see clean WhatsApp Share + Guardar; owner also sees Editar / Restaurar / Eliminar)
+    // Footer actions (teachers see WhatsApp Share + Guardar + Imprimir; owner also sees Editar / Restaurar / Eliminar)
     const footer = document.createElement('div');
     footer.className = 'detail-footer';
     footer.innerHTML = `
@@ -992,6 +1048,14 @@
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
           </svg>
           <span>${isFav ? 'Guardada' : 'Guardar'}</span>
+        </button>
+        <button type="button" data-print class="btn btn-secondary hide-mobile" title="Imprimir o guardar ficha en PDF">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Imprimir</span>
         </button>
         ${ownerMode ? `
         <button type="button" data-edit class="btn btn-secondary">
@@ -1011,6 +1075,8 @@
 
     footer.querySelector('[data-share-wa]').addEventListener('click', () => shareRouteWhatsApp(route));
     footer.querySelector('[data-fav]').addEventListener('click', () => toggleFavorite(route.id));
+    const printBtn = footer.querySelector('[data-print]');
+    if (printBtn) printBtn.addEventListener('click', () => window.print());
     const editBtn = footer.querySelector('[data-edit]');
     if (editBtn) editBtn.addEventListener('click', () => openEditorModal(route.id));
 
@@ -1148,9 +1214,95 @@
     return CATEGORY_META.find((c) => c.name === catName) || CATEGORY_META[0];
   }
 
+  function recordRecentQuery(raw) {
+    const clean = String(raw || '').trim();
+    if (clean.length < 2) return;
+    const normNew = normalize(clean);
+    state.recentQueries = [
+      clean,
+      ...(Array.isArray(state.recentQueries) ? state.recentQueries : []).filter((q) => normalize(q) !== normNew)
+    ].slice(0, 5);
+    saveJSON(STORAGE_RECENT_QUERIES, state.recentQueries);
+    renderRecentSearches();
+  }
+
+  function renderRecentSearches() {
+    const row = document.getElementById('recentSearchesRow');
+    const strip = document.getElementById('recentSearchesStrip');
+    if (!row || !strip) return;
+    const list = Array.isArray(state.recentQueries) ? state.recentQueries : [];
+    row.classList.toggle('hidden', list.length === 0);
+    strip.innerHTML = '';
+    list.forEach((q) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'recent-query-chip';
+      chip.textContent = q;
+      chip.addEventListener('click', () => {
+        state.query = q;
+        searchInput.value = q;
+        state.view = 'workspace';
+        state.onlyFavorites = false;
+        state.onlyRecents = false;
+        state.category = 'Todas';
+        state.selectedRouteId = null;
+        render();
+      });
+      strip.appendChild(chip);
+    });
+  }
+
+  const clearRecentSearchesBtn = document.getElementById('clearRecentSearchesBtn');
+  if (clearRecentSearchesBtn) {
+    clearRecentSearchesBtn.addEventListener('click', () => {
+      state.recentQueries = [];
+      saveJSON(STORAGE_RECENT_QUERIES, []);
+      renderRecentSearches();
+      showToast('Historial de búsquedas borrado');
+    });
+  }
+
+  function renderSeasonalStrip(all) {
+    const sec = document.getElementById('seasonalSection');
+    const heading = document.getElementById('seasonalHeading');
+    const sub = document.getElementById('seasonalSubtitle');
+    const grid = document.getElementById('seasonalGrid');
+    if (!sec || !grid) return;
+    const m = new Date().getMonth();
+    const cfg = SEASONAL_CALENDAR[m] || SEASONAL_CALENDAR[11];
+    const items = (cfg.ids || [])
+      .map((id) => all.find((r) => r.id === id))
+      .filter(Boolean);
+    if (!items.length) {
+      sec.classList.add('hidden');
+      return;
+    }
+    sec.classList.remove('hidden');
+    if (heading) heading.textContent = `Lo que toca en ${cfg.month}`;
+    if (sub) sub.textContent = cfg.label;
+    grid.innerHTML = '';
+    items.forEach((route) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'seasonal-card';
+      const lastStep = (route.path && route.path.length) ? route.path[route.path.length - 1] : route.category;
+      btn.innerHTML = `
+        <span class="seasonal-card-top">
+          <span class="seasonal-tag">${escapeHTML(route.profile)}</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </span>
+        <strong class="seasonal-card-title">${escapeHTML(route.title)}</strong>
+        <span class="seasonal-card-step">${escapeHTML(lastStep)}</span>
+      `;
+      btn.addEventListener('click', () => selectAndShowRoute(route.id, false));
+      grid.appendChild(btn);
+    });
+  }
+
   function renderHomeHub() {
     const all = getAllRoutes();
     totalCatalogCount.textContent = `${all.length} rutas`;
+    renderSeasonalStrip(all);
 
     // Mobile Horizontal Pastel Carousel Cards + Pagination Dots
     const favRoutes = state.favorites
@@ -2056,21 +2208,58 @@
     copyText(`window.SENECA_BASE_ROUTES = ${JSON.stringify(cleanAll, null, 2)};\n`, 'Código routes-data.js copiado');
   });
 
-  // PWA Install Prompt
+  // PWA Install Prompt + Dismissible Home Install Tip Banner
   const installBtn = document.getElementById('installPwaBtn');
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    installBtn.classList.remove('hidden');
-  });
+  const installTipBanner = document.getElementById('installTipBanner');
+  const installTipText = document.getElementById('installTipText');
+  const installTipActionBtn = document.getElementById('installTipActionBtn');
+  const installTipCloseBtn = document.getElementById('installTipCloseBtn');
 
-  installBtn.addEventListener('click', async () => {
+  function syncInstallTipBanner() {
+    if (!installTipBanner) return;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(STORAGE_INSTALL_TIP) === '1'; } catch {}
+    if (isStandalone || dismissed) {
+      installTipBanner.classList.add('hidden');
+      return;
+    }
+    const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent || '');
+    if (installTipText) {
+      installTipText.textContent = isIOS
+        ? 'En Safari: pulsa Compartir ↑ y elige «Añadir a pantalla de inicio» para abrirla como app.'
+        : 'Ábrela en 1 toque sin navegador y consulta tus rutas incluso sin cobertura.';
+    }
+    if (installTipActionBtn) {
+      installTipActionBtn.classList.toggle('hidden', !deferredInstallPrompt);
+    }
+    installTipBanner.classList.remove('hidden');
+  }
+
+  async function triggerPwaInstall() {
     if (!deferredInstallPrompt) return;
     deferredInstallPrompt.prompt();
     await deferredInstallPrompt.userChoice;
     deferredInstallPrompt = null;
-    installBtn.classList.add('hidden');
+    if (installBtn) installBtn.classList.add('hidden');
+    syncInstallTipBanner();
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installBtn) installBtn.classList.remove('hidden');
+    syncInstallTipBanner();
   });
+
+  if (installBtn) installBtn.addEventListener('click', triggerPwaInstall);
+  if (installTipActionBtn) installTipActionBtn.addEventListener('click', triggerPwaInstall);
+  if (installTipCloseBtn) {
+    installTipCloseBtn.addEventListener('click', () => {
+      try { localStorage.setItem(STORAGE_INSTALL_TIP, '1'); } catch {}
+      syncInstallTipBanner();
+    });
+  }
 
   // =========================================================================
   // Event Wiring & Keyboard Navigation (⌘K, ↑/↓, Esc)
@@ -2166,6 +2355,7 @@
         searchInput.focus();
         return;
       }
+      recordRecentQuery(q);
       state.query = q;
       state.view = 'workspace';
       state.onlyFavorites = false;
@@ -2178,7 +2368,9 @@
   searchInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && searchInput.value.trim()) {
       e.preventDefault();
-      state.query = searchInput.value.trim();
+      const q = searchInput.value.trim();
+      recordRecentQuery(q);
+      state.query = q;
       state.view = 'workspace';
       state.onlyFavorites = false;
       state.onlyRecents = false;
@@ -2983,6 +3175,8 @@
     });
   }
   renderQuickChips();
+  renderRecentSearches();
+  syncInstallTipBanner();
   render();
   tryConsumePendingRoute();
 })();
