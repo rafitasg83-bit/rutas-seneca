@@ -1,5 +1,5 @@
 // =========================================================================
-// Catálogo base de Séneca Clic (357 rutas verificadas)
+// Catálogo base de Séneca Clic (363 rutas verificadas)
 // © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 
@@ -10542,5 +10542,229 @@ window.SENECA_BASE_ROUTES = [
     ],
     "status": "verified",
     "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "admision-documentacion-inicial-marzo",
+    "title": "Generar la documentación inicial y certificado de publicación del proceso de admisión (antes del 1 de marzo)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Alumnado",
+      "Admisión",
+      "Enseñanzas de segundo ciclo infantil a bachillerato",
+      "Documento para la publicación de la documentación inicial"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Consultar la Autorización de la Oferta Educativa enviada por Delegación",
+        "path": [
+          "Comunicaciones",
+          "Registro Electrónico",
+          "Libro de entrada"
+        ]
+      },
+      {
+        "title": "Paso 2 · Generar y firmar el Documento para la publicación de la documentación inicial",
+        "path": [
+          "Documentos",
+          "Alumnado",
+          "Admisión",
+          "Enseñanzas de segundo ciclo infantil a bachillerato",
+          "Documento para la publicación de la documentación inicial"
+        ]
+      },
+      {
+        "title": "Paso 3 · Generar y firmar el Certificado de publicación de la documentación inicial",
+        "path": [
+          "Documentos",
+          "Alumnado",
+          "Admisión",
+          "Enseñanzas de segundo ciclo infantil a bachillerato",
+          "Certificado de publicación de la documentación inicial"
+        ]
+      }
+    ],
+    "description": "Genera, firma desde Dirección y expone en el tablón de anuncios la oferta educativa y los documentos obligatorios previos al inicio del plazo ordinario de escolarización del 1 de marzo.",
+    "keywords": [
+      "escolarización",
+      "admisión",
+      "marzo",
+      "oferta educativa",
+      "plazas vacantes",
+      "vacantes",
+      "documentación inicial",
+      "tablón de anuncios",
+      "certificado publicación"
+    ],
+    "tip": "Pasan unos días desde que llega la Autorización de la oferta educativa al Libro de entrada hasta que Séneca habilita la generación de estos documentos.",
+    "status": "verified",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "admision-mapa-callejero-influencia",
+    "title": "Descargar el Mapa y el Callejero del área de influencia del centro (escolarización)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Alumnado",
+      "Admisión",
+      "Enseñanzas de segundo ciclo infantil a bachillerato",
+      "Mapa del área de influencia"
+    ],
+    "phases": [
+      {
+        "title": "Mapa del área de influencia",
+        "path": [
+          "Documentos",
+          "Alumnado",
+          "Admisión",
+          "Enseñanzas de segundo ciclo infantil a bachillerato",
+          "Mapa del área de influencia"
+        ]
+      },
+      {
+        "title": "Callejero del área de influencia",
+        "path": [
+          "Documentos",
+          "Alumnado",
+          "Admisión",
+          "Enseñanzas de segundo ciclo infantil a bachillerato",
+          "Callejero del área de influencia"
+        ]
+      }
+    ],
+    "description": "Descarga los planos y la relación de calles del área de influencia y áreas limítrofes para su exposición obligatoria en el tablón de anuncios durante el proceso de admisión.",
+    "keywords": [
+      "mapa",
+      "callejero",
+      "área de influencia",
+      "zonas",
+      "escolarización",
+      "admisión",
+      "calles",
+      "direcciones catastrales",
+      "baremación domicilio"
+    ],
+    "tip": "El mapa y el callejero no requieren firma electrónica de Dirección; basta con descargarlos y exponerlos junto a la documentación inicial.",
+    "status": "verified",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "admision-grabar-solicitudes-baremacion",
+    "title": "Grabar solicitudes de admisión (Anexo III), consolidar teletramitadas y baremar (del 1 al 31 de marzo)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Admisión",
+      "Relación de solicitudes",
+      "Año académico (próximo curso)",
+      "Admisión Régimen General",
+      "Añadir"
+    ],
+    "description": "Registra solicitudes de escolarización presentadas en papel, consolida las recibidas por Secretaría Virtual y revisa los cruces y puntos de baremación de cada solicitante.",
+    "keywords": [
+      "escolarización",
+      "admisión",
+      "marzo",
+      "anexo iii",
+      "grabar solicitudes",
+      "teletramitadas",
+      "consolidar",
+      "baremación",
+      "baremo",
+      "puntos",
+      "hermanos",
+      "renta",
+      "trámite de audiencia",
+      "alegaciones"
+    ],
+    "tip": "Si una familia presenta dos solicitudes teletramitadas, marca primero la ya consolidada como errónea antes de consolidar la nueva; si no, pasará a estado NO PROCEDE.",
+    "status": "verified",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "informe-personal-traslado-cumplimentar",
+    "title": "Cumplimentar el Informe personal por traslado antes de confirmar un cambio de centro",
+    "category": "Documentos y Firmas",
+    "profile": "Tutoría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Informes",
+      "Informe personal",
+      "Cumplimentar informe"
+    ],
+    "description": "Elabora el informe personal oficial del alumnado que se traslada a otro centro durante el curso para firmarlo y remitirlo por Ventanilla Electrónica Intercentros.",
+    "keywords": [
+      "informe personal",
+      "traslado",
+      "cambio de centro",
+      "expediente",
+      "ventanilla electrónica intercentros",
+      "baja alumno"
+    ],
+    "tip": "Cumplimenta, genera y firma siempre este informe ANTES de confirmar el traslado de matrícula en Séneca.",
+    "status": "verified",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "solicitud-proa-prex-masdeporte",
+    "title": "Solicitar servicios no PAC: PROA Andalucía, PREX o Más Deporte",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Servicios ofertados",
+      "Resto de servicios",
+      "Solicitud de servicios no PAC"
+    ],
+    "description": "Cumplimenta la solicitud anual del centro para participar en programas y servicios educativos no PAC como PROA Andalucía, Programa de Refuerzo de Lengua Extranjera (PREX) o Más Deporte.",
+    "keywords": [
+      "proa",
+      "prex",
+      "más deporte",
+      "servicios no pac",
+      "acompañamiento escolar",
+      "mentores",
+      "refuerzo lengua extranjera",
+      "solicitar programa"
+    ],
+    "tip": "Al terminar de rellenar grupos, mentores o usuarios estimados, recuerda siempre pulsar Validar y cerrar el candado.",
+    "status": "verified",
+    "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "proa-certificacion-participacion",
+    "title": "Generar la certificación de participación en PROA Andalucía (coordinación, mentores y profesorado)",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Centro",
+      "Planes y Proyectos Educativos",
+      "PROA",
+      "Certificación"
+    ],
+    "description": "Genera los certificados oficiales de coordinación, mentores acompañantes y profesorado participante en PROA Andalucía para enviarlos a la bandeja de firmas de Dirección.",
+    "keywords": [
+      "proa",
+      "certificación",
+      "certificado proa",
+      "mentores",
+      "coordinador proa",
+      "acompañamiento escolar",
+      "bandeja de firmas"
+    ],
+    "tip": "Una vez generado el documento en PDF, envíalo a la bandeja de firmas de Dirección para que tenga validez oficial.",
+    "status": "verified",
+    "verifiedAt": "2026-12-23"
   }
 ];

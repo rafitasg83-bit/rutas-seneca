@@ -1127,6 +1127,36 @@ button { cursor: pointer; border: none; background: none; padding: 0; touch-acti
 
 .ghost-btn:hover { background: var(--surface); color: var(--ink); }
 
+.path-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ghost-btn.is-wa {
+  color: #15803d;
+  background: rgba(37, 211, 102, 0.12);
+  border: 1px solid rgba(37, 211, 102, 0.28);
+  font-weight: 600;
+}
+
+.ghost-btn.is-wa:hover {
+  background: #25d366;
+  border-color: #25d366;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .ghost-btn.is-wa {
+  color: #4ade80;
+  background: rgba(37, 211, 102, 0.14);
+  border-color: rgba(74, 222, 128, 0.28);
+}
+
+[data-theme="dark"] .ghost-btn.is-wa:hover {
+  background: #22c55e;
+  color: #052e16;
+}
+
 .checklist {
   list-style: none;
   margin: 0;
@@ -1259,6 +1289,25 @@ button { cursor: pointer; border: none; background: none; padding: 0; touch-acti
 .btn-primary { background: var(--accent); color: var(--accent-fg); }
 .btn-primary:hover { background: var(--accent-hover); }
 .btn-danger { background: var(--danger-soft); color: var(--danger); }
+.btn-whatsapp {
+  background: rgba(37, 211, 102, 0.14);
+  border: 1px solid rgba(37, 211, 102, 0.34);
+  color: #15803d;
+}
+.btn-whatsapp:hover {
+  background: #25d366;
+  border-color: #25d366;
+  color: #ffffff;
+}
+[data-theme="dark"] .btn-whatsapp {
+  background: rgba(37, 211, 102, 0.16);
+  border-color: rgba(74, 222, 128, 0.32);
+  color: #4ade80;
+}
+[data-theme="dark"] .btn-whatsapp:hover {
+  background: #22c55e;
+  color: #052e16;
+}
 
 mark.hl {
   background: var(--accent-soft);
