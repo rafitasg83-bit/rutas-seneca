@@ -4840,6 +4840,74 @@ body:not(.is-owner-mode) .owner-only {
   line-height: 1.4;
 }
 
+/* =========================================================================
+   v39 High-Contrast Pure-White Search Bar (Light & Dark, Desktop & Mobile)
+   ========================================================================= */
+.search-shell,
+:root[data-theme="dark"] .search-shell {
+  background: #ffffff;
+  border: 1.5px solid rgba(6, 36, 78, 0.16);
+  box-shadow: 0 14px 32px -12px rgba(6, 36, 78, 0.22), 0 3px 10px -2px rgba(6, 36, 78, 0.08);
+}
+
+:root[data-theme="dark"] .search-shell {
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.58), 0 0 0 2px rgba(92, 245, 180, 0.22);
+}
+
+.search-shell:focus-within,
+:root[data-theme="dark"] .search-shell:focus-within {
+  background: #ffffff;
+  border-color: #00b894;
+  box-shadow: 0 0 0 4px rgba(0, 184, 148, 0.24), 0 16px 34px -12px rgba(6, 36, 78, 0.28);
+}
+
+.search-shell svg.search-icon,
+:root[data-theme="dark"] .search-shell svg.search-icon {
+  color: #3f5873;
+}
+
+.search-shell .search-input,
+:root[data-theme="dark"] .search-shell .search-input {
+  color: #062147;
+  caret-color: #00a88f;
+}
+
+.search-shell .search-input::placeholder,
+:root[data-theme="dark"] .search-shell .search-input::placeholder {
+  color: #627a92;
+}
+
+.search-shell .voice-btn,
+:root[data-theme="dark"] .search-shell .voice-btn {
+  color: #46617b;
+}
+
+.search-shell .voice-btn:hover,
+:root[data-theme="dark"] .search-shell .voice-btn:hover {
+  background: rgba(0, 168, 143, 0.12);
+  color: #008f78;
+}
+
+.search-shell .voice-btn.is-listening,
+:root[data-theme="dark"] .search-shell .voice-btn.is-listening {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.search-shell .clear-btn,
+:root[data-theme="dark"] .search-shell .clear-btn {
+  background: #eaf0f6;
+  color: #324c68;
+}
+
+.search-shell .clear-btn:hover,
+:root[data-theme="dark"] .search-shell .clear-btn:hover {
+  background: #dbe5f0;
+  color: #062147;
+}
+
+
 
 
 
