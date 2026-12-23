@@ -1213,6 +1213,33 @@
     }
   }
 
+  async function startStripeCheckout(data) {
+    const stripePlan = data.planCode === 'centro_anual' ? 'seneca_centro' : 'seneca_individual';
+    const base = String(cfg.backendUrl || '').replace(/\/+$/, '');
+    if (!base) return { ok: false, error: 'Pasarela de pago aún no configurada.' };
+    try {
+      const res = await fetch(`${base}/api/stripe/create-checkout`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          planCode: stripePlan,
+          email: String(data.email || '').trim().toLowerCase(),
+          schoolName: String(data.schoolName || '').trim(),
+          name: String(data.name || '').trim(),
+          successUrl: `${window.location.origin}${window.location.pathname}?pago=ok`,
+          cancelUrl: `${window.location.origin}${window.location.pathname}?pago=cancelado`
+        })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json && json.url) {
+        return { ok: true, url: json.url };
+      }
+      return { ok: false, error: (json && json.error) || 'El pago automático con tarjeta se está activando.' };
+    } catch {
+      return { ok: false, error: 'No se pudo conectar con la pasarela de pago.' };
+    }
+  }
+
   window.AulyaLicense = {
     isUnlocked,
     getAccessMode,
@@ -1226,6 +1253,7 @@
     signInWithGoogle,
     signInWithEmail,
     submitLicenseRequest,
+    startStripeCheckout,
     signOut,
     refreshBanner: renderDemoBanner,
     onChange(fn) {

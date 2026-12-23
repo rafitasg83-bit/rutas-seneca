@@ -4546,6 +4546,12 @@ body {
   gap: 9px;
 }
 
+.w-buy-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .w-buy-success {
   display: flex;
   flex-direction: column;

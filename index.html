@@ -23,7 +23,7 @@
       location.replace('https://' + location.host + location.pathname + location.search + location.hash);
     }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=36" />
+  <link rel="stylesheet" href="./styles.css?v=37" />
   <link rel="stylesheet" href="./aulya-license.css?v=31" />
   <script>
     (function () {
@@ -91,7 +91,7 @@
 
           <div class="welcome-live-badge">
             <span class="welcome-live-dot" aria-hidden="true"></span>
-            <span>357 rutas comprobadas · Curso 2026/27</span>
+            <span>363 rutas comprobadas · Curso 2026/27</span>
           </div>
 
           <h1 class="welcome-headline">Todas las rutas de Séneca, <span class="welcome-accent-text">a un clic.</span></h1>
@@ -232,7 +232,7 @@
           <div id="wPaneBuy" class="welcome-pane hidden">
             <div class="welcome-card-head">
               <h2>Elige tu licencia Séneca Clic</h2>
-              <p>Pago único por curso escolar · Acceso inmediato a las 357+ rutas comprobadas.</p>
+              <p>Pago único por curso escolar · Acceso inmediato a las 363+ rutas comprobadas.</p>
             </div>
 
             <div class="w-plans" role="radiogroup" aria-label="Plan de licencia">
@@ -293,13 +293,19 @@
                 </div>
               </div>
 
-              <button id="wBuySubmitBtn" type="submit" class="w-btn-primary">
-                <span>Comprar / Solicitar licencia</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </button>
+              <div class="w-buy-actions">
+                <button id="wBuyStripeBtn" type="button" class="w-btn-primary">
+                  <span>Pagar ahora con tarjeta / Apple Pay</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                  </svg>
+                </button>
+                <button id="wBuySubmitBtn" type="submit" class="w-btn-google">
+                  <span>Solicitar factura / transferencia (Centros)</span>
+                </button>
+              </div>
+              <div id="wBuyStripeStatus" class="w-status hidden" role="status" aria-live="polite"></div>
             </form>
 
             <div id="wBuySuccess" class="w-buy-success hidden"></div>
@@ -1088,7 +1094,7 @@
   <script src="./routes-data.js?v=26"></script>
   <script src="./semantic-search.js?v=16"></script>
   <script src="./aulya-license-config.js?v=32"></script>
-  <script src="./aulya-license.js?v=35"></script>
-  <script src="./app.js?v=36"></script>
+  <script src="./aulya-license.js?v=37"></script>
+  <script src="./app.js?v=37"></script>
 </body>
 </html>

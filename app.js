@@ -2619,9 +2619,80 @@
       });
     });
 
+    const buyStripeBtn = document.getElementById('wBuyStripeBtn');
+    const buyStripeStatus = document.getElementById('wBuyStripeStatus');
+    function setBuyStripeStatus(msg, type) {
+      if (!buyStripeStatus) return;
+      if (!msg) {
+        buyStripeStatus.textContent = '';
+        buyStripeStatus.className = 'w-status hidden';
+        return;
+      }
+      buyStripeStatus.textContent = msg;
+      buyStripeStatus.className = 'w-status ' + (type === 'error' ? 'is-error' : 'is-info');
+    }
+
+    if (buyStripeBtn) {
+      buyStripeBtn.addEventListener('click', async () => {
+        setBuyStripeStatus('', '');
+        const emailEl = document.getElementById('wBuyEmail');
+        const schoolEl = document.getElementById('wBuySchool');
+        const nameEl = document.getElementById('wBuyName');
+        const emailVal = (emailEl ? emailEl.value : '').trim();
+        if (!emailVal || !emailVal.includes('@')) {
+          setBuyStripeStatus('Introduce primero tu correo @g.educaand.es para enviarte el código al instante tras el pago.', 'error');
+          if (emailEl) emailEl.focus();
+          return;
+        }
+        if (!window.AulyaLicense || typeof window.AulyaLicense.startStripeCheckout !== 'function') return;
+        const checked = screen.querySelector('input[name="wPlan"]:checked');
+        const planCode = checked ? checked.value : 'individual_anual';
+        buyStripeBtn.disabled = true;
+        setBuyStripeStatus('Conectando con pasarela segura Stripe…', 'info');
+        try {
+          const res = await window.AulyaLicense.startStripeCheckout({
+            planCode,
+            email: emailVal,
+            schoolName: schoolEl ? schoolEl.value : '',
+            name: nameEl ? nameEl.value : ''
+          });
+          if (res.ok && res.url) {
+            window.location.href = res.url;
+            return;
+          }
+          setBuyStripeStatus('El pago instantáneo con tarjeta se está activando. Pulsa «Solicitar factura / transferencia» debajo y te enviaremos el código hoy mismo.', 'error');
+        } finally {
+          buyStripeBtn.disabled = false;
+        }
+      });
+    }
+
+    // Handle return from Stripe Checkout (?pago=ok or ?pago=cancelado)
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const pago = qs.get('pago');
+      if (pago === 'ok') {
+        switchWelcomeTab('login');
+        if (codeWrap) codeWrap.classList.remove('hidden');
+        if (toggleCodeBtn) toggleCodeBtn.textContent = 'Ocultar código';
+        setWelcomeStatus('✓ ¡Pago completado con éxito! Revisa tu correo: te hemos enviado tu código de licencia oficial. Pégalo arriba y entra con tu cuenta @g.educaand.es.', 'info');
+        if (codeInput) codeInput.focus();
+        qs.delete('pago');
+        const cleanUrl = window.location.pathname + (qs.toString() ? '?' + qs.toString() : '') + window.location.hash;
+        window.history.replaceState({}, '', cleanUrl);
+      } else if (pago === 'cancelado') {
+        switchWelcomeTab('buy');
+        setBuyStripeStatus('Pago cancelado. Puedes reintentarlo o solicitar tu licencia por factura/transferencia.', 'info');
+        qs.delete('pago');
+        const cleanUrl = window.location.pathname + (qs.toString() ? '?' + qs.toString() : '') + window.location.hash;
+        window.history.replaceState({}, '', cleanUrl);
+      }
+    } catch {}
+
     if (buyForm) {
       buyForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        setBuyStripeStatus('', '');
         if (!window.AulyaLicense || typeof window.AulyaLicense.submitLicenseRequest !== 'function') return;
         const checked = screen.querySelector('input[name="wPlan"]:checked');
         const planCode = checked ? checked.value : 'individual_anual';
