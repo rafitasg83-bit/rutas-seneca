@@ -1284,15 +1284,28 @@
     items.forEach((route) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'seasonal-card';
-      const lastStep = (route.path && route.path.length) ? route.path[route.path.length - 1] : route.category;
+      const profLower = (route.profile || '').toLowerCase();
+      let tone = 'emerald';
+      if (profLower.includes('direcci') || profLower.includes('secretar')) tone = 'navy';
+      else if (profLower.includes('orientaci')) tone = 'amber';
+      else if (profLower.includes('profesor')) tone = 'sky';
+      btn.className = `seasonal-card seasonal-tone-${tone}`;
+      const pathArr = Array.isArray(route.path) && route.path.length ? route.path : [route.category];
+      const previewPath = pathArr.length > 2
+        ? `${pathArr[0]} › … › ${pathArr[pathArr.length - 1]}`
+        : pathArr.join(' › ');
       btn.innerHTML = `
         <span class="seasonal-card-top">
-          <span class="seasonal-tag">${escapeHTML(route.profile)}</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          <span class="seasonal-tag"><span class="seasonal-tag-dot" aria-hidden="true"></span>${escapeHTML(route.profile)}</span>
+          <span class="seasonal-card-arrow" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
         </span>
         <strong class="seasonal-card-title">${escapeHTML(route.title)}</strong>
-        <span class="seasonal-card-step">${escapeHTML(lastStep)}</span>
+        <span class="seasonal-card-step">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"></polyline><path d="M4 4v7a4 4 0 0 0 4 4h12"></path></svg>
+          <span class="seasonal-card-step-text">${escapeHTML(previewPath)}</span>
+        </span>
       `;
       btn.addEventListener('click', () => selectAndShowRoute(route.id, false));
       grid.appendChild(btn);
@@ -1344,7 +1357,7 @@
       }
     });
 
-    // Category Directory (Desktop 3-col cards with "N gestiones" pill + Mobile sleek rows)
+    // Category Directory (Desktop 3-col cards with "N gestiones" pill + Mobile sleek rows with compact count)
     categoryDirectory.innerHTML = '';
     CATEGORY_META.forEach((cat) => {
       const count = all.filter((r) => r.category === cat.name).length;
@@ -1360,6 +1373,7 @@
           <span class="cat-tile-desc">${escapeHTML(cat.short)}</span>
           <span class="cat-tile-pill"><strong>${count}</strong> gestiones</span>
         </span>
+        <span class="cat-tile-mob-count" aria-hidden="true">${count}</span>
         <span class="cat-tile-chevron" aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </span>
