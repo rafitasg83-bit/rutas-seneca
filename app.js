@@ -2990,80 +2990,9 @@
       });
     });
 
-    const buyStripeBtn = document.getElementById('wBuyStripeBtn');
-    const buyStripeStatus = document.getElementById('wBuyStripeStatus');
-    function setBuyStripeStatus(msg, type) {
-      if (!buyStripeStatus) return;
-      if (!msg) {
-        buyStripeStatus.textContent = '';
-        buyStripeStatus.className = 'w-status hidden';
-        return;
-      }
-      buyStripeStatus.textContent = msg;
-      buyStripeStatus.className = 'w-status ' + (type === 'error' ? 'is-error' : 'is-info');
-    }
-
-    if (buyStripeBtn) {
-      buyStripeBtn.addEventListener('click', async () => {
-        setBuyStripeStatus('', '');
-        const emailEl = document.getElementById('wBuyEmail');
-        const schoolEl = document.getElementById('wBuySchool');
-        const nameEl = document.getElementById('wBuyName');
-        const emailVal = (emailEl ? emailEl.value : '').trim();
-        if (!emailVal || !emailVal.includes('@')) {
-          setBuyStripeStatus('Introduce primero tu correo @g.educaand.es para enviarte el código al instante tras el pago.', 'error');
-          if (emailEl) emailEl.focus();
-          return;
-        }
-        if (!window.AulyaLicense || typeof window.AulyaLicense.startStripeCheckout !== 'function') return;
-        const checked = screen.querySelector('input[name="wPlan"]:checked');
-        const planCode = checked ? checked.value : 'individual_anual';
-        buyStripeBtn.disabled = true;
-        setBuyStripeStatus('Conectando con pasarela segura Stripe…', 'info');
-        try {
-          const res = await window.AulyaLicense.startStripeCheckout({
-            planCode,
-            email: emailVal,
-            schoolName: schoolEl ? schoolEl.value : '',
-            name: nameEl ? nameEl.value : ''
-          });
-          if (res.ok && res.url) {
-            window.location.href = res.url;
-            return;
-          }
-          setBuyStripeStatus('El pago instantáneo con tarjeta se está activando. Pulsa «Solicitar factura / transferencia» debajo y te enviaremos el código hoy mismo.', 'error');
-        } finally {
-          buyStripeBtn.disabled = false;
-        }
-      });
-    }
-
-    // Handle return from Stripe Checkout (?pago=ok or ?pago=cancelado)
-    try {
-      const qs = new URLSearchParams(window.location.search);
-      const pago = qs.get('pago');
-      if (pago === 'ok') {
-        switchWelcomeTab('login');
-        if (codeWrap) codeWrap.classList.remove('hidden');
-        if (toggleCodeBtn) toggleCodeBtn.textContent = 'Ocultar código';
-        setWelcomeStatus('✓ ¡Pago completado con éxito! Revisa tu correo: te hemos enviado tu código de licencia oficial. Pégalo arriba y entra con tu cuenta @g.educaand.es.', 'info');
-        if (codeInput) codeInput.focus();
-        qs.delete('pago');
-        const cleanUrl = window.location.pathname + (qs.toString() ? '?' + qs.toString() : '') + window.location.hash;
-        window.history.replaceState({}, '', cleanUrl);
-      } else if (pago === 'cancelado') {
-        switchWelcomeTab('buy');
-        setBuyStripeStatus('Pago cancelado. Puedes reintentarlo o solicitar tu licencia por factura/transferencia.', 'info');
-        qs.delete('pago');
-        const cleanUrl = window.location.pathname + (qs.toString() ? '?' + qs.toString() : '') + window.location.hash;
-        window.history.replaceState({}, '', cleanUrl);
-      }
-    } catch {}
-
     if (buyForm) {
       buyForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        setBuyStripeStatus('', '');
         if (!window.AulyaLicense || typeof window.AulyaLicense.submitLicenseRequest !== 'function') return;
         const checked = screen.querySelector('input[name="wPlan"]:checked');
         const planCode = checked ? checked.value : 'individual_anual';
@@ -3083,13 +3012,13 @@
             if (res.ok) {
               buySuccess.innerHTML = `
                 <strong>✓ ¡Solicitud registrada correctamente!</strong>
-                <span>Hemos recibido tu pedido para <b>${escapeHTML(res.payload.schoolName)}</b>. Te enviaremos el enlace de activación y tu código de licencia a <b>${escapeHTML(res.payload.email)}</b>.</span>
+                <span>Hemos recibido tu solicitud de prueba / lista de espera para <b>${escapeHTML(res.payload.schoolName)}</b>. Te responderemos cuanto antes en <b>${escapeHTML(res.payload.email)}</b>.</span>
                 <button type="button" id="wSuccessHaveCodeBtn" class="w-buy-banner-btn" style="align-self:flex-start;">Ya tengo un código →</button>
               `;
             } else {
               buySuccess.innerHTML = `
-                <strong>Tu solicitud de licencia está lista</strong>
-                <span>Envíala en un clic desde tu correo para recibir tu código de acceso cuanto antes en <b>${escapeHTML(res.payload.email)}</b>.</span>
+                <strong>Tu solicitud está lista para enviar</strong>
+                <span>Envíala en un clic desde tu correo para recibir respuesta o tu código de prueba en <b>${escapeHTML(res.payload.email)}</b>.</span>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;">
                   <a href="${res.mailtoHref}" class="w-buy-banner-btn" style="text-decoration:none;display:inline-flex;align-items:center;">Enviar por correo (${escapeHTML(res.supportEmail)})</a>
                   <button type="button" id="wSuccessHaveCodeBtn" class="w-text-link">Ya tengo código</button>

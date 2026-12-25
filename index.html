@@ -142,11 +142,11 @@
 
         <!-- Right / Main Elevated Access & Purchase Card -->
         <div class="welcome-card">
-          <div class="welcome-tabs" role="tablist" aria-label="Acceso o compra de licencia">
+          <div class="welcome-tabs" role="tablist" aria-label="Acceso o solicitud de prueba">
             <button id="wTabLogin" type="button" class="welcome-tab is-active" role="tab" aria-selected="true">Entrar a la app</button>
             <button id="wTabBuy" type="button" class="welcome-tab" role="tab" aria-selected="false">
-              <span>Comprar licencia</span>
-              <span class="welcome-tab-price">4,99 €</span>
+              <span>Solicitar prueba</span>
+              <span class="welcome-tab-price">Lista</span>
             </button>
           </div>
 
@@ -183,7 +183,7 @@
               </div>
 
               <div id="wCodeWrap" class="w-field hidden">
-                <label for="wCodeInput">Código de licencia (opcional)</label>
+                <label for="wCodeInput">Código de acceso (opcional)</label>
                 <div class="w-input-wrap">
                   <svg class="w-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
@@ -194,7 +194,7 @@
 
               <div class="w-toggle-links">
                 <button id="wTogglePassBtn" type="button" class="w-text-link">Entrar con contraseña</button>
-                <button id="wToggleCodeBtn" type="button" class="w-text-link">Tengo un código de licencia</button>
+                <button id="wToggleCodeBtn" type="button" class="w-text-link">Tengo un código de acceso</button>
               </div>
 
               <button id="wSubmitLoginBtn" type="submit" class="w-btn-primary">
@@ -220,41 +220,41 @@
 
             <div id="wAuthStatus" class="w-status hidden" role="status" aria-live="polite"></div>
 
-            <!-- Prominent Buy CTA Strip -->
+            <!-- Trial / Waitlist CTA Strip -->
             <div class="w-buy-banner">
               <div class="w-buy-banner-copy">
-                <strong>¿Quieres licencia ilimitada?</strong>
-                <span>Docente 4,99 €/curso · Centro completo 29 €</span>
+                <strong>¿Quieres probarla sin límite o apuntarte?</strong>
+                <span>Actualmente en fase de pruebas · Aún no a la venta</span>
               </div>
-              <button id="wJumpToBuyBtn" type="button" class="w-buy-banner-btn">Comprar →</button>
+              <button id="wJumpToBuyBtn" type="button" class="w-buy-banner-btn">Solicitar →</button>
             </div>
           </div>
 
-          <!-- PANE 2: Purchase / Request License -->
+          <!-- PANE 2: Trial & Waitlist Request -->
           <div id="wPaneBuy" class="welcome-pane hidden">
             <div class="welcome-card-head">
-              <h2>Elige tu licencia Séneca Clic</h2>
-              <p>Pago único por curso escolar · Acceso inmediato a las 363+ rutas comprobadas.</p>
+              <h2>Prueba gratuita o lista de espera</h2>
+              <p>Séneca Clic aún no está a la venta · Solicita un código de prueba o apúntate sin compromiso.</p>
             </div>
 
-            <div class="w-plans" role="radiogroup" aria-label="Plan de licencia">
+            <div class="w-plans" role="radiogroup" aria-label="Modalidad de solicitud">
               <label class="w-plan-card is-selected" data-plan="individual_anual">
                 <input type="radio" name="wPlan" value="individual_anual" checked />
                 <div class="w-plan-top">
-                  <strong>Docente Individual</strong>
-                  <span class="w-plan-price">4,99 €<small>/curso</small></span>
+                  <strong>Prueba Docente</strong>
+                  <span class="w-plan-price">Gratis<small> prueba</small></span>
                 </div>
-                <span class="w-plan-desc">1 cuenta @g.educaand.es · Todas las rutas y mejoras del curso</span>
+                <span class="w-plan-desc">1 cuenta @g.educaand.es · Solicitud de prueba o lista de espera</span>
               </label>
 
               <label class="w-plan-card w-plan-featured" data-plan="centro_anual">
                 <input type="radio" name="wPlan" value="centro_anual" />
-                <span class="w-plan-ribbon">Oferta lanzamiento</span>
+                <span class="w-plan-ribbon">Centro piloto</span>
                 <div class="w-plan-top">
-                  <strong>Centro Completo</strong>
-                  <span class="w-plan-price"><s>49 €</s> 29 €<small>/curso</small></span>
+                  <strong>Centro Educativo</strong>
+                  <span class="w-plan-price">Lista de espera</span>
                 </div>
-                <span class="w-plan-desc">Todo el claustro del colegio/IES con acceso ilimitado</span>
+                <span class="w-plan-desc">Evaluación para todo el claustro del colegio/IES sin compromiso</span>
               </label>
             </div>
 
@@ -296,15 +296,12 @@
               </div>
 
               <div class="w-buy-actions">
-                <button id="wBuyStripeBtn" type="button" class="w-btn-primary">
-                  <span>Pagar ahora con tarjeta / Apple Pay</span>
+                <button id="wBuySubmitBtn" type="submit" class="w-btn-primary">
+                  <span>Enviar solicitud de prueba / lista de espera</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
-                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
-                </button>
-                <button id="wBuySubmitBtn" type="submit" class="w-btn-google">
-                  <span>Solicitar factura / transferencia (Centros)</span>
                 </button>
               </div>
               <div id="wBuyStripeStatus" class="w-status hidden" role="status" aria-live="polite"></div>
@@ -1173,7 +1170,7 @@
   <script src="./routes-data.js?v=26"></script>
   <script src="./semantic-search.js?v=16"></script>
   <script src="./aulya-license-config.js?v=32"></script>
-  <script src="./aulya-license.js?v=37"></script>
-  <script src="./app.js?v=41"></script>
+  <script src="./aulya-license.js?v=38"></script>
+  <script src="./app.js?v=42"></script>
 </body>
 </html>

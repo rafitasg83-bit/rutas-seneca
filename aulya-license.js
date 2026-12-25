@@ -458,27 +458,27 @@
             </div>
           </div>
 
-          <!-- PANE 2: INTEGRATED LICENSE REQUEST FORM -->
+          <!-- PANE 2: INTEGRATED TRIAL / WAITLIST REQUEST FORM -->
           <div id="aulyaPaneRequest" class="aulya-auth-pane" hidden>
-            <p class="aulya-auth-intro">Elige tu modalidad de <strong>Séneca Clic</strong> (oferta de lanzamiento) y solicita tu código de acceso. Te lo enviaremos a tu correo <strong>@g.educaand.es</strong>.</p>
+            <p class="aulya-auth-intro"><strong>Séneca Clic</strong> está en fase de pruebas y aún no está a la venta. Solicita un código de prueba o apúntate a la lista de espera con tu correo <strong>@g.educaand.es</strong>.</p>
 
             <form id="aulyaLicenseReqForm" style="display:flex;flex-direction:column;gap:9px;">
               <div class="aulya-auth-field">
-                <label>Modalidad de licencia Séneca Clic *</label>
+                <label>Modalidad de solicitud *</label>
                 <div class="aulya-plan-cards">
                   <label class="aulya-plan-card">
                     <input type="radio" name="aulyaReqPlan" value="individual_4_99" checked />
-                    <span class="aulya-plan-badge">Lanzamiento</span>
-                    <span class="aulya-plan-name">Docente Individual</span>
-                    <span class="aulya-plan-price"><strong>4,99 €</strong><span class="old-price">7,99 €</span><span class="per">/ curso</span></span>
-                    <span class="aulya-plan-desc">1 cuenta @g.educaand.es · 357 rutas ilimitadas.</span>
+                    <span class="aulya-plan-badge">Fase de prueba</span>
+                    <span class="aulya-plan-name">Prueba Docente</span>
+                    <span class="aulya-plan-price"><strong>Gratis</strong><span class="per"> · prueba</span></span>
+                    <span class="aulya-plan-desc">1 cuenta @g.educaand.es · Prueba ampliada o lista de espera.</span>
                   </label>
                   <label class="aulya-plan-card">
                     <input type="radio" name="aulyaReqPlan" value="centro_29_00" />
-                    <span class="aulya-plan-badge">Recomendado</span>
+                    <span class="aulya-plan-badge">Centro piloto</span>
                     <span class="aulya-plan-name">Centro Educativo</span>
-                    <span class="aulya-plan-price"><strong>29 €</strong><span class="old-price">49 €</span><span class="per">/ curso</span></span>
-                    <span class="aulya-plan-desc">Todo el claustro, dirección y secretaría.</span>
+                    <span class="aulya-plan-price"><strong>Lista</strong><span class="per"> de espera</span></span>
+                    <span class="aulya-plan-desc">Evaluación para todo el claustro, dirección y secretaría.</span>
                   </label>
                 </div>
               </div>
@@ -522,11 +522,11 @@
               </div>
 
               <div class="aulya-auth-field">
-                <label for="aulyaReqNotes">Comentarios (código de centro, factura, etc.)</label>
-                <textarea id="aulyaReqNotes" class="aulya-auth-textarea" placeholder="Opcional: indica código de centro si necesitas factura..."></textarea>
+                <label for="aulyaReqNotes">Comentarios (código de centro, dudas, etc.)</label>
+                <textarea id="aulyaReqNotes" class="aulya-auth-textarea" placeholder="Opcional: cuéntanos si quieres probarla en tu centro o cualquier duda..."></textarea>
               </div>
 
-              <button type="submit" id="aulyaReqSubmitBtn" class="aulya-email-submit">Solicitar código de licencia</button>
+              <button type="submit" id="aulyaReqSubmitBtn" class="aulya-email-submit">Enviar solicitud de prueba / lista de espera</button>
             </form>
 
             <div id="aulyaReqSuccessBox" class="aulya-req-success" hidden></div>
@@ -814,8 +814,8 @@
       const selectedPlanEl = wrap.querySelector('input[name="aulyaReqPlan"]:checked');
       const planCode = selectedPlanEl ? selectedPlanEl.value : 'individual_4_99';
       const planLabel = planCode === 'centro_29_00'
-        ? 'Centro Educativo (29 €/curso · lanzamiento)'
-        : 'Docente Individual (4,99 €/curso · lanzamiento)';
+        ? 'Centro Educativo (Prueba / Lista de espera)'
+        : 'Docente Individual (Prueba / Lista de espera)';
       const apps = ['seneca'];
 
       const payload = {
@@ -1156,8 +1156,8 @@
   async function submitLicenseRequest(data) {
     const planCode = data.planCode === 'centro_anual' ? 'centro_anual' : 'individual_anual';
     const planLabel = planCode === 'centro_anual'
-      ? 'Licencia Centro Completo (29 €/curso · oferta lanzamiento)'
-      : 'Licencia Docente Individual (4,99 €/curso)';
+      ? 'Séneca Clic · Prueba de Centro / Lista de espera'
+      : 'Séneca Clic · Prueba Docente / Lista de espera';
     const supportEmail = cfg.contributeEmail || 'info@aulya.es';
     const reqUrl = cfg.requestLicenseUrl || 'https://aulya.es/#contacto';
     const payload = {
@@ -1175,9 +1175,9 @@
       requestedAt: new Date().toISOString()
     };
 
-    const subject = `[Séneca Clic · ${planCode === 'centro_anual' ? 'Centro 29€' : 'Individual 4,99€'}] Solicitud de licencia — ${payload.schoolName || payload.name}`;
+    const subject = `[Séneca Clic · ${planCode === 'centro_anual' ? 'Centro Piloto' : 'Prueba Docente'}] Solicitud de prueba / lista de espera — ${payload.schoolName || payload.name}`;
     const body =
-      `Solicitud de licencia Séneca Clic\n` +
+      `Solicitud de prueba / lista de espera — Séneca Clic\n` +
       `-------------------------------------\n` +
       `Modalidad: ${planLabel}\n` +
       `Nombre: ${payload.name}\n` +
