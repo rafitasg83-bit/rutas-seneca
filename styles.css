@@ -39,6 +39,7 @@
   --shadow-md: 0 14px 34px -14px rgba(6, 36, 78, 0.16);
   --shadow-sheet: 0 26px 64px -16px rgba(6, 36, 78, 0.30);
   --backdrop: rgba(4, 18, 39, 0.44);
+  --font-brand: "Bodoni Moda", "Bodoni 72", "Didot", Georgia, serif;
   --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -1984,10 +1985,12 @@ body {
 }
 
 .brand-aulya-name {
-  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-  font-size: 19px;
+  font-family: var(--font-brand);
+  font-optical-sizing: auto;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
+  line-height: 1;
   color: #ffffff;
 }
 
@@ -2019,11 +2022,26 @@ body {
 }
 
 .brand-title {
-  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-  font-size: 16.5px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-brand);
+  font-optical-sizing: auto;
+  font-size: 19px;
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: #ffffff;
-  line-height: 1.12;
+  line-height: 1.08;
+}
+
+.brand-sub-tag {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #5cf5b4;
 }
 
 .brand-sub {
@@ -3833,10 +3851,12 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-  font-size: 21px;
+  font-family: var(--font-brand);
+  font-optical-sizing: auto;
+  font-size: 25px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
+  line-height: 1;
   color: #ffffff;
 }
 
@@ -3866,16 +3886,21 @@ body {
   box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
 }
 
-.welcome-brand-app span {
+.welcome-brand-app > span {
   display: flex;
   flex-direction: column;
   line-height: 1.12;
 }
 
 .welcome-brand-app strong {
-  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-  font-size: 17px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-brand);
+  font-optical-sizing: auto;
+  font-size: 20px;
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: #ffffff;
 }
 
