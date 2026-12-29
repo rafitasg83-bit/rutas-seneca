@@ -72,7 +72,13 @@
     ['descargar', 'descargo', 'descarga', 'bajar', 'bajo', 'obtener', 'sacar', 'emitir', 'generar', 'imprimir'],
     ['estadistica', 'estadisticas', 'aprobados', 'suspensos', 'porcentaje', 'rendimiento', 'resultados'],
     ['aite', 'transporte', 'pregrabacion', 'diseminado', 'recibi'],
-    ['eoee', 'especializado', 'modalidad']
+    ['eoee', 'especializado', 'modalidad'],
+    ['prl', 'prevencion', 'riesgos', 'laborales', 'autoproteccion', 'simulacro', 'simulacros', 'evacuacion', 'epis'],
+    ['claveros', 'clavero'],
+    ['dietas', 'dieta', 'desplazamiento', 'desplazamientos', 'itinerario', 'kilometraje'],
+    ['sipri', 'interino', 'interinos', 'bolsa', 'bolsas', 'inactivo', 'inactiva'],
+    ['tgss', 'cotizacion'],
+    ['exencion', 'convalidacion', 'convalidaciones', 'ffeoe']
   ];
 
   // Reglas de intención compuesta para preguntas frecuentes en lenguaje natural
@@ -190,6 +196,24 @@
       boostIds: ['eoee-solicitud-intervencion', 'eoee-valoracion-informes-especializados', 'eoee-anexo-ii-informacion-familia'],
       bonus: 34,
       label: 'Procedimiento EOE Especializado (EOE-E)'
+    },
+    {
+      terms: ['prl'],
+      boostIds: ['prl-procedimientos-accidentes-simulacros', 'prl-informacion-preventiva-personal'],
+      bonus: 30,
+      label: 'Prevención de Riesgos Laborales y Simulacros'
+    },
+    {
+      terms: ['sipri'],
+      boostIds: ['sipri-declararse-inactivo-bolsa'],
+      bonus: 34,
+      label: 'Portal SIPRI (Bolsas docentes)'
+    },
+    {
+      terms: ['dieta'],
+      boostIds: ['ge-asiento-dietas-desplazamientos', 'ge-cuentas-corrientes-comunidad'],
+      bonus: 30,
+      label: 'Dietas y desplazamientos'
     }
   ];
 

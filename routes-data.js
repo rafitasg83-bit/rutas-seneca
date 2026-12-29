@@ -1,5 +1,5 @@
 // =========================================================================
-// Catálogo base de Séneca Clic (383 rutas verificadas)
+// Catálogo base de Séneca Clic (400 rutas verificadas)
 // © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 
@@ -11929,6 +11929,754 @@ window.SENECA_BASE_ROUTES = [
       "control-cierre-evaluaciones",
       "poner-notas",
       "pendientes-extraordinaria"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "prl-informacion-preventiva-personal",
+    "title": "Entregar y registrar la información en Prevención de Riesgos Laborales al personal",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Prevención de Riesgos Laborales",
+      "Información prevención de riesgos"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Enviar la documentación preventiva al personal del centro",
+        "path": [
+          "Centro",
+          "Prevención de Riesgos Laborales",
+          "Información prevención de riesgos"
+        ],
+        "note": "En cumplimiento del art. 18 de la Ley 31/1995 (LPRL), el equipo directivo entrega desde aquí los procedimientos de información preventiva según el puesto de trabajo de cada empleado."
+      },
+      {
+        "title": "Paso 2 · Firma digital de aceptación o subida manual con fecha de recibo",
+        "path": [
+          "Centro",
+          "Prevención de Riesgos Laborales",
+          "Información prevención de riesgos",
+          "Ver solicitud firmada / Fecha de recibo"
+        ],
+        "note": "Una vez firmado el Anexo II por Dirección, el personal marca aceptación o rechazo y firma en Séneca; si algún trabajador carece de firma digital, se adjunta la ficha firmada a mano consignando la Fecha de recibo."
+      }
+    ],
+    "description": "Gestiona la entrega obligatoria y el acuse de recibo de la información en materia de Prevención de Riesgos Laborales (PRL) a todo el personal docente y no docente del centro.",
+    "tip": "Recuerda entregar y registrar esta información preventiva a todo el personal que se incorpore nuevo al centro al inicio de curso o durante sustituciones.",
+    "keywords": [
+      "prl",
+      "prevencion de riesgos laborales",
+      "informacion preventiva",
+      "riesgos laborales personal",
+      "salud laboral",
+      "anexo ii prl",
+      "fecha de recibo prl"
+    ],
+    "related": [
+      "prl-procedimientos-accidentes-simulacros",
+      "bandeja-firmas",
+      "plan-centro-proyecto-educativo"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "prl-procedimientos-accidentes-simulacros",
+    "title": "Gestionar el Plan PRL: simulacros de evacuación, accidentes laborales, EPIs y vigilancia de la salud",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Prevención de Riesgos Laborales",
+      "Procedimientos del Plan PRL"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Planificación preventiva y comunicaciones con la Unidad de PRL",
+        "path": [
+          "Centro",
+          "Prevención de Riesgos Laborales",
+          "Procedimientos del Plan PRL",
+          "Comunicaciones PRL / Planificación de la actividad"
+        ],
+        "note": "Consulta los procedimientos abiertos con la Unidad de Prevención de Riesgos Laborales, responde comunicaciones y adjunta documentación."
+      },
+      {
+        "title": "Paso 2 · Accidentes laborales, EPIs, adaptación del puesto y vigilancia de la salud",
+        "path": [
+          "Centro",
+          "Prevención de Riesgos Laborales",
+          "Procedimientos del Plan PRL"
+        ],
+        "note": "Desde este módulo se tramitan los accidentes e incidentes de trabajo, solicitudes de adaptación o limitación del puesto, entrega de EPIs y reconocimientos de vigilancia de la salud."
+      },
+      {
+        "title": "Paso 3 · Registrar simulacros de evacuación de emergencia y deficiencias",
+        "path": [
+          "Centro",
+          "Prevención de Riesgos Laborales",
+          "Procedimientos del Plan PRL",
+          "Simulacros de Evacuación de Emergencia y comunicación de deficiencias"
+        ],
+        "note": "Registra el informe del simulacro anual de evacuación y comunica al servicio de prevención cualquier deficiencia detectada en el centro."
+      }
+    ],
+    "description": "Accede a todos los procedimientos oficiales del módulo de Prevención de Riesgos Laborales en Séneca: simulacros de evacuación, accidentes de trabajo, EPIs, adaptación del puesto y comunicaciones con la Unidad de PRL.",
+    "tip": "El Plan de Autoprotección Escolar (PAE) dispone de su propio manual oficial descargable en Documentos > Manuales > Manuales y Utilidades de Séneca > Manuales > Centro > Gestión del PAE.",
+    "keywords": [
+      "plan prl",
+      "simulacro",
+      "simulacros de evacuacion",
+      "plan de autoproteccion",
+      "pae",
+      "accidentes laborales",
+      "accidentes e incidentes de trabajo",
+      "epis",
+      "vigilancia de la salud",
+      "adaptacion puesto de trabajo",
+      "comunicaciones prl"
+    ],
+    "related": [
+      "prl-informacion-preventiva-personal",
+      "plan-centro-proyecto-educativo",
+      "manuales-seneca"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "registro-electronico-reiniciar-enero",
+    "title": "Reiniciar el Registro Electrónico el 1 de enero y configurar catálogos",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Comunicaciones",
+      "Registro electrónico",
+      "Configuración"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Reiniciar la numeración del Registro al cambiar de año natural",
+        "path": [
+          "Comunicaciones",
+          "Registro electrónico",
+          "Configuración"
+        ],
+        "note": "Cada 1 de enero hay que reiniciar la numeración del Registro Electrónico del centro para abrir el nuevo año natural."
+      },
+      {
+        "title": "Paso 2 · Configurar procedencias y clases de documentos",
+        "path": [
+          "Comunicaciones",
+          "Registro electrónico",
+          "Catálogos"
+        ],
+        "note": "Define las procedencias y clases personalizadas que luego utilizará el centro en el Libro de entrada, Libro de salida y en la importación de Registros auxiliares por CSV."
+      }
+    ],
+    "description": "Configura el Registro Electrónico del centro, reinicia su numeración obligatoria cada 1 de enero y gestiona los catálogos de procedencias y clases documentales.",
+    "tip": "En el Libro de salida solo se puede borrar el último registro generado; si necesitas corregir uno anterior deberás utilizar la opción «Anular».",
+    "keywords": [
+      "reiniciar registro",
+      "registro electronico 1 de enero",
+      "configuracion registro electronico",
+      "catalogos registro",
+      "procedencia y clase registro",
+      "anular registro salida"
+    ],
+    "related": [
+      "registro-auxiliar-importar-csv",
+      "registro-electronico",
+      "registro-consulta",
+      "registro-salida"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "registro-auxiliar-importar-csv",
+    "title": "Importar matrículas o solicitudes por CSV en el Registro Auxiliar de Entrada",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Comunicaciones",
+      "Registro electrónico",
+      "Registros auxiliares",
+      "Gestión de registros auxiliares"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Preparar el fichero CSV con las solicitudes presentadas",
+        "path": [
+          "Comunicaciones",
+          "Registro electrónico",
+          "Registros auxiliares",
+          "Gestión de registros auxiliares"
+        ],
+        "note": "Rellena la plantilla Excel cuidando que las columnas PROCEDENCIA y CLASE coincidan exactamente con los catálogos grabados en Séneca y guárdala en formato .csv sin cambiar la extensión."
+      },
+      {
+        "title": "Paso 2 · Importar el CSV y asentar en el Libro de Entrada del centro",
+        "path": [
+          "Comunicaciones",
+          "Registro electrónico",
+          "Registros auxiliares",
+          "Gestión de registros auxiliares",
+          "Asentar registros en libro del centro"
+        ],
+        "note": "Importa el archivo CSV en el registro auxiliar de entrada y pulsa finalmente «Asentar registros en libro del centro» para crear un único asiento oficial con todas las solicitudes."
+      }
+    ],
+    "description": "Registra en bloque decenas de solicitudes de admisión, matriculación o servicios complementarios en un solo asiento de entrada importando un fichero CSV en el Registro Auxiliar de Séneca.",
+    "tip": "Ahorra muchísimo tiempo en campañas de marzo y junio: el paso final imprescindible es pulsar «Asentar registros en libro del centro» para que pasen al Registro General.",
+    "keywords": [
+      "registro auxiliar",
+      "importar csv registro",
+      "asentar registros en libro del centro",
+      "registro masivo matriculas",
+      "registro masivo admision",
+      "gestion de registros auxiliares"
+    ],
+    "related": [
+      "registro-electronico-reiniciar-enero",
+      "registro-consulta",
+      "admision-matriculacion"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "inventario-dependencias-y-bajas",
+    "title": "Crear dependencias, dar de baja material o solicitar retirada en el Inventario",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Equipamiento",
+      "Inventario",
+      "Dependencias de adscripción"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Configurar dependencias físicas y dependencias de adscripción",
+        "path": [
+          "Centro",
+          "Dependencias"
+        ],
+        "note": "Es obligatorio tener creadas las dependencias del centro (con su planta correcta) para ubicar cada bien. En Centro > Equipamiento > Inventario > Dependencias de adscripción solo puedes añadir registros en los apartados con el candado abierto."
+      },
+      {
+        "title": "Paso 2 · Dar de baja bienes, solicitar retirada o actualizar masivamente",
+        "path": [
+          "Centro",
+          "Equipamiento",
+          "Inventario",
+          "Material inventariado",
+          "Detalle"
+        ],
+        "note": "Usa «Búsqueda avanzada» para localizar el bien; entra en Detalle para indicar fecha y motivo de baja o marcar «Solicitud de retirada». Para cambios en lote utiliza «Actualización masiva» definiendo el alcance."
+      }
+    ],
+    "description": "Administra las dependencias físicas de ubicación del inventario del centro, da de baja equipamiento obsoleto, marca solicitudes de retirada o actualiza varios bienes a la vez.",
+    "tip": "Los bienes suministrados por APAE se cargan automáticamente en el inventario. Recuerda que para el resto de adquisiciones existe el límite del 10 % de los gastos de funcionamiento ordinario (salvo material bibliográfico).",
+    "keywords": [
+      "dependencias inventario",
+      "dependencias de adscripcion",
+      "baja material inventariado",
+      "solicitud de retirada inventario",
+      "actualizacion masiva inventario",
+      "alta masiva inventario",
+      "borrar elementos inventario"
+    ],
+    "related": [
+      "conciliacion-inventario",
+      "ge-anexo-viii-ix-inventario-biblioteca",
+      "ge-estado-cuentas-limite-inventario-caja"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "ge-gestion-claveros",
+    "title": "Dar de alta o modificar Claveros autorizados de la cuenta bancaria del centro",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Gestión de Claveros"
+    ],
+    "description": "Designa o actualiza desde el perfil Dirección a las personas autorizadas (claveros) para realizar operaciones bancarias y firmar órdenes de pago con la cuenta corriente oficial del centro.",
+    "tip": "El alta y modificación de claveros solo puede realizarla la persona titular de la Dirección del centro desde su perfil Dirección.",
+    "keywords": [
+      "claveros",
+      "gestion de claveros",
+      "autorizados cuenta bancaria",
+      "firmantes banco centro",
+      "cambio de claveros",
+      "cuenta corriente centro"
+    ],
+    "related": [
+      "ge-responsables-gestion-cambio-secretario",
+      "ge-cuaderno-transferencias-q34",
+      "ge-cuentas-corrientes-comunidad"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "ge-responsables-gestion-cambio-secretario",
+    "title": "Designar Responsable de Gestión Económica y actualizar cargos tras cambio de Secretaría",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Responsables de la gestión"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Habilitar el perfil de Responsable de Gestión Económica (Dirección)",
+        "path": [
+          "Gestión Económica",
+          "Responsables de la gestión",
+          "Seleccionar ejercicio económico",
+          "Activos",
+          "Nuevo"
+        ],
+        "note": "Por defecto este perfil corresponde a Secretaría y a quien designe Dirección para el ejercicio económico activo."
+      },
+      {
+        "title": "Paso 2 · Actualizar nombres de certificación y visto bueno tras cambio de Secretaría",
+        "path": [
+          "Centro",
+          "Organización del centro"
+        ],
+        "note": "Ante un cambio de secretario/a, actualiza primero la Configuración del Centro en Centro > Organización del centro (perfil Dirección) y después en Gestión Económica > Parámetros Generales (perfil Responsable) cambia la persona que certifica y la que da el visto bueno."
+      }
+    ],
+    "description": "Asigna el perfil de Responsable de Gestión Económica en Séneca y actualiza correctamente los firmantes oficiales de certificados y anexos económicos cuando cambia el equipo directivo o la Secretaría.",
+    "tip": "Si en los anexos económicos sigue apareciendo el nombre del secretario/a anterior, revisa siempre Gestión Económica > Parámetros Generales además de Centro > Organización del centro.",
+    "keywords": [
+      "responsables de la gestion",
+      "perfil gestion economica",
+      "cambio de secretario",
+      "cambio de secretaria",
+      "parametros generales gestion economica",
+      "persona que certifica",
+      "visto bueno gestion economica"
+    ],
+    "related": [
+      "ge-gestion-claveros",
+      "ge-anexo-xi-cierre-ejercicio",
+      "ge-cuaderno-transferencias-q34"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "ge-estructura-cuentas-anexo-iii",
+    "title": "Consultar o emitir la Estructura de Cuentas y Subcuentas (Anexo III)",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Gestión económica",
+      "Estructura de cuentas (Anexo III)"
+    ],
+    "description": "Genera el documento oficial Anexo III con la estructura de cuentas y subcuentas activas del centro (bienes corrientes, suministros, material inventariable...) configuradas en Gestión Económica.",
+    "tip": "Las subcuentas creadas automáticamente por la aplicación no se pueden modificar ni borrar, pero el centro sí puede activar o desactivar subcuentas propias a partir del nivel permitido.",
+    "keywords": [
+      "anexo iii",
+      "anexo 3 gestion economica",
+      "estructura de cuentas",
+      "subcuentas de gastos",
+      "catalogo subcuentas seneca"
+    ],
+    "related": [
+      "ge-estado-cuentas-limite-inventario-caja",
+      "ge-anexo-iv-vii-registros-ingresos-gastos",
+      "ge-anexo-xi-cierre-ejercicio"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "ge-asiento-dietas-desplazamientos",
+    "title": "Grabar dietas y desplazamientos (itinerario, IRPF y Orden de viaje)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión Económica",
+      "Actividad económica",
+      "Gestión de asientos",
+      "Dietas y desplazamientos"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Verificar la cuenta corriente del perceptor",
+        "path": [
+          "Gestión Económica",
+          "Actividad económica",
+          "Generación de Ficheros",
+          "Ficheros Bancarios",
+          "Gestión de Cuentas Corrientes"
+        ],
+        "note": "Solo se pueden abonar dietas y desplazamientos a personal de la Junta de Andalucía; asegúrate de tener grabada previamente su cuenta bancaria para que aparezca en el asiento."
+      },
+      {
+        "title": "Paso 2 · Grabar itinerario, dietas, desglose y generar Orden de viaje",
+        "path": [
+          "Gestión Económica",
+          "Actividad económica",
+          "Gestión de asientos",
+          "Dietas y desplazamientos"
+        ],
+        "note": "Busca al perceptor por DNI, rellena Itinerario y Dietas (Séneca calcula automáticamente importe exento L.01 y sujeto a IRPF A.00), indica centro de gasto o justificación específica (ej. seguimiento FCT), forma de pago y marca la casilla final para generar la Orden de viaje y/o dieta para su firma."
+      }
+    ],
+    "description": "Registra en Gestión Económica las indemnizaciones por razón del servicio (desplazamientos, manutención y alojamiento) del personal del centro y genera la Orden de viaje oficial para firmar.",
+    "tip": "Los gastos de locomoción están exentos de IRPF (clave L.01); en alojamiento, si no se aporta factura se aplica la retención habitual de nómina (clave A.00). Marca siempre al final la casilla de generar Orden de viaje y/o dieta.",
+    "keywords": [
+      "dietas",
+      "desplazamientos",
+      "orden de viaje",
+      "kilometraje",
+      "itinerario dieta",
+      "retencion irpf dietas",
+      "clave l01 a00",
+      "seguimiento fct dietas",
+      "comision de servicios"
+    ],
+    "related": [
+      "ge-cuentas-corrientes-comunidad",
+      "gestion-economica-facturas",
+      "ge-cuaderno-transferencias-q34"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "lomloe-copiar-programaciones-curso-anterior",
+    "title": "Copiar las Programaciones Didácticas LOMLOE del curso anterior",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Coordinación",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Evaluación",
+      "Currículo por competencias R.G. LOMLOE",
+      "Propuesta pedagógica / Programación didáctica",
+      "Copiar programaciones didácticas del año anterior"
+    ],
+    "description": "Duplica al inicio de curso las Propuestas Pedagógicas o Programaciones Didácticas elaboradas el año académico anterior en el módulo LOMLOE sin tener que redactarlas desde cero.",
+    "tip": "¡MUY IMPORTANTE! Copiar las programaciones del año anterior MACHACA lo que ya se haya escrito en el curso actual. Haz este proceso únicamente en los primeros días de septiembre antes de que el claustro empiece a editar.",
+    "keywords": [
+      "copiar programaciones didacticas",
+      "copiar programacion ano anterior",
+      "duplicar programacion lomloe",
+      "propuesta pedagogica curso anterior",
+      "curriculo por competencias copiar"
+    ],
+    "related": [
+      "programaciones-lomloe",
+      "lomloe-elaboradores-programaciones",
+      "sda-lomloe"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "lomloe-vision-por-criterios",
+    "title": "Consultar la Visión por Criterios de Evaluación del alumnado (LOMLOE)",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Evaluación",
+      "Currículo por competencias R.G. LOMLOE",
+      "Evaluación del alumnado",
+      "Visión por criterios"
+    ],
+    "description": "Visualiza de un vistazo todas las calificaciones registradas en cada criterio de evaluación del alumnado para una convocatoria o intervalo de fechas concreto.",
+    "tip": "Por defecto muestra las fechas definidas para la convocatoria, pero puedes cambiar manualmente la fecha de inicio y fin en el calendario superior para obtener una visión parcial de un tramo o una visión global desde inicio de curso.",
+    "keywords": [
+      "vision por criterios",
+      "criterios de evaluacion alumnado",
+      "evaluacion del alumnado lomloe",
+      "curriculo por competencias criterios",
+      "notas por criterio",
+      "vision global criterios"
+    ],
+    "related": [
+      "informe-anual-vision-global",
+      "cuaderno-resumen-vision-global",
+      "perfil-competencial"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "lomloe-informes-coherencia-curricular-sda",
+    "title": "Generar informes de coherencia curricular de criterios y saberes básicos por SdA",
+    "category": "Documentos y Firmas",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Alumnado",
+      "Seguimiento académico",
+      "Cuaderno de clase"
+    ],
+    "description": "Solicita los informes oficiales que comprueban la cobertura curricular del curso: «Informe coherencia curricular de criterios de evaluación por situación de aprendizaje», «Informe coherencia curricular de saberes básicos por situación de aprendizaje» y «Resumen del cuaderno de clase».",
+    "tip": "Muy útil antes de cerrar trimestre o al presentar la programación en ETCP/Inspección para comprobar que no ha quedado ningún criterio de evaluación ni saber básico sin trabajar en tus Situaciones de Aprendizaje.",
+    "keywords": [
+      "informe coherencia curricular",
+      "coherencia curricular saberes basicos",
+      "coherencia curricular criterios",
+      "informe sda",
+      "resumen del cuaderno de clase pdf",
+      "informe evaluacion area materia"
+    ],
+    "related": [
+      "informes-cuaderno",
+      "sda-lomloe",
+      "cuaderno-resumen-vision-global"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "fp-solicitud-exencion-ffeoe",
+    "title": "Generar la solicitud de exención de la fase de Formación en Empresa (FFEOE / FCT)",
+    "category": "FP y Empresa",
+    "profile": "Tutoría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Alumnado",
+      "FCT, FP Dual, FE y movilidad",
+      "Formación en empresa",
+      "Solicitud de exención"
+    ],
+    "description": "Emite el documento oficial de solicitud de exención total o parcial de la Fase de Formación en Empresa u Organismos Equiparados (FFEOE / FCT) para alumnado que acredita experiencia laboral previa relacionada con el ciclo formativo.",
+    "tip": "Si finalmente se concede la exención total y el alumno no tiene convenio activo, recuerda vincularlo después en «Asociar plan individualizado» dentro del Plan de Formación Individual.",
+    "keywords": [
+      "exencion ffeoe",
+      "exencion fct",
+      "solicitud de exencion fp",
+      "convalidar practicas fp",
+      "experiencia laboral ffeoe",
+      "formacion en empresa exencion"
+    ],
+    "related": [
+      "fp-plan-formacion-individual-asociar",
+      "fp-formacion-empresa",
+      "fp-convenios-ffeoe"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "fp-plan-formacion-individual-asociar",
+    "title": "Asociar un Plan de Formación Individual y medidas de apoyo en FFEOE (exentos o convalidados)",
+    "category": "FP y Empresa",
+    "profile": "Tutoría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "FCT, FP Dual, FE y movilidad",
+      "Formación en empresa",
+      "Plan de formación individual",
+      "Asociar plan individualizado"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Asociar alumnado sin convenio activo a un plan de formación inicial",
+        "path": [
+          "Alumnado",
+          "FCT, FP Dual, FE y movilidad",
+          "Formación en empresa",
+          "Plan de formación individual",
+          "Asociar plan individualizado"
+        ],
+        "note": "Cuando un alumno no tiene convenio activo por exención de la FFEOE o convalidación/superación de módulos, usa «Asociar plan individualizado» para vincularlo a cualquiera de los planes de formación inicial del centro."
+      },
+      {
+        "title": "Paso 2 · Registrar formación complementaria y medidas de apoyo/adaptaciones",
+        "path": [
+          "Alumnado",
+          "FCT, FP Dual, FE y movilidad",
+          "Formación en empresa",
+          "Plan de formación individual",
+          "Medidas de apoyo y adaptaciones / Formación específica o complementaria"
+        ],
+        "note": "Consigna las medidas de apoyo o adaptaciones que deba tener en cuenta la empresa u organismo equiparado y cualquier formación complementaria del alumno."
+      }
+    ],
+    "description": "Vincula manualmente al alumnado de FP con exención o convalidación a un Plan de Formación Individual en Séneca y registra sus adaptaciones y formación específica para la fase de Formación en Empresa.",
+    "tip": "Una vez asociado el plan individualizado, el alumno pasa a disponer de todas las funciones y documentos del plan de formación igual que el resto del grupo.",
+    "keywords": [
+      "plan de formacion individual",
+      "asociar plan individualizado",
+      "medidas de apoyo y adaptaciones fp",
+      "formacion especifica o complementaria ffeoe",
+      "alumno exento sin convenio fp",
+      "convalidacion ffeoe"
+    ],
+    "related": [
+      "fp-solicitud-exencion-ffeoe",
+      "fp-formacion-empresa",
+      "fp-registro-actividad-ffeoe"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "fp-seguridad-social-tgss-convenios",
+    "title": "Indicar quién asume la Seguridad Social (TGSS) del alumnado en convenios de FCT y FP Dual",
+    "category": "FP y Empresa",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "FCT, FP Dual, FE y movilidad",
+      "Formación en empresa",
+      "Convenios de colaboración",
+      "Sedes-periodo del convenio"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · En acuerdos de FCT: Datos del Acuerdo de Colaboración",
+        "path": [
+          "Alumnado",
+          "FCT, FP Dual y movilidad",
+          "Acuerdos de colaboración",
+          "Datos del Acuerdo de Colaboración"
+        ],
+        "note": "Sobre el acuerdo previamente firmado y subido a Séneca, despliega el menú emergente «Datos del Acuerdo de Colaboración» para indicar quién asume las obligaciones con la TGSS."
+      },
+      {
+        "title": "Paso 2 · En convenios de FP Dual / Formación en Empresa: Sedes-periodo del convenio",
+        "path": [
+          "Alumnado",
+          "FCT, FP Dual, FE y movilidad",
+          "Formación en empresa",
+          "Convenios de colaboración",
+          "Sedes-periodo del convenio"
+        ],
+        "note": "Selecciona el convenio, abre «Sedes-periodo del convenio» y registra si las obligaciones de cotización a la Seguridad Social (TGSS) corresponden a la Administración o a la empresa."
+      }
+    ],
+    "description": "Consigna en Séneca qué entidad (empresa o Administración educativa) asume el alta y las obligaciones con la Tesorería General de la Seguridad Social (TGSS) del alumnado en prácticas de FCT, FP Dual o FFEOE.",
+    "tip": "Es obligatorio dejar correctamente cumplimentado este dato antes del inicio de las estancias en empresa para evitar incidencias con el alta en la Seguridad Social del alumnado.",
+    "keywords": [
+      "tgss",
+      "seguridad social fp",
+      "seguridad social fct",
+      "seguridad social dual",
+      "sedes periodo del convenio",
+      "datos del acuerdo de colaboracion",
+      "cotizacion alumnos practicas"
+    ],
+    "related": [
+      "fp-convenios-ffeoe",
+      "fp-acuerdos-fct",
+      "fp-formacion-empresa"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "sipri-declararse-inactivo-bolsa",
+    "title": "Declararse inactivo voluntario en bolsas de trabajo docentes (Portal SIPRI)",
+    "category": "Personal y Formación",
+    "profile": "Profesorado",
+    "platform": "Portal Docente",
+    "path": [
+      "Portal SIPRI",
+      "Acceso (IdEA / Certificado / Localizador)",
+      "Procedimientos",
+      "Declararse inactivo"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Acceder a SIPRI y abrir «Declararse inactivo»",
+        "path": [
+          "Portal SIPRI",
+          "Acceso",
+          "Procedimientos",
+          "Declararse inactivo"
+        ],
+        "note": "Identifícate con usuario IdEA, Certificado Digital o Localizador y selecciona la bolsa o bolsas en las que deseas pasar a situación de inactivo voluntario."
+      },
+      {
+        "title": "Paso 2 · Firmar y descargar el justificante sellado",
+        "path": [
+          "Portal SIPRI",
+          "Ir a firma (Tarjeta DIPA / Certificado / SMS)",
+          "Firmar y presentar"
+        ],
+        "note": "Al pulsar «Firmar y presentar» se genera un PDF registrado y sellado; guárdalo siempre como justificante."
+      }
+    ],
+    "description": "Solicita el pase a situación de inactivo voluntario en las bolsas de interinidades docentes de Andalucía a través del portal SIPRI para no ser convocado de forma obligatoria.",
+    "tip": "Debes pedirlo al menos 2 días hábiles antes de que te convoquen para plazas obligatorias (no puede aplicarse mientras ocupas vacante/sustitución). Como inactivo voluntario sí puedes pedir plazas voluntarias y podrás reactivarte una vez por curso antes de Navidad o Semana Santa.",
+    "keywords": [
+      "sipri",
+      "declararse inactivo",
+      "inactivo voluntario",
+      "desactivarse bolsa",
+      "bolsa interinos",
+      "ponerse inactivo sipri",
+      "activar bolsa sipri"
+    ],
+    "related": [
+      "portal-docente",
+      "tarjeta-dipa"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "documento-lista-clase-unidades",
+    "title": "Descargar la lista de clase oficial del alumnado por unidad",
+    "category": "Documentos y Firmas",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Alumnado",
+      "Unidades del centro",
+      "Lista de clase por unidades"
+    ],
+    "description": "Genera en segundos el PDF oficial con el listado nominal de todo el alumnado matriculado en una o varias unidades del centro.",
+    "tip": "Selecciona el curso y las unidades que necesites y pulsa Aceptar; podrás abrir o descargar el listado al instante desde Utilidades > Documentos solicitados.",
+    "keywords": [
+      "lista de clase",
+      "listado alumnos clase",
+      "lista de clase por unidades",
+      "unidades del centro",
+      "imprimir lista alumnos",
+      "listado grupo pdf"
+    ],
+    "related": [
+      "pedir-documentos",
+      "ficha-alumnado",
+      "resumen-faltas"
     ],
     "status": "verified",
     "verifiedAt": "2026-12-29"
