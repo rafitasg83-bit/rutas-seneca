@@ -1,5 +1,5 @@
 // =========================================================================
-// Catálogo base de Séneca Clic (363 rutas verificadas)
+// Catálogo base de Séneca Clic (371 rutas verificadas)
 // © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 
@@ -10766,5 +10766,462 @@ window.SENECA_BASE_ROUTES = [
     "tip": "Una vez generado el documento en PDF, envíalo a la bandeja de firmas de Dirección para que tenga validez oficial.",
     "status": "verified",
     "verifiedAt": "2026-12-23"
+  },
+  {
+    "id": "sobres-matricula-secretaria-virtual",
+    "title": "Consolidar sobres de matrícula definitiva y provisional de Secretaría Virtual",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Matriculación",
+      "Sobre de Matrícula",
+      "Relación de sobres presentados"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Revisar estado y consolidar los sobres presentados",
+        "path": [
+          "Alumnado",
+          "Matriculación",
+          "Sobre de Matrícula",
+          "Relación de sobres presentados"
+        ],
+        "note": "Consulta los sobres en estado FINALIZADO, PRESENTADO o ANULADO y consolida los presentados para que pasen a la relación de matrículas del centro."
+      },
+      {
+        "title": "Paso 2 · Revisar matrículas teletramitadas y provisionales",
+        "path": [
+          "Alumnado",
+          "Matriculación",
+          "Relación de Matrículas",
+          "Considerar matrículas que han: sido presentadas por teletramitación"
+        ],
+        "note": "Si el alumnado queda pendiente de la evaluación extraordinaria, podrás validar su matrícula provisional desde esta misma relación."
+      },
+      {
+        "title": "Paso 3 · Consolidar la matrícula definitiva tras la evaluación extraordinaria",
+        "path": [
+          "Alumnado",
+          "Matriculación",
+          "Relación de matrículas"
+        ],
+        "note": "Una vez celebrada la evaluación extraordinaria y grabada la promoción del alumnado, consolida la matrícula definitiva en el curso que corresponda."
+      }
+    ],
+    "description": "Revisa el estado de los sobres electrónicos enviados por las familias desde la Secretaría Virtual y consolida las matrículas definitivas o provisionales en Séneca.",
+    "tip": "Consolida siempre los sobres presentados antes de emitir la Certificación de Matrículas de julio o septiembre para que el recuento de alumnado sea exacto.",
+    "keywords": [
+      "sobre de matricula",
+      "sobres de matricula",
+      "sobres presentados",
+      "secretaria virtual",
+      "consolidar sobres",
+      "teletramitacion",
+      "matricula telematica",
+      "matricula definitiva",
+      "matricula provisional",
+      "finalizado",
+      "presentado",
+      "anulado"
+    ],
+    "related": [
+      "matriculacion-provisional-teletramitacion",
+      "matriculacion-provisional-manual-masiva",
+      "admision-matriculacion",
+      "certificacion-matriculas-centro"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "matriculacion-provisional-teletramitacion",
+    "title": "Registrar matrícula provisional procedente de Secretaría Virtual (teletramitación)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Matriculación",
+      "Relación de Matrículas",
+      "Considerar matrículas que han: sido presentadas por teletramitación"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Filtrar las matrículas teletramitadas del próximo curso",
+        "path": [
+          "Alumnado",
+          "Matriculación",
+          "Relación de Matrículas",
+          "Considerar matrículas que han: sido presentadas por teletramitación"
+        ],
+        "note": "Selecciona el año académico del próximo curso y la enseñanza; Séneca mostrará la situación académica actual, el total de materias pendientes y dos filas por alumno (los dos cursos posibles)."
+      },
+      {
+        "title": "Paso 2 · Marcar «Matrícula Provisional» en el curso previsto y validar",
+        "path": [
+          "Alumnado",
+          "Matriculación",
+          "Relación de Matrículas",
+          "Marcar «Matrícula Provisional»",
+          "Validar"
+        ],
+        "note": "Marca la casilla «Matrícula Provisional» en la fila del curso en el que previsiblemente se matriculará el alumno/a y pulsa Validar."
+      }
+    ],
+    "description": "Valida en Séneca las matrículas provisionales enviadas por teletramitación para alumnado que promociona o repite en función de la evaluación extraordinaria.",
+    "tip": "Fíjate bien en las dos filas que muestra Séneca por cada alumno pendiente de extraordinaria y marca el check «Matrícula Provisional» únicamente en el curso estimado antes de validar.",
+    "keywords": [
+      "matricula provisional",
+      "matriculacion provisional",
+      "teletramitacion",
+      "secretaria virtual",
+      "materias pendientes",
+      "evaluacion extraordinaria",
+      "validar matricula provisional",
+      "dos filas",
+      "curso siguiente"
+    ],
+    "related": [
+      "sobres-matricula-secretaria-virtual",
+      "matriculacion-provisional-manual-masiva",
+      "certificacion-matriculas-centro",
+      "admision-matriculacion"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "matriculacion-provisional-manual-masiva",
+    "title": "Grabar matrícula provisional manual o masiva (y borrar errores)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Matriculación",
+      "Matriculación provisional",
+      "Añadir matrículas de forma masiva"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Grabar antes las matrículas definitivas de ventanilla",
+        "path": [
+          "Alumnado",
+          "Matriculación",
+          "Relación de Matrículas",
+          "Considerar matrículas que han: sido presentadas en"
+        ],
+        "note": "Graba primero las matrículas definitivas presentadas en el centro (y consolida las teletramitadas) para que no queden duplicadas al lanzar el proceso masivo."
+      },
+      {
+        "title": "Paso 2 · Añadir matrículas provisionales de forma masiva",
+        "path": [
+          "Alumnado",
+          "Matriculación",
+          "Matriculación provisional",
+          "Añadir matrículas de forma masiva"
+        ],
+        "note": "Séneca propone automáticamente el mismo curso si el alumno tiene 5 o más materias pendientes y el curso siguiente si tiene 4 o menos, pudiendo ajustarlo si procede."
+      },
+      {
+        "title": "Paso 3 · Borrar errores o formalizar la definitiva tras la extraordinaria",
+        "path": [
+          "Alumnado",
+          "Matriculación",
+          "Matriculación provisional",
+          "Menú emergente → Borrar"
+        ],
+        "note": "Para eliminar una matrícula provisional errónea usa el menú emergente «Borrar». Tras la evaluación extraordinaria, formaliza la matrícula definitiva en Alumnado > Matriculación > Relación de matrículas."
+      }
+    ],
+    "description": "Genera de forma manual o masiva las matrículas provisionales del alumnado pendiente de evaluación extraordinaria, o elimina registros provisionales incorrectos.",
+    "tip": "Recuerda que la carga masiva clasifica por defecto según el número de materias pendientes (5 o más → mismo curso; 4 o menos → curso siguiente), pero conviene revisarla antes de certificar matrículas en julio.",
+    "keywords": [
+      "matriculacion provisional",
+      "matricula provisional masiva",
+      "anadir matriculas de forma masiva",
+      "borrar matricula provisional",
+      "ventanilla",
+      "materias pendientes",
+      "julio",
+      "septiembre",
+      "evaluacion extraordinaria"
+    ],
+    "related": [
+      "matriculacion-provisional-teletramitacion",
+      "sobres-matricula-secretaria-virtual",
+      "certificacion-matriculas-centro",
+      "promocion-titulacion"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "certificacion-matriculas-centro",
+    "title": "Generar y firmar la Certificación de Matrículas del centro (julio, septiembre y noviembre)",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Centro",
+      "Certificación de matrícula"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Seleccionar el año académico y solicitar el documento",
+        "path": [
+          "Documentos",
+          "Centro",
+          "Certificación de matrícula"
+        ],
+        "note": "Documento único oficial válido para todos los centros y niveles: en julio incluye matrícula definitiva + provisional, en septiembre la definitiva tras la extraordinaria y en noviembre el cierre final para planificación."
+      },
+      {
+        "title": "Paso 2 · Revisar el recuento y firmar digitalmente",
+        "path": [
+          "Utilidades",
+          "Bandeja de firmas"
+        ],
+        "note": "Comprueba que las cifras de alumnado definitivo y provisional coinciden con los grupos del centro antes de firmar digitalmente la certificación."
+      }
+    ],
+    "description": "Emite y firma digitalmente la Certificación oficial de Matrículas del centro en las fases de julio, septiembre y noviembre para la planificación de unidades y cupo docente.",
+    "tip": "¡Ojo al año académico! Antes de generar la certificación de julio o septiembre, cambia el año académico en Séneca al del próximo curso escolar.",
+    "keywords": [
+      "certificacion de matricula",
+      "certificacion de matriculas",
+      "certificar matriculas",
+      "julio",
+      "septiembre",
+      "noviembre",
+      "cupo",
+      "planificacion",
+      "matricula provisional",
+      "documento unico",
+      "firma digital"
+    ],
+    "related": [
+      "certificacion-matricula-religion",
+      "matriculacion-provisional-manual-masiva",
+      "sobres-matricula-secretaria-virtual",
+      "bandeja-firmas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "desbloquear-usuario-seneca-clave",
+    "title": "Desbloquear a un docente en Séneca y reasignar su clave inicial",
+    "category": "Personal y Formación",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Personal",
+      "Personal del centro",
+      "Seleccionar docente",
+      "Desbloquear usuario / Reasignar clave usuario"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Desbloquear la cuenta del docente",
+        "path": [
+          "Personal",
+          "Personal del centro",
+          "Seleccionar docente",
+          "Desbloquear usuario"
+        ],
+        "note": "Cuando un docente falla 3 veces la contraseña, su cuenta se bloquea automáticamente. Desde el perfil Dirección puedes desbloquearla desde el menú emergente del profesor/a."
+      },
+      {
+        "title": "Paso 2 · Reasignar la clave inicial si olvidó su contraseña",
+        "path": [
+          "Personal",
+          "Personal del centro",
+          "Seleccionar docente",
+          "Reasignar clave usuario"
+        ],
+        "note": "Restablece la clave inicial de acceso (DNI sin letra ni ceros iniciales); el sistema pedirá al docente establecer una nueva contraseña personal al iniciar sesión."
+      }
+    ],
+    "description": "Desbloquea el acceso a Séneca de un miembro del claustro tras varios intentos fallidos y restablece su clave inicial sin necesidad de esperar al CAU.",
+    "tip": "Si el docente además olvidó su contraseña, ejecuta primero «Desbloquear usuario» y después «Reasignar clave usuario» para que pueda volver a entrar de inmediato.",
+    "keywords": [
+      "desbloquear usuario",
+      "usuario bloqueado",
+      "docente bloqueado",
+      "profesor bloqueado",
+      "maestro bloqueado",
+      "reasignar clave",
+      "reasignar clave usuario",
+      "clave inicial",
+      "olvido contrasena",
+      "intentos fallidos",
+      "acceso seneca"
+    ],
+    "related": [
+      "usuarios-pasen-clave",
+      "cau-seneca"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "convocatorias-cursos-y-bloqueo-evaluacion",
+    "title": "Crear convocatoria parcial, activar cursos y bloquear la evaluación",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Evaluación",
+      "Convocatorias",
+      "Cursos que usan esa convocatoria"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Crear una convocatoria parcial (la Ordinaria ya viene predefinida)",
+        "path": [
+          "Alumnado",
+          "Evaluación",
+          "Convocatorias",
+          "Nueva"
+        ],
+        "note": "Introduce descripción, abreviatura y fechas de inicio y fin de cada convocatoria parcial (1ª, 2ª o 3ª evaluación) y pulsa Aceptar."
+      },
+      {
+        "title": "Paso 2 · Activar los cursos que usan esa convocatoria",
+        "path": [
+          "Alumnado",
+          "Evaluación",
+          "Convocatorias",
+          "Cursos que usan esa convocatoria"
+        ],
+        "note": "Marca la casilla «¿Usada?» en todos los cursos en los que el profesorado deba grabar calificaciones en esa convocatoria y pulsa Aceptar."
+      },
+      {
+        "title": "Paso 3 · Bloquear la evaluación al finalizar las sesiones",
+        "path": [
+          "Alumnado",
+          "Evaluación",
+          "Convocatorias",
+          "Cursos que usan esa convocatoria",
+          "Evaluación bloqueada"
+        ],
+        "note": "Marca el check «Evaluación bloqueada» (a la derecha de Fecha final) para impedir cambios posteriores en las notas y habilitar la generación de estadísticas oficiales de aprobados."
+      }
+    ],
+    "description": "Configura las convocatorias de evaluación del centro, asigna qué cursos las utilizan y bloquea el periodo tras las sesiones de evaluación.",
+    "tip": "Si al profesorado no le aparece una convocatoria para poner notas, revisa siempre que el curso tiene marcada la casilla «¿Usada?» en «Cursos que usan esa convocatoria».",
+    "keywords": [
+      "convocatorias",
+      "convocatoria parcial",
+      "nueva convocatoria",
+      "cursos que usan esa convocatoria",
+      "evaluacion bloqueada",
+      "bloquear evaluacion",
+      "bloquear notas",
+      "activar convocatoria",
+      "no aparece convocatoria",
+      "usada"
+    ],
+    "related": [
+      "control-cierre-evaluaciones",
+      "fechas-publicacion-notas",
+      "estadisticas-aprobados-evaluacion",
+      "actillas-evaluacion"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "materias-matricula-y-plan-estudios",
+    "title": "Añadir materias a la matrícula de un alumno (o al plan de estudios del centro)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Matriculación",
+      "Relación de matrículas",
+      "Materias de la matrícula"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Comprobar unidad y añadir materias a la matrícula del alumno",
+        "path": [
+          "Alumnado",
+          "Matriculación",
+          "Relación de matrículas",
+          "Materias de la matrícula"
+        ],
+        "note": "Verifica primero que el alumno tiene asignada su unidad en «Detalle de la matrícula» y luego añade las asignaturas que le falten desde «Materias de la matrícula» pulsando Aceptar."
+      },
+      {
+        "title": "Paso 2 · Dar de alta la materia en el plan de estudios si no aparece",
+        "path": [
+          "Centro",
+          "Planes de estudios",
+          "Cursos impartidos en el centro",
+          "Materias"
+        ],
+        "note": "Si una materia no figura disponible para matricular al alumnado, entra en el curso correspondiente dentro de «Cursos impartidos en el centro», selecciona «Materias», actívala y pulsa Aceptar."
+      }
+    ],
+    "description": "Soluciona incidencias cuando un alumno no aparece en el listado de evaluación de una asignatura, añadiéndole la materia en su matrícula o activándola en el plan de estudios del centro.",
+    "tip": "Si un docente no ve a un alumno para calificarlo en una materia, suele faltar uno de estos tres pasos: asignar la unidad en la matrícula, añadir la materia a su matrícula o darla de alta en Planes de estudios.",
+    "keywords": [
+      "materias de la matricula",
+      "anadir materia",
+      "falta asignatura",
+      "alumno no aparece en notas",
+      "planes de estudios",
+      "cursos impartidos en el centro",
+      "detalle de la matricula",
+      "asignar unidad",
+      "alta materia"
+    ],
+    "related": [
+      "admision-matriculacion",
+      "cambio-unidad-optatividad",
+      "matricula-eliminar-pendientes-superadas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "estadisticas-aprobados-evaluacion",
+    "title": "Generar estadísticas de aprobados en un curso (requiere evaluación bloqueada)",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Alumnado",
+      "Evaluación",
+      "Estadísticas de aprobados en un curso"
+    ],
+    "description": "Genera el informe oficial de estadísticas de aprobados y suspensos por curso y convocatoria para el análisis de resultados académicos en Claustro, ETCP o memoria de autoevaluación.",
+    "tip": "Para poder generar estas estadísticas es imprescindible que Dirección haya marcado antes «Evaluación bloqueada» en Alumnado > Evaluación > Convocatorias > Cursos que usan esa convocatoria.",
+    "keywords": [
+      "estadisticas de aprobados",
+      "estadisticas evaluacion",
+      "aprobados y suspensos",
+      "porcentaje aprobados",
+      "resultados academicos",
+      "informe resultados",
+      "evaluacion bloqueada",
+      "estadisticas curso"
+    ],
+    "related": [
+      "convocatorias-cursos-y-bloqueo-evaluacion",
+      "control-cierre-evaluaciones",
+      "certificados-informes-inspeccion",
+      "actillas-evaluacion"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
   }
 ];

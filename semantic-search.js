@@ -60,13 +60,17 @@
     ['comedor', 'matinal', 'tarde', 'bonificacion', 'bonificaciones', 'sscc', 'apertura', 'recibos', 'facturacion', 'estival', 'julio'],
     ['libros', 'libro', 'cheque', 'chequelibro', 'gratuidad', 'pglt', 'texto'],
     ['matricula', 'matriculas', 'matriculacion', 'admision', 'optativa', 'optativas', 'religion', 'alta', 'baja'],
+    ['provisional', 'provisionales'],
+    ['sobres', 'teletramitacion', 'teletramitadas', 'consolidar'],
+    ['materia', 'materias', 'asignatura', 'asignaturas', 'area', 'areas'],
     ['economia', 'economica', 'presupuesto', 'factura', 'facturas', 'facturae', 'gastos', 'ingresos', 'proveedor', 'proveedores', 'contratacion', 'pedidos', 'banco', 'bancaria', 'conciliacion', 'caja', 'arqueo', 'inventario'],
     ['fp', 'fct', 'dual', 'empresa', 'empresas', 'resultados', 'ra', 'acuerdos', 'convenio'],
     ['moodle', 'aula', 'virtual', 'educaand', 'google', 'agenda', 'calendario', 'festivos', 'repositorio', 'registro', 'electronico', 'cau', 'soporte', 'incidencia'],
     ['servicios', 'sociales', 'absentismo', 'expediente', 'derivacion'],
-    ['bloquear', 'bloqueo', 'desbloquear', 'cierre', 'cerrar', 'pendientes', 'jefatura', 'direccion', 'secretaria', 'directivo'],
+    ['bloquear', 'bloqueo', 'bloqueada', 'bloqueado', 'desbloquear', 'desbloqueo', 'cierre', 'cerrar', 'pendientes', 'jefatura', 'direccion', 'secretaria', 'directivo'],
     ['expediente', 'historial', 'academico', 'media', 'beca', 'becas', 'ayudas', 'traslado', 'consejo', 'orientador', 'etapa', 'ciclo', 'infantil', 'primaria', 'eso'],
-    ['descargar', 'descargo', 'descarga', 'bajar', 'bajo', 'obtener', 'sacar', 'emitir', 'generar', 'imprimir']
+    ['descargar', 'descargo', 'descarga', 'bajar', 'bajo', 'obtener', 'sacar', 'emitir', 'generar', 'imprimir'],
+    ['estadistica', 'estadisticas', 'aprobados', 'suspensos', 'porcentaje', 'rendimiento', 'resultados']
   ];
 
   // Reglas de intención compuesta para preguntas frecuentes en lenguaje natural
@@ -142,6 +146,30 @@
       boostIds: ['portal-docente'],
       bonus: 36,
       label: 'Portal Docente (Nóminas e IRPF)'
+    },
+    {
+      terms: ['provisional', 'matricula'],
+      boostIds: ['matriculacion-provisional-teletramitacion', 'matriculacion-provisional-manual-masiva', 'sobres-matricula-secretaria-virtual'],
+      bonus: 32,
+      label: 'Matriculación provisional'
+    },
+    {
+      terms: ['desbloquear', 'profesor'],
+      boostIds: ['desbloquear-usuario-seneca-clave', 'usuarios-pasen-clave'],
+      bonus: 34,
+      label: 'Desbloqueo y clave de docente en Séneca'
+    },
+    {
+      terms: ['certificado', 'matricula'],
+      boostIds: ['certificacion-matriculas-centro', 'certificacion-matricula-religion', 'certificados-informes-inspeccion'],
+      bonus: 28,
+      label: 'Certificación de matrículas del centro'
+    },
+    {
+      terms: ['estadistica', 'aprobado'],
+      boostIds: ['estadisticas-aprobados-evaluacion', 'indicadores-autoevaluacion'],
+      bonus: 32,
+      label: 'Estadísticas de aprobados por curso'
     }
   ];
 
