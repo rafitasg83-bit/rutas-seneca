@@ -1,5 +1,5 @@
 // =========================================================================
-// Catálogo base de Séneca Clic (371 rutas verificadas)
+// Catálogo base de Séneca Clic (383 rutas verificadas)
 // © 2026 Rafael Sánchez Guzmán. Todos los derechos reservados.
 // =========================================================================
 
@@ -1249,8 +1249,40 @@ window.SENECA_BASE_ROUTES = [
       "Medidas Específicas (alumnado NEAE)",
       "ACS"
     ],
-    "description": "Cumplimenta la propuesta curricular por asignatura, profesionales implicados, criterios de promoción y seguimiento trimestral de las ACS.",
-    "tip": "El tutorial de la Consejería para la cumplimentación de Adaptaciones Curriculares Significativas confirma la gestión de ACS dentro del módulo Gestión de la Orientación, incluyendo cumplimentación, bloqueo, adjuntar documento firmado y valoración continua/final. La disponibilidad depende del perfil autorizado.",
+    "phases": [
+      {
+        "title": "Paso 1 · Crear la ACS desde el perfil PT-AL y elegir materias",
+        "path": [
+          "Alumnado",
+          "Alumnado",
+          "Gestión de la Orientación",
+          "Medidas Específicas (alumnado NEAE)",
+          "ACS",
+          "Nuevo"
+        ],
+        "note": "El perfil Profesorado Especialista EE (PT-AL) selecciona curso, unidad, alumno/a NEE y las asignaturas objeto de ACS. En «Profesionales Implicados» asigna al docente de cada materia para que pueda editar su Propuesta Curricular desde perfil Profesorado."
+      },
+      {
+        "title": "Paso 2 · Cargar criterios (2 cursos de desfase) y el Mapa de Relaciones Curriculares",
+        "path": [
+          "Apartados del documento",
+          "Propuesta Curricular por Asignatura",
+          "Añadir Criterios (+)",
+          "Cargar mapa de relaciones curriculares"
+        ],
+        "note": "Incluye criterios de dos cursos de desfase respecto al curso de escolarización. Tras añadir criterios, realiza SIEMPRE la carga del mapa de relaciones curriculares y pulsa «Volver». En ESO es obligatorio vincular manualmente Objetivos y Contenidos a cada criterio."
+      },
+      {
+        "title": "Paso 3 · Validar todos los apartados con (*) y bloquear la ACS",
+        "path": [
+          "Apartados del documento",
+          "Bloquear (candado)"
+        ],
+        "note": "Valida los datos finales de cada propuesta curricular (una vez validada no se puede editar; si hay error usa «Limpiar»). Completa todos los apartados obligatorios con (*) y pulsa el candado para bloquear la ACS."
+      }
+    ],
+    "description": "Cumplimenta la propuesta curricular por asignatura, profesionales implicados, criterios de promoción, organización de apoyos y bloqueo oficial de las Adaptaciones Curriculares Significativas (ACS).",
+    "tip": "La ACS debe estar BLOQUEADA y vigente para que tenga validez administrativa y aparezca el asterisco (*) en los documentos y boletines de evaluación del alumnado NEE. También puede bloquearla Dirección para suplir al PT-AL si hace falta.",
     "keywords": [
       "acs",
       "adaptacion curricular significativa",
@@ -1259,15 +1291,19 @@ window.SENECA_BASE_ROUTES = [
       "educacion especial",
       "medidas especificas",
       "bloquear acs",
-      "seguimiento acs"
+      "seguimiento acs",
+      "mapa de relaciones curriculares",
+      "desfase curricular",
+      "asterisco boletin"
     ],
     "related": [
+      "acs-valoracion-seguimiento-adjuntar-firmada",
+      "acs-documentos-oficiales-borrador",
       "acns-pe",
-      "censo-neae",
-      "subir-manual-punto-recogida"
+      "censo-neae"
     ],
     "status": "verified",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-29"
   },
   {
     "id": "acns-pe",
@@ -11220,6 +11256,679 @@ window.SENECA_BASE_ROUTES = [
       "control-cierre-evaluaciones",
       "certificados-informes-inspeccion",
       "actillas-evaluacion"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "aite-pregrabacion-solicitudes",
+    "title": "Pregrabar solicitudes de Ayuda Individualizada de Transporte Escolar (AITE)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Ayuda al Estudio",
+      "Ayudas individualizadas transporte escolar",
+      "Pregrabación de solicitudes"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Comprobar solicitudes teletramitadas en Secretaría Virtual",
+        "path": [
+          "Documentos",
+          "Documentos que se pueden pedir",
+          "Alumnado",
+          "Ayudas al estudio",
+          "Ayudas individualizadas para el transporte escolar"
+        ],
+        "note": "Genera el listado de solicitudes presentadas telemáticamente (cuidado con el año académico de la convocatoria) para verificar que no queda ningún alumno/a sin pregrabar."
+      },
+      {
+        "title": "Paso 2 · Completar «Detalle de la solicitud» (telemáticas y en papel)",
+        "path": [
+          "Alumnado",
+          "Ayuda al Estudio",
+          "Ayudas individualizadas transporte escolar",
+          "Pregrabación de solicitudes",
+          "Detalle de la solicitud"
+        ],
+        "note": "En teletramitadas rellena «Datos a grabar por el centro» (km más cortos en coche según Google Maps, núcleo disperso/diseminado y observaciones). En papel deja el número en blanco, transcribe los datos, sube el PDF escaneado y elimina duplicados en «Consentimientos expresos» con la papelera."
+      },
+      {
+        "title": "Paso 3 · Borrar una solicitud grabada por error",
+        "path": [
+          "Alumnado",
+          "Ayuda al Estudio",
+          "Ayudas individualizadas transporte escolar",
+          "Pregrabación de solicitudes",
+          "Borrar"
+        ],
+        "note": "Solo puede borrarse mientras no se haya enviado a la Delegación Territorial; si ya se envió, solicita primero su devolución a la Delegación para que se habilite la opción «Borrar»."
+      }
+    ],
+    "description": "Realiza la pregrabación obligatoria en Séneca de las solicitudes de Ayudas Individualizadas para el Transporte Escolar (AITE), tanto presentadas por Secretaría Virtual como en papel en el centro.",
+    "tip": "Calcula siempre los kilómetros en Google Maps usando la ruta en coche más corta (aunque no sea la más rápida) y elimina con la papelera cualquier familiar o alumno duplicado en «Consentimientos expresos» o no te dejará grabar.",
+    "keywords": [
+      "aite",
+      "transporte escolar",
+      "ayudas individualizadas transporte",
+      "pregrabacion de solicitudes",
+      "pregrabar aite",
+      "nucleo disperso",
+      "diseminado",
+      "kilometros google maps",
+      "consentimientos expresos",
+      "borrar aite"
+    ],
+    "related": [
+      "aite-envio-delegacion-informe-relacion",
+      "aite-pago-asiento-contable",
+      "aite-justificacion-pagos-recibi",
+      "secretaria-virtual-ayuda-transporte"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "aite-envio-delegacion-informe-relacion",
+    "title": "Generar, firmar y subir el Informe y Relación Nominal de AITE (envío a Delegación)",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Ayudas al estudio",
+      "Adjuntar documentación"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Generar y firmar primero el Informe de solicitudes AITE",
+        "path": [
+          "Documentos",
+          "Documentos que se pueden pedir",
+          "Alumnado",
+          "Ayuda al Estudio",
+          "Ayudas individualizadas para el transporte escolar",
+          "Informe de las solicitudes de la Ayuda Individualizada para el Transporte Escolar"
+        ],
+        "note": "Filtra por «Pendiente generar informe», pasa el alumnado pregrabado a la derecha (no incluyas teletramitadas sin pregrabar o dará error), pulsa Aceptar y firma electrónicamente el PDF en Documentos Solicitados."
+      },
+      {
+        "title": "Paso 2 · Generar y firmar después la Relación Nominal de solicitantes",
+        "path": [
+          "Documentos",
+          "Documentos que se pueden pedir",
+          "Alumnado",
+          "Ayuda al Estudio",
+          "Ayudas individualizadas para el transporte escolar",
+          "Relación nominal de solicitantes de las ayudas individualizadas para el transporte escolar"
+        ],
+        "note": "Solo aparecerá el alumnado incluido en el Informe anterior. Filtra por «Pendiente envío a la DT», pulsa Aceptar y firma electrónicamente el PDF."
+      },
+      {
+        "title": "Paso 3 · Adjuntar ambos documentos firmados en Séneca",
+        "path": [
+          "Alumnado",
+          "Ayudas al estudio",
+          "Adjuntar documentación",
+          "Tipo de convocatoria: Ayudas individualizadas para el transporte escolar",
+          "Nuevo"
+        ],
+        "note": "Selecciona el curso académico de la convocatoria y sube por separado cada documento en su tipo correspondiente. Las solicitudes en papel se custodian en el centro sin enviarlas."
+      }
+    ],
+    "description": "Completa el envío telemático de las solicitudes de AITE a la Delegación Territorial generando en orden el Informe de solicitudes y la Relación Nominal, firmándolos digitalmente y subiéndolos a Séneca.",
+    "tip": "Respeta estrictamente el orden: primero genera y firma el Informe de solicitudes y después la Relación nominal; si no, los alumnos no aparecerán en «Pendiente envío a la DT».",
+    "keywords": [
+      "aite",
+      "envio delegacion",
+      "informe de solicitudes aite",
+      "relacion nominal aite",
+      "adjuntar documentacion aite",
+      "transporte escolar delegacion",
+      "pendiente envio dt"
+    ],
+    "related": [
+      "aite-pregrabacion-solicitudes",
+      "aite-justificacion-pagos-recibi",
+      "bandeja-firmas",
+      "documentos-solicitados"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "aite-pago-asiento-contable",
+    "title": "Contabilizar el ingreso y asiento de pago de ayudas AITE (Gestión Económica)",
+    "category": "Centro y Secretaría",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Gestión económica",
+      "Actividad económica",
+      "Gestión de asientos",
+      "Asientos No predefinidos"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Generar el asiento desde el ingreso de la Consejería",
+        "path": [
+          "Gestión económica",
+          "Ingresos por Cuenta de la CED al centro",
+          "Documento contable",
+          "Generar el asiento de Pago"
+        ],
+        "note": "Cada importe aparece identificado con la convocatoria y el nombre del perceptor (si el alumno no tiene DNI en Séneca figurará uno de sus tutores). Pulsa sobre la línea y selecciona «Generar el asiento de Pago»."
+      },
+      {
+        "title": "Paso 2 · Alternativa manual: Asiento No predefinido «Pago de AITE y NEAE»",
+        "path": [
+          "Gestión económica",
+          "Actividad económica",
+          "Gestión de asientos",
+          "Asientos No predefinidos",
+          "Tipo de asiento: Pago de AITE y NEAE",
+          "Nuevo"
+        ],
+        "note": "Graba los datos del abono al beneficiario y marca «NO» en la casilla de incluir la factura en justificación específica (AITE no usa el anexo específico contable, sino los 3 anexos de Ayudas al Estudio)."
+      }
+    ],
+    "description": "Registra en Gestión Económica el ingreso enviado por la Consejería y el asiento contable de pago de las Ayudas Individualizadas de Transporte Escolar (AITE) a cada beneficiario.",
+    "tip": "Antes de abonar en metálico, cheque o transferencia, verifica los importes en el listado oficial de admitidos de Documentos y recuerda que la justificación se sube después en Alumnado > Ayudas al estudio > Adjuntar documentación.",
+    "keywords": [
+      "pago aite",
+      "asiento aite",
+      "pago de aite y neae",
+      "ingresos por cuenta de la ced",
+      "asientos no predefinidos",
+      "gestion economica transporte",
+      "documento contable aite"
+    ],
+    "related": [
+      "aite-justificacion-pagos-recibi",
+      "aite-pregrabacion-solicitudes",
+      "gestion-economica-asiento-no-predefinido",
+      "ge-cuentas-corrientes-comunidad"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "aite-justificacion-pagos-recibi",
+    "title": "Justificar el pago de AITE: Anexos, Modelo Recibí y subida a Séneca",
+    "category": "Documentos y Firmas",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Ayudas al estudio",
+      "Adjuntar documentación"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Descargar y rellenar los 3 anexos de justificación AITE",
+        "path": [
+          "Documentos",
+          "Alumnado",
+          "Ayudas al estudio",
+          "Ayudas individualizadas para el transporte escolar"
+        ],
+        "note": "Descarga y cumplimenta: 1) Anexo del certificado de justificación (marca Ab = abonado o Re = reintegro indicando referencia y fecha del Modelo 046), 2) Modelo de recibí (ábrelo en Acrobat Reader porque lleva script; por transferencia adjunta recibí firmado + DNI), y 3) Certificado de justificación de cantidades recibidas."
+      },
+      {
+        "title": "Paso 2 · Firmar digitalmente y subir los 3 documentos a Séneca",
+        "path": [
+          "Alumnado",
+          "Ayudas al estudio",
+          "Adjuntar documentación",
+          "Tipo convocatoria: Ayudas individualizadas para el transporte escolar",
+          "Nuevo"
+        ],
+        "note": "Adjunta un fichero por tipo: «Justificación de pagos», «Certificado de justificación de las cantidades recibidas» y «Modelo Recibí» (si hay varios recibís de transferencias, agrúpalos en un único .zip). Comprueba que figuran los 5 documentos totales en pantalla."
+      }
+    ],
+    "description": "Cumplimenta, firma digitalmente y sube a Séneca la justificación completa de los pagos o reintegros de las Ayudas Individualizadas de Transporte Escolar (AITE).",
+    "tip": "El Modelo de recibí contiene código script y no se abre bien en el navegador: descárgalo y ábrelo con Acrobat Reader. Al terminar debes ver 5 documentos subidos (Informe, Relación nominal, Justificación de pagos, Certificado y Modelo Recibí).",
+    "keywords": [
+      "justificar aite",
+      "justificacion de pagos aite",
+      "modelo recibi aite",
+      "certificado justificacion cantidades recibidas",
+      "modelo 046 reintegro aite",
+      "adjuntar documentacion aite",
+      "zip recibi transporte"
+    ],
+    "related": [
+      "aite-pago-asiento-contable",
+      "aite-envio-delegacion-informe-relacion",
+      "aite-pregrabacion-solicitudes",
+      "bandeja-firmas"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "pra-crear-cumplimentar-bloquear",
+    "title": "Crear, cumplimentar, bloquear y hacer seguimiento de un Programa de Refuerzo del Aprendizaje (PRA)",
+    "category": "Convivencia y Orientación",
+    "profile": "Tutoría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Gestión de la orientación",
+      "Organización de la respuesta educativa",
+      "Programa de atención a la Diversidad",
+      "Programa de Refuerzo del Aprendizaje"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Crear el PRA desde Tutoría (botón «Nuevo»)",
+        "path": [
+          "Alumnado",
+          "Gestión de la orientación",
+          "Organización de la respuesta educativa",
+          "Programa de atención a la Diversidad",
+          "Programa de Refuerzo del Aprendizaje",
+          "Nuevo"
+        ],
+        "note": "Solo el tutor/a de la unidad tiene el botón «Nuevo». Selecciona curso, unidad, «Situación del alumno/a» (NEAE, materias pendientes, dificultades en Infantil...), fechas de inicio/fin de vigencia y áreas o materias a reforzar."
+      },
+      {
+        "title": "Paso 2 · Asignar profesionales implicados y rellenar la Propuesta Curricular",
+        "path": [
+          "Menú emergente del PRA",
+          "Apartados",
+          "Profesionales implicados / Propuesta Curricular (Materia)",
+          "Añadir elementos a reforzar"
+        ],
+        "note": "En «Profesionales implicados» asigna al docente de cada materia (usa «Ver todo el personal docente» si no aparece). Cada docente implicado entra en su materia para añadir competencias específicas, criterios y saberes básicos + «Propuestas de otros aspectos a trabajar» y aceptar."
+      },
+      {
+        "title": "Paso 3 · Bloquear, registrar seguimiento o crear revisión trimestral",
+        "path": [
+          "Menú emergente del PRA",
+          "Bloquear / Seguimiento / Crear revisión / Nuevo programa"
+        ],
+        "note": "Completados todos los apartados obligatorios (*), pulsa «Bloquear». Con el PRA bloqueado podrás registrar acuerdos y adjuntos en «Seguimiento», abrirlo con «Desbloquear», hacer ajustes trimestrales con «Crear revisión» o duplicarlo el curso siguiente con «Nuevo programa»."
+      }
+    ],
+    "description": "Gestiona el módulo vigente de Programas de Refuerzo del Aprendizaje (PRA), que unifica e integra desde 2023/24 los antiguos programas de refuerzo ANEAE de Educación Básica y Bachillerato y el refuerzo de materias pendientes.",
+    "tip": "El botón «Aceptar» dentro de la Propuesta Curricular de cada asignatura solo aparece al docente que haya sido añadido previamente en el apartado «Profesionales implicados».",
+    "keywords": [
+      "pra",
+      "programa de refuerzo del aprendizaje",
+      "programas de refuerzo",
+      "crear pra",
+      "bloquear pra",
+      "seguimiento pra",
+      "crear revision pra",
+      "elementos curriculares a reforzar",
+      "profesionales implicados pra",
+      "atencion a la diversidad",
+      "refuerzo pendientes"
+    ],
+    "related": [
+      "pra-solicitar-documento-pdf",
+      "medidas-diversidad",
+      "seguimiento-refuerzo-aneae",
+      "acns-pe"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "pra-solicitar-documento-pdf",
+    "title": "Generar y descargar el documento PDF del Programa de Refuerzo del Aprendizaje (PRA)",
+    "category": "Documentos y Firmas",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Documentos que se pueden pedir",
+      "Alumnado",
+      "Gestión de la orientación",
+      "Organización de la respuesta educativa",
+      "Programas de atención a la diversidad",
+      "Programas de refuerzo del aprendizaje"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Solicitar el documento oficial del PRA",
+        "path": [
+          "Documentos",
+          "Documentos que se pueden pedir",
+          "Alumnado",
+          "Gestión de la orientación",
+          "Organización de la respuesta educativa",
+          "Programas de atención a la diversidad",
+          "Programas de refuerzo del aprendizaje"
+        ],
+        "note": "Selecciona los parámetros del curso, unidad y alumno/a y pulsa Aceptar. El documento se genera en segundo plano aunque cierres sesión."
+      },
+      {
+        "title": "Paso 2 · Ver o descargar el PDF para firmas de familia y docentes",
+        "path": [
+          "Utilidades",
+          "Documentos solicitados",
+          "Ver documento / Descargar documento"
+        ],
+        "note": "Incluye datos del alumnado, profesorado implicado, propuesta curricular de cada materia, hoja de información y colaboración familiar y bloque de firmas de los profesionales."
+      }
+    ],
+    "description": "Emite y descarga el informe oficial en PDF del Programa de Refuerzo del Aprendizaje (PRA) para entregar a las familias y recabar la firma del profesorado implicado.",
+    "tip": "Si el documento tarda unos segundos en generarse, pulsa «Refrescar» en Utilidades > Documentos solicitados hasta que quede disponible para descargar.",
+    "keywords": [
+      "documento pra",
+      "pdf pra",
+      "imprimir pra",
+      "descargar programa de refuerzo del aprendizaje",
+      "firma familia pra",
+      "programas de refuerzo del aprendizaje"
+    ],
+    "related": [
+      "pra-crear-cumplimentar-bloquear",
+      "documentos-solicitados",
+      "medidas-diversidad"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "acs-valoracion-seguimiento-adjuntar-firmada",
+    "title": "Valoración continua/final, seguimiento y subida de documento firmado en una ACS",
+    "category": "Convivencia y Orientación",
+    "profile": "Orientación / PT-AL",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Gestión de la Orientación",
+      "Medidas Específicas (alumnado NEAE)",
+      "Adaptación Curricular Significativa (ACS)",
+      "Valoración Continua/Final / Seguimiento / Adjuntar documento firmado"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Adjuntar el PDF escaneado de la ACS firmada",
+        "path": [
+          "Alumnado",
+          "Gestión de la Orientación",
+          "Medidas Específicas (alumnado NEAE)",
+          "ACS",
+          "Adjuntar documento firmado"
+        ],
+        "note": "Disponible en cuanto la ACS está bloqueada. Escanea en PDF la ACS firmada por todas las personas implicadas y súbela aquí (solo admite un fichero; puedes descargarlo o eliminarlo para sustituirlo)."
+      },
+      {
+        "title": "Paso 2 · Registrar la Valoración Continua o Final (NI / EP / C)",
+        "path": [
+          "Alumnado",
+          "Gestión de la Orientación",
+          "Medidas Específicas (alumnado NEAE)",
+          "ACS",
+          "Valoración Continua/Final"
+        ],
+        "note": "Indica fecha y tipo (Continua o Final), marca el grado de consecución de cada criterio e indicador (NI = No iniciado, EP = En proceso, C = Conseguido), añade observaciones, acepta e imprime el PDF."
+      },
+      {
+        "title": "Paso 3 · Registrar Seguimientos o crear revisión trimestral",
+        "path": [
+          "Alumnado",
+          "Gestión de la Orientación",
+          "Medidas Específicas (alumnado NEAE)",
+          "ACS",
+          "Seguimiento / Crear revisión"
+        ],
+        "note": "En «Seguimiento» anota acuerdos y puedes adjuntar el PDF de valoración continua/final. Para actualizar una ACS vigente por evolución del alumno usa «Crear revisión» (el desbloqueo por error solo pueden hacerlo los Coordinadores EOE DDPP/SSCC)."
+      }
+    ],
+    "description": "Gestiona las opciones que se activan en una ACS una vez bloqueada: subir la copia firmada en PDF, valorar el grado de consecución de criterios (NI/EP/C) y registrar el seguimiento trimestral o final.",
+    "tip": "Si al comenzar el curso siguiente necesitas continuar la ACS del alumno, usa la opción emergente «Nueva ACS» sobre la ACS bloqueada cuya vigencia haya finalizado para partir de los datos del curso anterior.",
+    "keywords": [
+      "valoracion continua acs",
+      "valoracion final acs",
+      "adjuntar acs firmada",
+      "subir acs firmada",
+      "seguimiento acs",
+      "crear revision acs",
+      "desbloquear acs",
+      "nueva acs",
+      "ni ep c acs",
+      "pt al acs"
+    ],
+    "related": [
+      "acs-neae",
+      "acs-documentos-oficiales-borrador",
+      "valoracion-final-pe",
+      "informe-final-pt-al"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "acs-documentos-oficiales-borrador",
+    "title": "Generar documentos de ACS: definitivo, borrador y seguimiento de progresos",
+    "category": "Documentos y Firmas",
+    "profile": "Orientación / PT-AL",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Alumnado",
+      "Gestión de la Orientación",
+      "Medidas Específicas (alumnado NEAE)",
+      "Adaptación Curricular Significativa (ACS)"
+    ],
+    "description": "Genera desde el árbol de Documentos los tres PDFs oficiales de una ACS: «Adaptación Curricular Significativa (ACS)» (una vez bloqueada, para firmas), «ACS (Borrador)» (mientras está abierta en elaboración) y «Seguimiento y Valoración de los Progresos Realizados».",
+    "tip": "Pueden imprimir la ACS bloqueada el perfil PT-AL, Orientación/EOE, Dirección e Inspección. Usa el documento «Borrador» si quieres revisar la redacción con el equipo docente antes de cerrar el candado.",
+    "keywords": [
+      "imprimir acs",
+      "documento acs",
+      "borrador acs",
+      "pdf acs",
+      "seguimiento y valoracion de los progresos realizados",
+      "adaptacion curricular significativa pdf"
+    ],
+    "related": [
+      "acs-neae",
+      "acs-valoracion-seguimiento-adjuntar-firmada",
+      "documentos-solicitados"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "eoee-solicitud-intervencion",
+    "title": "Iniciar y tramitar una solicitud de intervención al EOE Especializado (Procedimiento EOE-E)",
+    "category": "Convivencia y Orientación",
+    "profile": "Dirección / Secretaría",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Gestión de la Orientación",
+      "Procedimiento EOE-E"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Dirección inicia la solicitud (Anexo I)",
+        "path": [
+          "Alumnado",
+          "Gestión de la Orientación",
+          "Procedimiento EOE-E",
+          "Curso / Unidad / Alumno",
+          "Refrescar → Nuevo"
+        ],
+        "note": "Desde perfil Dirección elige el orientador/a de referencia, la especialidad del EOE-E (Atención Temprana, AACCII, Motóricos, Auditivos, Conducta, TEA o DEA), el motivo de intervención y observaciones, y pulsa Aceptar."
+      },
+      {
+        "title": "Paso 2 · Orientación rellena «Información Relevante» y adjunta Anexo II",
+        "path": [
+          "Alumnado",
+          "Alumnado",
+          "Gestión de la Orientación",
+          "Procedimiento EOE-E",
+          "Detalle",
+          "Información Relevante"
+        ],
+        "note": "El orientador/a recibe aviso en Séneca, cumplimenta información del alumnado/contexto escolar y familiar, medidas aplicadas (o revisa lo cargado del Censo NEAE) y adjunta obligatoriamente el Anexo II firmado por la familia."
+      },
+      {
+        "title": "Paso 3 · Dirección firma digitalmente la solicitud para derivarla al EOE-E",
+        "path": [
+          "Utilidades",
+          "Bandeja de firmas"
+        ],
+        "note": "Generada la «Solicitud de Intervención del EOE-E», Dirección la firma con DIPA o Certificado Digital; automáticamente se deriva con aviso al Orientador Especialista y al Coordinador/a del EOE-E."
+      }
+    ],
+    "description": "Tramita paso a paso la solicitud oficial de intervención del Equipo de Orientación Educativa Especializado (EOE-E) coordinando el inicio desde Dirección, la información relevante de Orientación y la firma digital.",
+    "tip": "La solicitud siempre debe iniciarla el perfil Dirección (incluso cuando la promueva Inspección o el ETPOEP, indicándolo en el motivo), pero no se envía al EOE-E hasta que Orientación adjunta el Anexo II y Dirección la firma.",
+    "keywords": [
+      "eoe especializado",
+      "eoee",
+      "eoe-e",
+      "procedimiento eoe-e",
+      "solicitud intervencion eoe especializado",
+      "tea",
+      "motoricos",
+      "auditivos",
+      "trastornos graves de conducta",
+      "atencion temprana",
+      "altas capacidades",
+      "ayudas tecnicas"
+    ],
+    "related": [
+      "eoee-anexo-ii-informacion-familia",
+      "eoee-valoracion-informes-especializados",
+      "evaluacion-psicopedagogica-dictamen",
+      "censo-neae"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "eoee-anexo-ii-informacion-familia",
+    "title": "Descargar el Anexo II de información a la familia para intervención del EOE Especializado",
+    "category": "Documentos y Firmas",
+    "profile": "Orientación / PT-AL",
+    "platform": "Solo Web",
+    "path": [
+      "Documentos",
+      "Alumnado",
+      "Gestión de la Orientación",
+      "Procedimiento EOE-E",
+      "Anexo II Información a la familia o tutores legales"
+    ],
+    "description": "Descarga el documento oficial Anexo II para recoger la firma de información del padre, madre o representante legal autorizando la intervención del especialista del EOE-E y la coordinación interinstitucional.",
+    "tip": "Es obligatorio adjuntar este Anexo II firmado por el representante legal 1 dentro de la pestaña «Información Relevante» en todos los casos antes de enviar la solicitud a firma de Dirección.",
+    "keywords": [
+      "anexo ii eoe",
+      "anexo 2 eoe especializado",
+      "informacion a la familia eoee",
+      "autorizacion familia eoe especializado",
+      "procedimiento eoe-e documentos"
+    ],
+    "related": [
+      "eoee-solicitud-intervencion",
+      "eoee-valoracion-informes-especializados",
+      "documentos-solicitados"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "eoee-valoracion-informes-especializados",
+    "title": "Valoración (Anexos III/IIIa/IIIb), Registro de Intervención (Anexo IV) e Informes del EOE Especializado (Va y Vb)",
+    "category": "Convivencia y Orientación",
+    "profile": "Orientación / PT-AL",
+    "platform": "Solo Web",
+    "path": [
+      "Alumnado",
+      "Gestión de la Orientación",
+      "Procedimiento EOE-E"
+    ],
+    "phases": [
+      {
+        "title": "Paso 1 · Valoración del Especialista y respuesta del centro (Anexos III, IIIa y IIIb)",
+        "path": [
+          "Alumnado",
+          "Gestión de la Orientación",
+          "Procedimiento EOE-E",
+          "Valoración de la Información Aportada (Anexo III)"
+        ],
+        "note": "El especialista marca PROCEDE o NO PROCEDE (pidiendo información complementaria → Anexo IIIa, o medidas previas hasta 3 meses → Anexo IIIb). Si pide subsanación, el orientador del centro cumplimenta el Anexo IIIa/IIIb y Dirección lo firma digitalmente."
+      },
+      {
+        "title": "Paso 2 · Registro de Intervención del EOE-E (Anexo IV)",
+        "path": [
+          "Alumnado",
+          "Gestión de la Orientación",
+          "Procedimiento EOE-E",
+          "Informe de Intervención del EOE-E (Anexo IV)"
+        ],
+        "note": "El especialista registra visitas, actuaciones, orientaciones y seguimiento (o derivación a otro perfil). Al marcar «No procede seguimiento» se habilita su firma digital y llega aviso al centro y orientación para consultarlo e imprimirlo."
+      },
+      {
+        "title": "Paso 3 · Informes Especializados: Cambio de modalidad (Anexo Va) y Recursos técnicos (Anexo Vb)",
+        "path": [
+          "Alumnado",
+          "Gestión de la Orientación",
+          "Procedimiento EOE-E",
+          "Anexo Va / Anexo Vb"
+        ],
+        "note": "Se habilitan obligatoriamente tras firmar el Anexo IV cuando el motivo es cambio de modalidad (Aula Específica C o Centro Específico D) o valoración de ayudas técnicas homologadas / accesibilidad. Dirección y Orientación solo pueden verlos e imprimirlos cuando estén firmados."
+      }
+    ],
+    "description": "Sigue todo el ciclo posterior a la solicitud del EOE Especializado: valoración de la demanda, subsanación de información o medidas previas, registro de visitas e informes oficiales de cambio de modalidad o ayudas técnicas.",
+    "tip": "Los informes especializados (Anexo Va de cambio de modalidad y Anexo Vb funcional de recursos técnicos) no son visibles para el centro mientras están en borrador: aparecen en cuanto el especialista los firma digitalmente.",
+    "keywords": [
+      "anexo iii eoee",
+      "anexo iiia",
+      "anexo iiib",
+      "anexo iv eoe especializado",
+      "anexo va cambio de modalidad",
+      "anexo vb ayudas tecnicas",
+      "informe funcional recursos tecnicos",
+      "informe cambio modalidad aula especifica",
+      "registro intervencion eoee",
+      "ayudas tecnicas homologadas"
+    ],
+    "related": [
+      "eoee-solicitud-intervencion",
+      "eoee-anexo-ii-informacion-familia",
+      "matricula-cambio-aula-especifica-fbo",
+      "recursos-atencion-diversidad"
+    ],
+    "status": "verified",
+    "verifiedAt": "2026-12-29"
+  },
+  {
+    "id": "comprobar-evaluacion-bloqueada-profesor",
+    "title": "Comprobar como docente si una convocatoria de evaluación ya está bloqueada",
+    "category": "Evaluación y Punto de Recogida",
+    "profile": "Profesorado",
+    "platform": "Solo Web",
+    "path": [
+      "Centro",
+      "Convocatorias",
+      "Seleccionar convocatoria",
+      "Cursos que usan esa convocatoria"
+    ],
+    "description": "Permite al profesorado y tutores comprobar rápidamente desde su perfil si el equipo directivo ya ha bloqueado la introducción o modificación de calificaciones en una convocatoria y curso concretos.",
+    "tip": "Si no te deja guardar o modificar notas, revisa aquí si aparece marcada la casilla «Evaluación bloqueada». Recuerda además que las materias pendientes de cursos anteriores solo puede evaluarlas el tutor/a actual, Dirección o PAS.",
+    "keywords": [
+      "evaluacion bloqueada",
+      "comprobar bloqueo notas",
+      "no puedo modificar notas",
+      "no me deja poner notas",
+      "convocatoria bloqueada profesor",
+      "hasta cuando puedo poner notas",
+      "cursos que usan esa convocatoria"
+    ],
+    "related": [
+      "convocatorias-cursos-y-bloqueo-evaluacion",
+      "control-cierre-evaluaciones",
+      "poner-notas",
+      "pendientes-extraordinaria"
     ],
     "status": "verified",
     "verifiedAt": "2026-12-29"

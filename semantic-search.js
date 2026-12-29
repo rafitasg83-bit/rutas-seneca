@@ -70,7 +70,9 @@
     ['bloquear', 'bloqueo', 'bloqueada', 'bloqueado', 'desbloquear', 'desbloqueo', 'cierre', 'cerrar', 'pendientes', 'jefatura', 'direccion', 'secretaria', 'directivo'],
     ['expediente', 'historial', 'academico', 'media', 'beca', 'becas', 'ayudas', 'traslado', 'consejo', 'orientador', 'etapa', 'ciclo', 'infantil', 'primaria', 'eso'],
     ['descargar', 'descargo', 'descarga', 'bajar', 'bajo', 'obtener', 'sacar', 'emitir', 'generar', 'imprimir'],
-    ['estadistica', 'estadisticas', 'aprobados', 'suspensos', 'porcentaje', 'rendimiento', 'resultados']
+    ['estadistica', 'estadisticas', 'aprobados', 'suspensos', 'porcentaje', 'rendimiento', 'resultados'],
+    ['aite', 'transporte', 'pregrabacion', 'diseminado', 'recibi'],
+    ['eoee', 'especializado', 'modalidad']
   ];
 
   // Reglas de intención compuesta para preguntas frecuentes en lenguaje natural
@@ -170,6 +172,24 @@
       boostIds: ['estadisticas-aprobados-evaluacion', 'indicadores-autoevaluacion'],
       bonus: 32,
       label: 'Estadísticas de aprobados por curso'
+    },
+    {
+      terms: ['aite'],
+      boostIds: ['aite-pregrabacion-solicitudes', 'aite-envio-delegacion-informe-relacion', 'aite-justificacion-pagos-recibi', 'aite-pago-asiento-contable'],
+      bonus: 28,
+      label: 'Ayudas Individualizadas de Transporte Escolar (AITE)'
+    },
+    {
+      terms: ['refuerzo', 'aprendizaje'],
+      boostIds: ['pra-crear-cumplimentar-bloquear', 'pra-solicitar-documento-pdf', 'medidas-diversidad'],
+      bonus: 32,
+      label: 'Programa de Refuerzo del Aprendizaje (PRA)'
+    },
+    {
+      terms: ['eoe', 'especializado'],
+      boostIds: ['eoee-solicitud-intervencion', 'eoee-valoracion-informes-especializados', 'eoee-anexo-ii-informacion-familia'],
+      bonus: 34,
+      label: 'Procedimiento EOE Especializado (EOE-E)'
     }
   ];
 
