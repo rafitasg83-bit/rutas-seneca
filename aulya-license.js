@@ -334,7 +334,7 @@
           unlockedRouteIds: Array.isArray(data.unlockedRouteIds) ? data.unlockedRouteIds : (licenseState.unlockedRouteIds || []),
           verifiedAt: new Date().toISOString()
         });
-        openRequestModal(data.message || `Has agotado tus ${MAX_TRIAL_SEARCHES} búsquedas gratuitas con ${user.email}. Solicita tu código de licencia para seguir usando las 357 rutas sin límites.`);
+        openRequestModal(data.message || `Has agotado tus ${MAX_TRIAL_SEARCHES} búsquedas gratuitas con ${user.email}. Solicita tu código de licencia para seguir usando las 400 rutas sin límites.`);
         return { allowed: false, mode: 'trial_exhausted' };
       }
       throw new Error(data.message || 'No se pudo validar tu consulta gratuita.');

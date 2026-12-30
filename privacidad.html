@@ -180,7 +180,7 @@
   <main>
     <article class="card">
       <h1>Política de Privacidad y Seguridad de Datos</h1>
-      <p class="updated">Última actualización: 20 de diciembre de 2026 · Aplicación: <strong>Séneca Clic</strong> (web y Android)</p>
+      <p class="updated">Última actualización: 30 de diciembre de 2026 · Aplicación: <strong>Séneca Clic</strong> (web y Android)</p>
 
       <div class="notice-box">
         <strong>Aviso de independencia gubernamental:</strong> Séneca Clic es una herramienta privada e independiente de consulta y organización docente creada por Rafael Sánchez Guzmán. <strong>No es una aplicación oficial ni está afiliada, patrocinada ni avalada</strong> por la Junta de Andalucía ni por la Consejería de Desarrollo Educativo y Formación Profesional.
@@ -211,9 +211,14 @@
             <td>Firebase Authentication y Cloud Firestore (Google Cloud).</td>
           </tr>
           <tr>
-            <td><strong>Formulario de solicitud de licencia</strong> (nombre, correo, centro, localidad, cargo y teléfono opcional)</td>
-            <td>Responder a la petición, emitir códigos de licencia y gestionar la facturación cuando el usuario o centro lo solicita voluntariamente.</td>
+            <td><strong>Formulario de solicitud de licencia o prueba</strong> (nombre, correo, centro, localidad, cargo y teléfono opcional)</td>
+            <td>Responder a la petición, emitir códigos de acceso o prueba y gestionar la atención al centro cuando el usuario lo solicita voluntariamente.</td>
             <td>Cloud Firestore / correo corporativo de soporte (<code>info@aulya.es</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Métricas agregadas de uso (opcionales)</strong></td>
+            <td>Medir visitas y uso general de la app para mejorar rutas y rendimiento. Solo se activan cookies de analítica (Google Analytics / Google Tag Manager con Consent Mode v2) si el usuario pulsa «Aceptar» en el aviso de cookies; si pulsa «Rechazar», permanecen bloqueadas. Nunca se utilizan con fines publicitarios.</td>
+            <td>Google Analytics (Google LLC), bajo consentimiento explícito del usuario.</td>
           </tr>
           <tr>
             <td><strong>Preferencias, favoritas, rutas personalizadas y capturas locales</strong></td>
@@ -224,12 +229,13 @@
       </table>
 
       <h2>3. Base jurídica y no cesión de datos</h2>
-      <p>El tratamiento se realiza conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), basado en la <strong>ejecución del servicio solicitado</strong> (art. 6.1.b RGPD) y el <strong>consentimiento</strong> al enviar formularios de solicitud (art. 6.1.a RGPD).</p>
-      <p><strong>No vendemos, alquilamos ni cedemos tus datos a terceros con fines comerciales ni publicitarios.</strong> La aplicación no contiene anuncios ni rastreadores publicitarios.</p>
+      <p>El tratamiento se realiza conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), basado en la <strong>ejecución del servicio solicitado</strong> (art. 6.1.b RGPD) y el <strong>consentimiento</strong> al enviar formularios de solicitud o aceptar la analítica opcional (art. 6.1.a RGPD).</p>
+      <p><strong>No vendemos, alquilamos ni cedemos tus datos a terceros con fines comerciales ni publicitarios.</strong> La aplicación no contiene anuncios ni publicidad personalizada.</p>
 
       <h2>4. Proveedores técnicos (Encargados de tratamiento)</h2>
       <ul>
         <li><strong>Google Cloud / Firebase (Google LLC):</strong> autenticación segura de usuarios y validación de licencias/prueba de 5 búsquedas en servidor.</li>
+        <li><strong>Google Analytics / Google Tag Manager (Google LLC):</strong> medición agregada y opcional de uso con Consent Mode v2 (sin almacenamiento publicitario).</li>
         <li><strong>Cloudflare y GitHub Pages:</strong> entrega cifrada (HTTPS/TLS) de los archivos estáticos de la aplicación.</li>
       </ul>
 

@@ -2,7 +2,7 @@
   "id": "https://seneca.aulya.es/",
   "name": "Séneca Clic · Rutas Séneca Andalucía",
   "short_name": "Séneca Clic",
-  "description": "Buscador inteligente en lenguaje natural de 357 rutas verificadas de la plataforma Séneca para el profesorado de Andalucía.",
+  "description": "Buscador inteligente en lenguaje natural de 400 rutas verificadas de la plataforma Séneca para el profesorado de Andalucía.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
